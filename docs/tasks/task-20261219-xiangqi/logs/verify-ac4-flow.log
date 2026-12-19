@@ -1,0 +1,8 @@
+start {'a0': 'a0, xe đỏ', 'a1': 'a1, giao điểm trống', 'a7': 'a7, mã đen', 'sel': None, 'fb': 'NƯỚC CỦA BẠN | Dùng xe đỏ ăn mã đen ở a7.'}
+sel a0 {'a0': 'a0, xe đỏ', 'a1': 'a1, giao điểm trống', 'a7': 'a7, mã đen', 'sel': 'a0', 'fb': 'NƯỚC CỦA BẠN | Dùng xe đỏ ăn mã đen ở a7.'}
+after wrong {'a0': 'a0, xe đỏ', 'a1': 'a1, giao điểm trống', 'a7': 'a7, mã đen', 'sel': 'a0', 'fb': 'THỬ NƯỚC KHÁC NHA! | Nước đi hợp lệ nhưng chưa đạt mục tiêu. Hãy thử nước khác.'}
+1s later {'a0': 'a0, xe đỏ', 'a1': 'a1, giao điểm trống', 'a7': 'a7, mã đen', 'sel': 'a0', 'fb': 'THỬ NƯỚC KHÁC NHA! | Nước đi hợp lệ nhưng chưa đạt mục tiêu. Hãy thử nước khác.'}
+hints {'a0': 'a0, xe đỏ', 'a1': 'a1, giao điểm trống', 'a7': 'a7, mã đen', 'sel': 'a0', 'fb': 'GỢI Ý | Đi quân ở ô a0.'}
+selection kept after wrong move (a0 still selected): a0
+click a7 {'a0': 'a0, giao điểm trống', 'a1': 'a1, giao điểm trống', 'a7': 'a7, xe đỏ', 'sel': None, 'fb': 'GIỎI QUÁ! | Xe đi dọc cột a và ăn mã. Xe là quân mạnh nhất bàn cờ.'}
+['Thử nước khác nha!', 'Giỏi quá!']

@@ -1,0 +1,272 @@
+{
+ "ac1_is_last_in_header_390": true,
+ "ac1_rightmost_390": true,
+ "ac1_overlap_390": {
+  "today": [],
+  "learn": [
+   "P.eyebrow",
+   "H2.unit-title"
+  ],
+  "puzzles": [
+   "H1."
+  ],
+  "play": [
+   "H1."
+  ],
+  "profile": []
+ },
+ "ac1_kbd_enter_390": [
+  "xiangqi",
+  "#hoc",
+  true,
+  "Chuyển sang cờ vua"
+ ],
+ "ac1_kbd_space_390": [
+  "chess",
+  "#hoc",
+  true,
+  "Chuyển sang cờ tướng"
+ ],
+ "ac1_tab_reach_390": 15,
+ "ac1_deep_visible_390": {
+  "#hoc/0/0": false,
+  "#choi/huan-luyen": false,
+  "#choi/khai-cuoc": false,
+  "#hom-nay/puzzle": false
+ },
+ "ac1_is_last_in_header_1280": true,
+ "ac1_rightmost_1280": true,
+ "ac1_overlap_1280": {
+  "today": [],
+  "learn": [],
+  "puzzles": [],
+  "play": [],
+  "profile": []
+ },
+ "ac1_kbd_enter_1280": [
+  "xiangqi",
+  "#hoc",
+  true,
+  "Chuyển sang cờ vua"
+ ],
+ "ac1_kbd_space_1280": [
+  "chess",
+  "#hoc",
+  true,
+  "Chuyển sang cờ tướng"
+ ],
+ "ac1_tab_reach_1280": 16,
+ "ac1_deep_1280": {
+  "#hoc/0/0": [
+   "#hoc/0/0",
+   "chess",
+   "#hoc",
+   "xiangqi",
+   "learn"
+  ],
+  "#puzzles/mateIn1": [
+   "#puzzles/mateIn1",
+   "chess",
+   "#puzzles",
+   "xiangqi",
+   "puzzles"
+  ],
+  "#choi/huan-luyen": [
+   "#choi/huan-luyen",
+   "chess",
+   "#choi",
+   "xiangqi",
+   "play"
+  ],
+  "#choi/khai-cuoc": [
+   "#choi/khai-cuoc",
+   "chess",
+   "#choi",
+   "xiangqi",
+   "play"
+  ],
+  "#hom-nay/puzzle": [
+   "#hom-nay/puzzle",
+   "chess",
+   "#hom-nay",
+   "xiangqi",
+   "today"
+  ]
+ },
+ "ac4_chapters": [
+  "Cách đi quân",
+  "Chiếu hết cơ bản",
+  "Khai cuộc",
+  "Chiến thuật",
+  "Tàn cuộc"
+ ],
+ "ac4_locked_cards": 4,
+ "ac4_locked_redirect": "#hoc",
+ "ac4_board": {
+  "points": 90,
+  "river": "Sở hàHán giới",
+  "palaceDiagonals": 4
+ },
+ "ac4_wrong_feedback": "THỬ NƯỚC KHÁC NHA!\n\nNước đi hợp lệ nhưng chưa đạt mục tiêu. Hãy thử nước khác.",
+ "ac4_spoken_after_wrong": [
+  "Thử nước khác nha!"
+ ],
+ "ac4_hint1": [
+  "GỢI Ý\n\nCột a từ a1 đến a6 đều trống, xe đi thẳng lên được.",
+  0
+ ],
+ "ac4_hint2": [
+  "GỢI Ý\n\nĐi quân ở ô a0.",
+  [
+   "a0"
+  ]
+ ],
+ "ac4_solved_feedback": "GỢI Ý\n\nĐi quân ở ô a0.",
+ "ac4_spoken_all": [
+  "Thử nước khác nha!"
+ ],
+ "ac5_groups": [
+  [
+   "Chiếu hết",
+   [
+    "Chiếu hết 1 nước:90",
+    "Chiếu hết 2 nước:90",
+    "Chiếu hết 3 nước:45"
+   ]
+  ],
+  [
+   "Chiến thuật",
+   [
+    "Ăn quân:70",
+    "Chiếu để ăn quân:50",
+    "Đòn chiến thuật:23"
+   ]
+  ],
+  [
+   "Tàn cuộc",
+   [
+    "Tàn cuộc:50"
+   ]
+  ]
+ ],
+ "ac5_daily_stable": [
+  {
+   "date": "2026-12-19",
+   "id": "xq-zcbbtb"
+  },
+  {
+   "date": "2026-12-19",
+   "id": "xq-zcbbtb"
+  },
+  true
+ ],
+ "ac5_hint_then_solve": [
+  "CHÍNH XÁC\n\nBạn đã giải đúng thế cờ.",
+  "Rating 591\n▼9"
+ ],
+ "ac5_ratings_xq_chess": [
+  591,
+  742
+ ],
+ "ac6_chess_game_saved": true,
+ "ac6_side_labels": [
+  "帥 Đỏ",
+  "將 Đen",
+  "Ngẫu nhiên"
+ ],
+ "ac6_level_labels": [
+  "Dễ",
+  "Vừa",
+  "Khó"
+ ],
+ "ac6_black_coach_first_seconds": 0.44,
+ "ac6_black_meta": "ĐEN ĐI · BẠN CẦM ĐEN",
+ "ac6_black_orientation_bottom_left": "i9",
+ "ac6_hard_reply_seconds_incl_350ms_delay": [
+  0.37,
+  0.38,
+  0.37,
+  0.37
+ ],
+ "ac6_label_text": "炮\nTốt nhất\n\nGiữ thế cờ ổn định.\n\nCô đi B7-8, nhắm vào pháo ở b6 của bạn.",
+ "ac6_hint": [
+  "炮\nGợi ý\n\nThử tìm nước cho pháo ở b6.",
+  1
+ ],
+ "ac6_after_resign": "←\n\nVán tập · Khó\n\nNước 5\n\nĐEN ĐI · BẠN CẦM ĐEN\n\nVán tập với cô Mirai\nSở hà\nHán giới\n1\n俥\n2\n傌\n3\n相\n4\n仕\n5\n帥\n6\n仕\n7\n相\n8\n傌\n9\n俥\n炮\n兵\n兵\n兵\n兵\n卒\n兵\n卒\n卒\n砲\n炮\n砲\n卒\n9\n車\n8\n馬\n7\n象\n6\n士\n5\n將\n4\n士\n3\n象\n2\n馬\n1\n車\n\nKẾT THÚC · BẠN XIN THUA\n\nCô Mirai thắng\n\nKhông sao, thua để học. Bấm “Đi lại” để chơi tiếp ván này, hoặc bắt đầu ván ",
+ "ac6_chess_game_unchanged": true,
+ "ac6_chess_card_after": "♞\nVÁN TẬP\nĐánh với Mirai\nVán dở · nước 2 · Vừa\n›",
+ "ac6_chess_board_restored": "e4, tốt trắng",
+ "ac7_rows": [
+  "P2-5\nPháo đầu Chính",
+  "B3.1\nTiên nhân chỉ lộ",
+  "M2.3\nKhởi mã cục",
+  "T7.5\nPhi tượng cục",
+  "P2-6\nQuá cung pháo",
+  "P2-4\nSĩ giác pháo"
+ ],
+ "ac7_headers": "NƯỚC\nHƯỚNG ĐI",
+ "ac7_guess_listed": "GẦN ĐÚNG · CHUỖI ĐÚNG 0\n\nB3.1 cũng là một hướng đi (Tiên nhân chỉ lộ). Nước chính là P2-5 — Pháo đầu.\n\nBàn cờ đi tiếp theo nước chính.",
+ "ac7_line_after": "1.P2-5",
+ "ac7_heading_after": "Pháo đầu",
+ "ac8_chess_today": [
+  "🔥 3 ngày liên tiếp",
+  "Rating 742"
+ ],
+ "ac8_chess_profile": [
+  "RATING",
+  "742",
+  "♞ |  | 1 |  | Bài học |  | Mốc tiếp: 5 |  | ♛ |  | 0 |  | Puzzle |  | Mốc tiếp: 10 |  | ♜ |  | 3 |  | Chuỗi ngày tốt nhất |  | Mốc tiếp: 7 |  | ♚ |  | 0/5 |  | Chương hoàn thành |  | Mốc tiếp: 1"
+ ],
+ "ac8_xq_profile": [
+  "RATING CỜ TƯỚNG",
+  "655",
+  "傌 |  | 0 |  | Bài học |  | Mốc tiếp: 1 |  | 炮 |  | 0 |  | Puzzle |  | Mốc tiếp: 10 |  | 俥 |  | 3 |  | Chuỗi ngày tốt nhất |  | Mốc tiếp: 7 |  | 帥 |  | 0/5 |  | Chương hoàn thành |  | Mốc tiếp: 1"
+ ],
+ "ac8_xq_today": [
+  "🔥 3 ngày liên tiếp",
+  "Rating 655",
+  "Rating cờ tướng 655"
+ ],
+ "ac8_after_clear": {
+  "ky-tram-xiangqi-progress-v1": "600/0/0",
+  "ky-tram-variant": "xiangqi"
+ },
+ "ac8_chess_after_clear": "600",
+ "ac9_1280_#hoc/0/0": {
+  "w": 557.765625,
+  "h": 619.734375,
+  "bottom": 788.734375,
+  "vh": 800,
+  "overflowX": 0
+ },
+ "ac9_1280_#choi/khai-cuoc": {
+  "w": 557.765625,
+  "h": 619.734375,
+  "bottom": 788.734375,
+  "vh": 800,
+  "overflowX": 0
+ },
+ "ac9_390_coach": {
+  "board": 358,
+  "point": 38.453125,
+  "overflowX": 0
+ },
+ "ac9_390_kbd_edge": [
+  "i9",
+  "h8"
+ ],
+ "inv1_v1_keys": [
+  "[\"learn-rook\",\"learn-bishop\"]",
+  [
+   "learn-rook",
+   "learn-bishop"
+  ],
+  null
+ ],
+ "inv1_variant_default": "chess",
+ "inv3_no_firebase_points": 90,
+ "inv3_account_dialog": "Tài khoản\n\nTính năng tài khoản chưa được cấu hình Firebase.\n\nĐóng",
+ "inv3_file_xq_puzzle": 90,
+ "page_errors": []
+}

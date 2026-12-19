@@ -1,0 +1,51 @@
+{
+ "total": 418,
+ "byTopic": {
+  "xqMateIn1": 90,
+  "xqMateIn2": 90,
+  "xqMateIn3": 45,
+  "xqCapture": 70,
+  "xqCheck": 50,
+  "xqTactic": 23,
+  "xqEndgame": 50
+ },
+ "illegal": [],
+ "mateNotMate": [],
+ "mateFirstNotUnique": [],
+ "mateLaterStepAmbiguous": [
+  [
+   "xq-18de8qa",
+   "xqMateIn3",
+   "step2",
+   2
+  ],
+  [
+   "xq-9l4902",
+   "xqMateIn3",
+   "step2",
+   2
+  ],
+  [
+   "xq-ficndz",
+   "xqMateIn3",
+   "step2",
+   2
+  ],
+  [
+   "xq-65rjh7",
+   "xqMateIn3",
+   "step2",
+   2
+  ],
+  [
+   "xq-ul42d5",
+   "xqMateIn3",
+   "step2",
+   2
+  ]
+ ],
+ "materialMargin": [],
+ "dupIds": 0,
+ "mateLaterStepAmbiguousCount": 5,
+ "materialMarginCount": 0
+}

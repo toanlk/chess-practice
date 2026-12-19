@@ -1,0 +1,22 @@
+{
+ "start": [
+  600,
+  null
+ ],
+ "after_lesson": [
+  600,
+  null
+ ],
+ "after_first_solve": [
+  628,
+  null
+ ],
+ "after_resolve_same": [
+  628,
+  null
+ ],
+ "rated_ids": [
+  "xq-94cikq"
+ ],
+ "errors": []
+}

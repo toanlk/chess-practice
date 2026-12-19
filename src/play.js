@@ -1,15 +1,21 @@
 'use strict';
 
-// Controllers for the Play tab: the practice game with coach Mia and the opening explorer.
+// Controllers for the Play tab: the practice game with coach Mirai and the opening explorer.
 // main.js owns routing; it calls Play.html(screen) to draw and Play.init(...) once at start.
 const Play = (() => {
-  const { Chess } = ChessRules;
   const GAME_KEY = 'ky-tram-game-v1';
   const COACH_DELAY = 350;
   let env = null; // { app, storage, render, practiced }
 
+  // The active game pack (see variants.js). Each pack keeps its own game, setup and explorer state.
+  let V = null;
+  let Chess = null;
+  let Coach = null;
+  let Openings = null;
+  const stash = new Map();
+
   // ---- Practice game ----
-  const setup = { color: 'w', level: 'medium' };
+  let setup = { color: 'w', level: 'medium' };
   let game = null; // Coach state
   let ui = { selected: null, hint: null, feedback: null, thinking: false, confirmResign: false };
   let timer = null;
@@ -19,7 +25,7 @@ const Play = (() => {
     if (loaded) return;
     loaded = true;
     try {
-      game = Coach.restore(JSON.parse(env.storage()?.getItem(GAME_KEY)));
+      game = Coach.restore(JSON.parse(env.storage()?.getItem(V.gameKey)));
     } catch {
       game = null;
     }
@@ -28,8 +34,8 @@ const Play = (() => {
 
   function saveGame() {
     try {
-      if (game) env.storage()?.setItem(GAME_KEY, JSON.stringify(Coach.serialize(game)));
-      else env.storage()?.removeItem(GAME_KEY);
+      if (game) env.storage()?.setItem(V.gameKey, JSON.stringify(Coach.serialize(game)));
+      else env.storage()?.removeItem(V.gameKey);
     } catch {
       // The game still works for this visit.
     }
@@ -38,7 +44,7 @@ const Play = (() => {
   function lastFeedback() {
     const entry = game.log[game.log.length - 1];
     if (!entry) {
-      return { text: game.color === 'w' ? 'Bạn đi trước. Chúc ván cờ vui!' : `Cô ${Coach.NAME} đi trước, bạn cầm Đen.` };
+      return { text: game.color === 'w' ? 'Bạn đi trước. Chúc ván cờ vui!' : `Cô ${Coach.NAME} đi trước, bạn cầm ${V.sides.b}.` };
     }
     return { label: entry.label, text: entry.text, reply: entry.reply?.text };
   }
@@ -78,7 +84,7 @@ const Play = (() => {
     loadGame();
     if (!game) return Views.coachSetup(setup);
     scheduleCoach();
-    const board = Player.renderBoard(
+    const board = V.renderBoard(
       { game: game.game, playerColor: game.color, selected: ui.selected, lastMove: game.lastMove },
       { marked: ui.hint },
     );
@@ -188,9 +194,10 @@ const Play = (() => {
   }
 
   // ---- Opening explorer ----
-  const explore = {
-    game: new Chess(), orientation: 'w', guessMode: false, guess: null, streak: 0, selected: null, guessed: false,
-  };
+  function freshExplore() {
+    return { game: new Chess(), orientation: 'w', guessMode: false, guess: null, streak: 0, selected: null, guessed: false };
+  }
+  let explore = null;
 
   function fens() {
     const probe = new Chess();
@@ -213,7 +220,7 @@ const Play = (() => {
       sans: board.history(),
       node,
       opening: Openings.name(fens()),
-      board: Player.renderBoard(
+      board: V.renderBoard(
         { game: board, playerColor: board.turn(), selected: explore.selected, lastMove },
         { orientation: explore.orientation },
       ),
@@ -321,15 +328,37 @@ const Play = (() => {
     return {
       coach: game && !Coach.status(game).over ? { moveNumber: game.game.moveNumber(), level: game.level } : null,
       games: Openings.meta()?.games || root?.total || null,
+      positions: Openings.meta()?.positions || null,
     };
   }
 
+  // Switches to another game pack, keeping the state of the one that is left.
+  function use(pack) {
+    if (V?.id === pack.id) return;
+    cancelCoach();
+    if (V) stash.set(V.id, { setup, game, ui, loaded, explore });
+    V = pack;
+    ({ Rules: Chess, Coach, Openings } = pack);
+    const kept = stash.get(pack.id);
+    if (kept) {
+      ({ setup, game, ui, loaded, explore } = kept);
+    } else {
+      setup = { color: 'w', level: 'medium' };
+      game = null;
+      ui = { selected: null, hint: null, feedback: null, thinking: false, confirmResign: false };
+      loaded = false;
+      explore = freshExplore();
+    }
+  }
+
+  // Clears the saved games of every pack.
   function clear() {
     cancelCoach();
     game = null;
     loaded = true;
+    stash.forEach((kept) => { kept.game = null; kept.loaded = true; });
     try {
-      env?.storage()?.removeItem(GAME_KEY);
+      Variants.all().forEach(({ gameKey }) => env?.storage()?.removeItem(gameKey));
     } catch {
       // Nothing stored.
     }
@@ -361,5 +390,5 @@ const Play = (() => {
     });
   }
 
-  return { GAME_KEY, init, html, summary, clear };
+  return { GAME_KEY, use, init, html, summary, clear };
 })();

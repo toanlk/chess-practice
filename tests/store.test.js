@@ -99,3 +99,19 @@ test('recordPractice counts the day without touching rating or solved puzzles', 
   assert.deepEqual(plain({ rating: state.rating, rated: [...state.rated], firstTry: state.firstTry, history: state.history, solved: [...state.solved] }), before);
   assert.equal(Store.currentStreak(state.days, today), 1);
 });
+
+test('a custom key keeps a second game separate; default keys are unchanged', () => {
+  const storage = memoryStorage({ [Store.LEGACY_KEY]: JSON.stringify(['learn-rook']) });
+  const xq = Store.load(storage, ['xq-learn-rook', 'learn-rook'], today, 'ky-tram-xiangqi-progress-v1', null);
+  assert.equal(xq.solved.size, 0, 'the legacy chess key is not read for xiangqi');
+  Store.markSolved(xq, 'xq-learn-rook', today);
+  Store.save(storage, xq, 'ky-tram-xiangqi-progress-v1');
+  assert.ok(!storage.data.has(Store.KEY));
+  const chess = Store.load(storage, ['learn-rook', 'xq-learn-rook'], today);
+  assert.deepEqual(plain([...chess.solved]), ['learn-rook']);
+  Store.clear(storage, 'ky-tram-xiangqi-progress-v1', null);
+  assert.ok(!storage.data.has('ky-tram-xiangqi-progress-v1'));
+  assert.ok(storage.data.has(Store.LEGACY_KEY), 'clearing xiangqi leaves chess data');
+  Store.clear(storage);
+  assert.ok(!storage.data.has(Store.LEGACY_KEY));
+});

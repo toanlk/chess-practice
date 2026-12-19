@@ -317,6 +317,75 @@ dialog p { margin: 10px 0 8px; line-height: 1.5; }
 .account-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
 #account-signed-in-email { overflow-wrap: anywhere; }
 
+/* ---- Game switch (cờ vua ⇄ cờ tướng): top right on phones, end of the header on wide screens ---- */
+.variant-switch {
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; z-index: 11;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 12px 4px 4px;
+  border: 2px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--ink);
+  font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px #1e22400f;
+}
+.variant-switch:hover { border-color: var(--line-strong); }
+.variant-piece {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid #c0392b; background: #fff8e8; color: #c0392b; font-size: 17px; line-height: 1;
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif;
+}
+body[data-variant="xiangqi"] .variant-piece {
+  border-color: var(--ink); background: var(--square-light); color: var(--ink);
+  font-family: 'DejaVu Sans', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif; font-size: 22px;
+}
+/* Deep screens keep their own top bar on phones. */
+body:is([data-screen="player"], [data-screen="coach"], [data-screen="explorer"]) .variant-switch { display: none; }
+/* The profile head has its own gear button on the right: start it below the switch on phones. */
+body[data-screen="profile"] .profile-head { margin-top: 40px; }
+
+/* Cờ tướng: red accents and Chinese glyphs on tabs and brand. */
+body[data-variant="xiangqi"] .tab-icon:not(:has(svg)),
+body[data-variant="xiangqi"] .brand-mark,
+body[data-variant="xiangqi"] .tile,
+body[data-variant="xiangqi"] .path-dot,
+body[data-variant="xiangqi"] .avatar,
+body[data-variant="xiangqi"] .coach-avatar,
+body[data-variant="xiangqi"] .empty-icon {
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif;
+}
+body[data-variant="xiangqi"] .tab-icon:not(:has(svg)) { font-size: 22px; font-weight: 700; }
+body[data-variant="xiangqi"] .brand-mark { background: #c0392b; font-size: 19px; }
+body[data-variant="xiangqi"] .turn-dot.w { background: #c0392b; border-color: #c0392b; }
+
+/* ---- Xiangqi board: 9×10 intersections over an SVG of lines ---- */
+.board.xq-board {
+  position: relative; grid-template: repeat(10, minmax(0, 1fr)) / repeat(9, minmax(0, 1fr));
+  aspect-ratio: 9 / 10; width: 100%; max-width: min(100%, calc((100vh - 120px) * .9)); margin-inline: auto;
+  background: #f1d9a6; border-color: #6b4a22;
+}
+.xq-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xq-lines path { fill: none; stroke: #7a5a2e; stroke-width: .45; vector-effect: non-scaling-stroke; stroke-width: 1.2px; }
+.xq-lines text { fill: #7a5a2e; font-size: 4.2px; font-weight: 800; text-anchor: middle; dominant-baseline: middle; letter-spacing: .3px; }
+.square.xq-point { background: transparent; overflow: visible; }
+.square.xq-point.recent { box-shadow: none; }
+.square.xq-point.recent::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: #eed98999; }
+.square.xq-point.selected { box-shadow: none; }
+.square.xq-point.selected .xq-piece { box-shadow: 0 0 0 3px var(--blue), 0 3px 0 #0000002e; transform: translateY(-2px); }
+.square.xq-point.hinted { box-shadow: none; }
+.square.xq-point.hinted::after { inset: 4%; border-radius: 50%; }
+.square.xq-point:focus-visible { outline-offset: -1px; border-radius: 50%; }
+.xq-piece {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 88%; aspect-ratio: 1; border-radius: 50%;
+  background: #fff8e8; border: 2px solid currentColor; box-shadow: inset 0 0 0 2px #fff8e8, inset 0 0 0 3.5px currentColor, 0 2px 0 #0000002e;
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'PingFang SC', 'Noto Serif CJK SC', 'Songti SC', serif;
+  font-size: clamp(16px, 6cqi, 40px); font-weight: 700; line-height: 1; user-select: none;
+}
+.xq-piece.red { color: #c0392b; }
+.xq-piece.black { color: var(--ink); }
+.xq-num { position: absolute; left: 50%; transform: translateX(-50%); font-size: clamp(8px, 2cqi, 12px); font-weight: 800; color: #7a5a2e; pointer-events: none; z-index: 0; }
+.xq-num.top { top: -1px; }
+.xq-num.bottom { bottom: -1px; }
+.xq-board .move-marker { z-index: 2; background: #1e224055; width: 26%; }
+.xq-board .move-marker.capture { width: 96%; border-color: #1e224066; }
+.moves-table.named .moves-head, .moves-table.named .move-row { grid-template-columns: 76px minmax(0, 1fr); }
+.move-name { font-size: 15px; font-weight: 700; color: var(--muted); }
+
 @media (min-width: 800px) {
   .shell { width: min(1100px, calc(100% - 64px)); }
   .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -348,6 +417,9 @@ dialog p { margin: 10px 0 8px; line-height: 1.5; }
   .tab-icon svg { width: 20px; height: 20px; }
   body[data-screen="player"] .tabbar { display: flex; }
   main { padding-bottom: 56px; }
+  .variant-switch, body:is([data-screen="player"], [data-screen="coach"], [data-screen="explorer"]) .variant-switch { position: static; display: inline-flex; flex: none; box-shadow: none; }
+  body[data-screen="profile"] .profile-head { margin-top: 0; }
+  .tabbar { margin-left: auto; }
   .today-brand { display: none; }
   .topic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

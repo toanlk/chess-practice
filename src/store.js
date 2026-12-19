@@ -46,11 +46,12 @@ const Store = (() => {
   }
 
   // knownIds filters out ids of exercises that no longer exist.
-  function load(storage, knownIds, today = dateKey()) {
+  // key/legacyKey default to the chess keys; the xiangqi pack passes its own key and no legacy key.
+  function load(storage, knownIds, today = dateKey(), key = KEY, legacyKey = LEGACY_KEY) {
     const state = blank(today);
     const known = new Set(knownIds);
     const keep = (ids) => new Set((Array.isArray(ids) ? ids : []).filter((id) => known.has(id)));
-    const stored = read(storage, KEY);
+    const stored = read(storage, key);
     if (stored && typeof stored === 'object' && !Array.isArray(stored)) {
       state.solved = keep(stored.solved);
       state.rated = new Set(Array.isArray(stored.rated) ? stored.rated : []);
@@ -66,7 +67,7 @@ const Store = (() => {
       return state;
     }
     // Version 1 stored only an array of solved ids. Keep it untouched so an older copy still works.
-    state.solved = keep(read(storage, LEGACY_KEY));
+    state.solved = legacyKey ? keep(read(storage, legacyKey)) : new Set();
     return state;
   }
 
@@ -83,19 +84,19 @@ const Store = (() => {
     };
   }
 
-  function save(storage, state) {
+  function save(storage, state, key = KEY) {
     try {
-      storage?.setItem(KEY, JSON.stringify(serialize(state)));
+      storage?.setItem(key, JSON.stringify(serialize(state)));
       return true;
     } catch {
       return false;
     }
   }
 
-  function clear(storage) {
+  function clear(storage, key = KEY, legacyKey = LEGACY_KEY) {
     try {
-      storage?.removeItem(KEY);
-      storage?.removeItem(LEGACY_KEY);
+      storage?.removeItem(key);
+      if (legacyKey) storage?.removeItem(legacyKey);
     } catch {
       // Nothing else to clear when storage is unavailable.
     }

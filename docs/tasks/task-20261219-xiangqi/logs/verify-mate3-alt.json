@@ -1,0 +1,42 @@
+[
+ {
+  "id": "xq-18de8qa",
+  "step1": "continue",
+  "stored": "f2e2",
+  "alternative": "f2f0",
+  "altForcesMate": true,
+  "playerVerdictForAlternative": "wrong"
+ },
+ {
+  "id": "xq-9l4902",
+  "step1": "continue",
+  "stored": "g7g8",
+  "alternative": "f9f8",
+  "altForcesMate": true,
+  "playerVerdictForAlternative": "wrong"
+ },
+ {
+  "id": "xq-ficndz",
+  "step1": "continue",
+  "stored": "d4d8",
+  "alternative": "f6h7",
+  "altForcesMate": true,
+  "playerVerdictForAlternative": "wrong"
+ },
+ {
+  "id": "xq-65rjh7",
+  "step1": "continue",
+  "stored": "b4c6",
+  "alternative": "b4d5",
+  "altForcesMate": true,
+  "playerVerdictForAlternative": "wrong"
+ },
+ {
+  "id": "xq-ul42d5",
+  "step1": "continue",
+  "stored": "c1c2",
+  "alternative": "e4c3",
+  "altForcesMate": true,
+  "playerVerdictForAlternative": "wrong"
+ }
+]

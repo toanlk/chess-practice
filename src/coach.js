@@ -1,10 +1,10 @@
 'use strict';
 
-// The practice game against coach Mia: game state, takebacks, results and the coach's comments.
+// The practice game against coach Mirai: game state, takebacks, results and the coach's comments.
 // No DOM access, so tests can load it in Node.
 const Coach = (() => {
   const { Chess } = ChessRules;
-  const NAME = 'Mia';
+  const NAME = 'Mirai';
   const LABELS = {
     best: 'Tốt nhất', good: 'Tốt', inaccuracy: 'Thiếu chính xác', mistake: 'Sai lầm',
   };

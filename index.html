@@ -18,6 +18,15 @@
     <script defer src="./src/coach.js"></script>
     <script defer src="./src/opening-data.js"></script>
     <script defer src="./src/openings.js"></script>
+    <script defer src="./src/xiangqi/rules.js"></script>
+    <script defer src="./src/xiangqi/board.js"></script>
+    <script defer src="./src/xiangqi/curriculum.js"></script>
+    <script defer src="./src/xiangqi/puzzle-data.js"></script>
+    <script defer src="./src/xiangqi/puzzle-topics.js"></script>
+    <script defer src="./src/xiangqi/engine.js"></script>
+    <script defer src="./src/xiangqi/coach.js"></script>
+    <script defer src="./src/xiangqi/openings.js"></script>
+    <script defer src="./src/variants.js"></script>
     <script defer src="./src/views.js"></script>
     <script defer src="./src/firebase-config.js"></script>
     <script defer src="./src/account.js"></script>
@@ -35,6 +44,9 @@
           <a href="#choi" data-tab="choi"><span class="tab-icon" aria-hidden="true">♛</span><span>Chơi</span></a>
           <a href="#ho-so" data-tab="ho-so"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.8-5 4.2-7.5 8.5-7.5s7.7 2.5 8.5 7.5z"/></svg></span><span>Hồ sơ</span></a>
         </nav>
+        <button class="variant-switch" type="button" data-variant-switch aria-label="Chuyển sang cờ tướng">
+          <span class="variant-piece" aria-hidden="true">帥</span><span class="variant-name" aria-hidden="true">Cờ tướng</span>
+        </button>
       </div>
     </header>
     <main id="app" class="shell"></main>
@@ -46,13 +58,13 @@
     <dialog id="settings" aria-labelledby="settings-title" data-step="menu">
       <div class="settings-menu">
         <h2 id="settings-title">Cài đặt</h2>
-        <p class="muted">Tiến độ, rating và chuỗi ngày được lưu trong trình duyệt này.</p>
+        <p class="muted">Tiến độ, rating và chuỗi ngày của cờ vua và cờ tướng được lưu trong trình duyệt này.</p>
         <button class="btn danger" type="button" data-settings="ask">Xóa tiến độ…</button>
         <button class="btn" type="button" data-settings="close">Đóng</button>
       </div>
       <div class="settings-confirm">
         <h2>Xóa toàn bộ tiến độ?</h2>
-        <p class="muted">Bài đã giải, rating, chuỗi ngày và ván tập đang dở sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.</p>
+        <p class="muted">Bài đã giải, rating, chuỗi ngày và ván tập đang dở của cả cờ vua và cờ tướng sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.</p>
         <button class="btn danger" type="button" data-settings="clear">Xóa tiến độ</button>
         <button class="btn" type="button" data-settings="back">Hủy</button>
       </div>

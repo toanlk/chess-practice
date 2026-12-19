@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-20261219-xiangqi · Bổ sung cờ tướng với bài học và chức năng như cờ vua, chuyển nhanh bằng icon góc phải</title>
+<style>
+/* ck-doc v2 — shared styles for ck task files (docs/tasks/<KEY>.html).
+   Light reading layout: sticky sidebar navigation (added by ck-doc.js), a summary
+   header, then the parts Vấn đề → Giải pháp đề xuất → Thực hiện in one column. */
+:root {
+  color-scheme: light;
+  --ink: #16211f; --muted: #55625f; --faint: #6d7875; --soft: #f3f5f2; --line: #e1e6e1; --bg: #ffffff;
+  --brand: #175c4c; --brand-dark: #114538; --accent: #a8641f; --code-bg: #f2f4f1; --code-ink: #1f3a33;
+  --green: #12704a; --green-soft: #e7f6ee; --amber: #8a4b00; --amber-soft: #fff3dc;
+  --red: #a8201a; --red-soft: #fdecea;
+  --problem: #b4531a; --problem-soft: #fdf3ea;
+  --solution: #175c4c; --solution-soft: #eaf3ee;
+  --delivery: #3b5b8f; --delivery-soft: #edf2fa;
+  --gutter: clamp(16px, 4vw, 64px);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.7 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--brand); text-underline-offset: 3px; }
+code, pre { font-family: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace; }
+code { font-size: .86em; color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 0 .3em; overflow-wrap: anywhere; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+pre code { background: none; border: 0; padding: 0; color: var(--ink); overflow-wrap: normal; }
+img { max-width: 100%; height: auto; }
+p, ul, ol { margin: 6px 0 12px; }
+li { margin: 4px 0; }
+strong { font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* layout: sidebar + content (built by ck-doc.js; without JS the page is one column) */
+.ck-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+.ck-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 30px 20px; border-right: 1px solid var(--line); background: var(--soft); }
+.ck-brand { font-size: 21px; font-weight: 750; letter-spacing: -.02em; line-height: 1.2; }
+.ck-brand small { display: block; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.ck-nav { display: grid; gap: 2px; }
+.ck-nav-group { margin: 14px 0 4px; padding: 0 10px; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.ck-nav-group:first-child { margin-top: 0; }
+.ck-nav-group.problem { color: var(--problem); }
+.ck-nav-group.solution { color: var(--solution); }
+.ck-nav-group.delivery { color: var(--delivery); }
+.ck-nav a { display: flex; gap: 10px; padding: 6px 10px; border-radius: 7px; font-size: 14px; line-height: 1.4; color: var(--muted); text-decoration: none; }
+.ck-nav a span { flex: none; width: 18px; font-size: 11px; line-height: 1.9; font-weight: 700; color: var(--accent); }
+.ck-nav a:hover { background: #fff; color: var(--brand); }
+.ck-nav a[aria-current] { background: #fff; color: var(--ink); font-weight: 650; box-shadow: inset 3px 0 0 var(--brand); }
+.ck-side-note { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.ck-side-note p { margin: 8px 0 0; }
+.ck-progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.ck-side-note progress { width: 100%; height: 8px; border: 0; border-radius: 99px; background: var(--line); accent-color: var(--brand); }
+.ck-side-note progress::-webkit-progress-bar { background: var(--line); border-radius: 99px; }
+.ck-side-note progress::-webkit-progress-value { background: var(--brand); border-radius: 99px; }
+.ck-side-note progress::-moz-progress-bar { background: var(--brand); border-radius: 99px; }
+.ck-content { min-width: 0; }
+
+/* header */
+.ck-header { padding: 40px var(--gutter) 8px; }
+.ck-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.ck-header h1 { margin: 0; max-width: 1200px; font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.ck-status { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ck-type { display: inline-block; padding: 2px 10px; border-radius: 5px; font-size: 11.5px; letter-spacing: .06em; color: #fff; background: var(--faint); }
+.ck-type.bug { background: var(--red); }
+.ck-type.feature { background: var(--brand); }
+.ck-type.task { background: var(--delivery); }
+.ck-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); max-width: 900px; margin-top: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ck-stat { padding: 14px 18px 14px 0; }
+.ck-stat + .ck-stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.ck-stat b { display: block; font-size: 24px; line-height: 1.2; }
+.ck-stat span { font-size: 12.5px; color: var(--muted); }
+
+.ck-main { padding: 8px var(--gutter) 80px; }
+.ck-toc { display: none; }
+
+/* part dividers: Vấn đề | Giải pháp đề xuất | Thực hiện */
+.ck-part { margin: 40px 0 0; padding: 22px 26px; border-radius: 14px; background: var(--soft); border-left: 5px solid var(--faint); scroll-margin-top: 16px; }
+.ck-part h2 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; letter-spacing: -.02em; }
+.ck-part-no { margin: 0 0 4px; font-size: 11.5px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.ck-part-lead { margin: 6px 0 0; color: var(--muted); }
+.ck-part[data-part="problem"] { background: var(--problem-soft); border-color: var(--problem); }
+.ck-part[data-part="problem"] .ck-part-no { color: var(--problem); }
+.ck-part[data-part="solution"] { background: var(--solution-soft); border-color: var(--solution); }
+.ck-part[data-part="solution"] .ck-part-no { color: var(--solution); }
+.ck-part[data-part="delivery"] { background: var(--delivery-soft); border-color: var(--delivery); }
+.ck-part[data-part="delivery"] .ck-part-no { color: var(--delivery); }
+
+/* sections */
+section[data-section] { max-width: 1400px; padding: 30px 0 26px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+section[data-section] h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px; font-size: 23px; line-height: 1.3; letter-spacing: -.015em; }
+.ck-num { flex: none; font-size: 12px; font-weight: 750; color: var(--accent); letter-spacing: .04em; }
+section[data-section] h3 { margin: 18px 0 4px; font-size: 16px; color: var(--ink); }
+section[data-section] h4 { margin: 14px 0 4px; font-size: 15px; color: var(--muted); }
+[data-placeholder] { color: var(--faint); font-style: italic; }
+[data-placeholder]::before { content: "TODO · "; font-style: normal; font-weight: 700; color: var(--amber); }
+
+.ck-badge { display: inline-block; font-size: 12.5px; font-weight: 650; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+.ck-badge.ok { background: var(--green-soft); color: var(--green); border-color: transparent; }
+.ck-badge.warn { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+.ck-badge.bad { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+/* AC / task / invariant items: the id tag hangs in a fixed gutter; the content
+   flows as normal text (mixed inline content must not become flex items). */
+[data-section="acceptance"] ul, [data-section="tasks"] ol, [data-section="invariants"] ul { list-style: none; padding: 0; margin: 4px 0 0; }
+[data-ac], [data-task], [data-invariant] { position: relative; display: block; margin: 0; padding: 9px 0 9px var(--tag-w, 7.5rem); border-bottom: 1px dashed var(--line); }
+[data-ac]:last-child, [data-task]:last-child, [data-invariant]:last-child { border-bottom: 0; }
+[data-ac]::before, [data-task]::before, [data-invariant]::before { position: absolute; left: 0; top: 11px; max-width: calc(var(--tag-w, 7.5rem) - 10px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.6 "SFMono-Regular", Consolas, monospace; padding: 1px 7px; border-radius: 5px; background: var(--soft); color: var(--muted); }
+[data-ac] { --tag-w: 8.75rem; }
+[data-ac]::before { content: attr(data-ac) " · " attr(data-status); }
+[data-ac][data-status="pass"]::before { background: var(--green-soft); color: var(--green); }
+[data-ac][data-status="fail"]::before { background: var(--red-soft); color: var(--red); }
+[data-ac][data-status="blocked"]::before { background: var(--amber-soft); color: var(--amber); }
+[data-task] { --tag-w: 4.25rem; }
+[data-task]::before { content: attr(data-task) " ☐"; }
+[data-task][data-done="true"]::before { content: attr(data-task) " ☑"; background: var(--green-soft); color: var(--green); }
+[data-task]::after { content: "→ " attr(data-satisfies); display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--solution-soft); color: var(--solution); font: 600 11.5px/1.7 "SFMono-Regular", Consolas, monospace; white-space: nowrap; }
+[data-invariant] { --tag-w: 7.5rem; }
+[data-invariant]::before { content: attr(data-invariant); background: var(--amber-soft); color: var(--amber); }
+[data-ac] > ul, [data-ac] > ol, [data-task] > ul, [data-task] > ol { list-style: disc; padding-left: 20px; }
+
+/* general documents converted from Markdown */
+section[data-section] hr, .ck-main > hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 3px solid var(--brand); background: var(--soft); border-radius: 0 6px 6px 0; color: var(--muted); }
+blockquote p { margin: 4px 0; }
+div.ck-table { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); border-radius: 8px; }
+div.ck-table table, table.ck-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+table.ck-table { margin: 10px 0; border: 1px solid var(--line); }
+.ck-table th, .ck-table td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.ck-table th { background: var(--soft); color: var(--muted); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.ck-table tr:last-child td { border-bottom: 0; }
+li.ck-check { list-style: none; margin-left: -18px; }
+li.ck-check::before { content: "☐ "; color: var(--muted); }
+li.ck-check[data-checked="true"]::before { content: "☑ "; color: var(--green); }
+
+.ck-subtasks { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ck-subtasks th, .ck-subtasks td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.ck-subtasks th { font-size: 13px; color: var(--muted); background: var(--soft); }
+.ck-subtasks td:first-child { white-space: nowrap; font-weight: 700; }
+.ck-subtasks .ck-chip { display: inline-block; margin: 0 0 0 6px; font: 700 11.5px/1.6 "SFMono-Regular", Consolas, monospace; padding: 0 7px; border-radius: 5px; background: var(--soft); color: var(--muted); }
+.ck-subtasks .ck-chip.quick, .ck-subtasks .ck-chip.done { background: var(--green-soft); color: var(--green); }
+.ck-subtasks .ck-chip.standard { background: var(--solution-soft); color: var(--solution); }
+.ck-subtasks .ck-chip.clarify, .ck-subtasks .ck-chip.stopped { background: var(--amber-soft); color: var(--amber); }
+@media (max-width: 640px) { .ck-subtasks td:first-child { white-space: normal; } }
+
+.ck-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.ck-filter button { font: inherit; font-size: 13px; padding: 2px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.ck-filter button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.ck-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+.ck-shots:empty { display: none; }
+.ck-shots figure { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--soft); }
+.ck-shots figcaption { font-size: 12.5px; color: var(--muted); padding: 6px 10px; }
+.ck-next { display: inline-flex; align-items: center; gap: 8px; }
+.ck-next button { font: inherit; font-size: 12.5px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+
+/* report components (audit/review docs): severity finding cards, evidence, flow, callout */
+.ck-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.finding { margin: 18px 0 26px; padding: 18px 20px; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 10px; scroll-margin-top: 16px; }
+.finding.critical { border-left-color: var(--red); background: linear-gradient(90deg, var(--red-soft), var(--bg) 22%); }
+.finding.high { border-left-color: #d75b22; }
+.finding.medium { border-left-color: var(--amber); }
+.finding.low { border-left-color: var(--faint); }
+.finding h3 { margin-top: 0; font-size: 18px; }
+.finding-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.evidence { margin-top: 10px; padding: 10px 12px; background: var(--soft); border-radius: 7px; font-size: 14px; }
+.evidence code { white-space: normal; }
+.ck-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.ck-flow .step { max-width: 250px; padding: 9px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; }
+.ck-flow .step.ok { background: var(--green-soft); border-color: #b7e0c9; }
+.ck-flow .step.warn { background: var(--amber-soft); border-color: #efd39f; }
+.ck-flow .step.bad { background: var(--red-soft); border-color: #efc1bd; }
+.ck-flow .arrow { color: var(--muted); }
+/* diagrams in task files: figure.ck-diagram > svg (groups, nodes, edges) + ul.ck-legend */
+.ck-diagram { margin: 16px 0 22px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow-x: auto; }
+.ck-diagram svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: inherit; }
+@media screen { .ck-diagram[data-diagram] svg { min-width: 900px; } }
+.ck-diagram figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.ck-diagram .grp { fill: var(--soft); stroke: #c9d2cc; stroke-dasharray: 6 4; }
+.ck-diagram .grp-title { font-size: 15px; font-weight: 650; fill: var(--ink); }
+.ck-diagram .grp-sub { font-size: 12.5px; fill: var(--muted); }
+.ck-diagram .node { fill: var(--bg); stroke: #b9c4bd; stroke-width: 1.2; }
+.ck-diagram .node.key { fill: var(--solution-soft); stroke: var(--brand); stroke-width: 1.8; }
+.ck-diagram .node.new { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.6; }
+.ck-diagram .node.ext { fill: var(--amber-soft); stroke: var(--amber); stroke-dasharray: 5 4; }
+.ck-diagram .node.bad { fill: var(--red-soft); stroke: var(--red); }
+.ck-diagram .t { font-size: 14.5px; font-weight: 650; fill: var(--ink); }
+.ck-diagram .s { font-size: 12.5px; fill: var(--muted); }
+.ck-diagram .edge { fill: none; stroke: var(--delivery); stroke-width: 1.6; }
+.ck-diagram .edge.write { stroke: var(--red); }
+.ck-diagram .edge.async { stroke: var(--green); stroke-dasharray: 6 5; }
+.ck-diagram .edge.unsure { stroke: var(--faint); stroke-dasharray: 2 4; }
+.ck-diagram .edge-label { font-size: 12px; fill: var(--muted); }
+.ck-diagram .head { fill: var(--delivery); } .ck-diagram .head.write { fill: var(--red); }
+.ck-diagram .head.async { fill: var(--green); } .ck-diagram .head.unsure { fill: var(--faint); }
+.ck-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.ck-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ck-legend .ln { width: 28px; border-top: 2px solid var(--delivery); }
+.ck-legend .ln.write { border-color: var(--red); } .ck-legend .ln.async { border-top-style: dashed; border-color: var(--green); }
+.ck-legend .ln.unsure { border-top-style: dotted; border-color: var(--faint); }
+.ck-legend .bx { width: 22px; height: 14px; border: 1.5px solid #b9c4bd; border-radius: 3px; background: var(--bg); }
+.ck-legend .bx.key { background: var(--solution-soft); border-color: var(--brand); } .ck-legend .bx.new { background: var(--green-soft); border-color: var(--green); }
+.ck-legend .bx.ext { background: var(--amber-soft); border: 1.5px dashed var(--amber); } .ck-legend .bx.bad { background: var(--red-soft); border-color: var(--red); }
+
+/* UI mockups in visual-spec: figure.ck-mock > .ck-mock-screen; override --mk-* from the project design system */
+.ck-mock { --mk-brand: #1868db; --mk-cta: #e9680c; --mk-ink: #292a2e; --mk-muted: #505258; --mk-line: #dddee1; --mk-bg: #f8f8f8; --mk-surface: #fff;
+  margin: 16px 0 24px; }
+.ck-mock figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.ck-mock-screen { max-width: 100%; overflow: hidden; border: 1px solid var(--mk-line); border-radius: 10px; background: var(--mk-bg); color: var(--mk-ink); font: 13px/1.45 Roboto, system-ui, sans-serif; }
+.ck-mock-screen :is(h3, h4) { margin: 4px 0; font-size: 18px; line-height: 1.3; }
+.ck-mock-screen a { color: var(--mk-brand); text-decoration: none; }
+.ck-mock-bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: var(--mk-surface); border-bottom: 1px solid var(--mk-line); }
+.ck-mock-bar .brand { font-weight: 700; color: var(--mk-brand); } .ck-mock-bar .sp { flex: 1; }
+.ck-mock-layout { display: grid; grid-template-columns: 160px minmax(0, 1fr); }
+.ck-mock-side { padding: 10px 8px; background: var(--mk-surface); border-right: 1px solid var(--mk-line); }
+.ck-mock-side a { display: block; padding: 6px 8px; border-radius: 6px; color: var(--mk-ink); white-space: nowrap; }
+.ck-mock-side a.on { background: color-mix(in srgb, var(--mk-brand) 10%, #fff); color: var(--mk-brand); font-weight: 500; }
+.ck-mock-main { min-width: 0; padding: 12px 16px; }
+.ck-mock-crumb, .ck-mock-meta { font-size: 12px; color: var(--mk-muted); }
+.ck-mock-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .ck-mock-head > :first-child { flex: 1; }
+.ck-mock-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; padding: 8px; background: var(--mk-surface); border: 1px solid var(--mk-line); border-radius: 8px; }
+.ck-mock-input, .ck-mock-filter :is(input, select) { font: inherit; min-width: 0; padding: 5px 8px; border: 1px solid #b7b9be; border-radius: 4px; background: #fff; color: inherit; }
+.ck-mock-btn { font: inherit; padding: 6px 12px; border: 1px solid var(--mk-line); border-radius: 4px; background: var(--mk-surface); color: inherit; cursor: default; }
+.ck-mock-btn.primary { background: var(--mk-cta); border-color: var(--mk-cta); color: #fff; }
+.ck-mock-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.ck-mock-card { padding: 10px; background: var(--mk-surface); border: 1px solid var(--mk-line); border-radius: 8px; }
+.ck-mock-card > span, .ck-mock-card > small { display: block; font-size: 11.5px; color: var(--mk-muted); } .ck-mock-card > b { font-size: 19px; }
+.ck-mock-scroll { overflow-x: auto; background: var(--mk-surface); border: 1px solid var(--mk-line); border-radius: 8px; }
+.ck-mock-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ck-mock-table th { padding: 6px 8px; text-align: left; white-space: nowrap; font-size: 10.5px; text-transform: uppercase; color: var(--mk-muted); border-bottom: 2px solid var(--mk-line); }
+.ck-mock-table td { padding: 5px 8px; white-space: nowrap; border-bottom: 1px solid #f0f1f2; }
+.ck-mock-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ck-mock-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #f0f1f2; color: var(--mk-muted); }
+.ck-mock-badge.ok { background: #dcfff1; color: #216e4e; } .ck-mock-badge.warn { background: #fff5db; color: #9e4c00; } .ck-mock-badge.bad { background: #ffeceb; color: #ae2e24; }
+.ck-mock-alert { margin: 0 0 10px; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; background: #ffeceb; color: #ae2e24; }
+.ck-mock-alert.warn { background: #fff5db; color: #9e4c00; } .ck-mock-alert.ok { background: #dcfff1; color: #216e4e; }
+.ck-mock-empty { padding: 22px; text-align: center; background: var(--mk-surface); border: 1px dashed var(--mk-line); border-radius: 8px; }
+.ck-mock-note { margin: 8px 0 0; font-size: 11.5px; color: var(--mk-muted); }
+.ck-mock-phone { width: 390px; max-width: 100%; border: 8px solid #292a2e; border-radius: 26px; overflow: hidden; }
+.ck-mock-phone .ck-mock-screen { border: 0; border-radius: 0; }
+.ck-mock-phone .ck-mock-layout { grid-template-columns: 1fr; } .ck-mock-phone .ck-mock-side { display: none; }
+.ck-mock-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ck-mock-states > .ck-mock { margin: 0; }
+
+/* CLI mockups: figure.ck-mock > .ck-term (terminal output) */
+.ck-term { max-width: 100%; overflow: hidden; border: 1px solid #2c3833; border-radius: 8px; background: #1c2421; }
+.ck-term-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: #26302c; color: #9fb0a8; font-size: 12px; }
+.ck-term-bar i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #4a5751; }
+.ck-term-bar span { margin-left: 6px; }
+.ck-term pre { margin: 0; padding: 10px 12px; overflow-x: auto; border: 0; border-radius: 0; background: transparent; color: #dce6e1; font-size: 12.5px; line-height: 1.55; }
+.ck-term .p, .ck-term .ok, .ck-term .add { color: #7fd1a8; } .ck-term .c { color: #f3f7f5; font-weight: 600; } .ck-term .d { color: #8b9b94; }
+.ck-term .w { color: #f0c36b; } .ck-term .e, .ck-term .del { color: #f28b82; } .ck-term .h { color: #9cc3f0; }
+@media (max-width: 700px) { .ck-mock-layout { grid-template-columns: 1fr; } .ck-mock-side { display: none; } }
+.callout-danger, .callout-warn, .callout-ok { margin: 12px 0; padding: 12px 15px; border-left: 4px solid; border-radius: 0 8px 8px 0; }
+.callout-danger { border-color: var(--red); background: var(--red-soft); }
+.callout-warn { border-color: var(--amber); background: var(--amber-soft); }
+.callout-ok { border-color: var(--green); background: var(--green-soft); }
+.small { font-size: 13.5px; color: var(--muted); }
+
+/* runbook (section[data-section="runbook"]): one .rb-step per server step, .rb-gate for stop points */
+.rb-step { margin: 18px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; }
+.rb-step > h4 { margin-top: 0; }
+.rb-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.rb-meta b { color: var(--ink); }
+.rb-kind { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; }
+.rb-kind.ro { background: var(--green-soft); color: var(--green); }
+.rb-kind.change { background: var(--amber-soft); color: var(--amber); }
+.rb-kind.impact { background: var(--red-soft); color: var(--red); }
+.rb-kind.stop { background: var(--ink); color: #fff; }
+.rb-label { margin: 12px 0 4px; font-weight: 650; }
+.rb-gate { margin: 18px 0; padding: 10px 14px; border-left: 4px solid var(--ink); border-radius: 0 8px 8px 0; background: var(--soft); }
+
+@media (max-width: 900px) {
+  .ck-layout { display: block; }
+  .ck-sidebar { position: sticky; z-index: 5; height: auto; flex-direction: row; align-items: center; gap: 12px; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
+  .ck-brand { flex: none; font-size: 15px; }
+  .ck-brand small, .ck-side-note, .ck-nav-group { display: none; }
+  .ck-nav { display: flex; gap: 4px; overflow-x: auto; }
+  .ck-nav a { white-space: nowrap; font-size: 13px; padding: 5px 9px; }
+  .ck-nav a span { display: none; }
+  section[data-section], .ck-part { scroll-margin-top: 64px; }
+}
+@media (max-width: 640px) {
+  .ck-header { padding-top: 24px; }
+  .ck-part { padding: 18px; }
+  .ck-stat, .ck-stat + .ck-stat { padding: 12px 10px; }
+  [data-ac], [data-task], [data-invariant] { padding-left: 0; padding-top: 34px; }
+  [data-ac]::before, [data-task]::before, [data-invariant]::before { top: 8px; max-width: 100%; }
+}
+@media print {
+  .ck-sidebar, .ck-filter, .ck-next button { display: none; }
+  .ck-layout { display: block; }
+  section[data-section] { break-inside: avoid; }
+}
+
+</style>
+<script type="application/json" id="ck-meta">
+{
+  "schema": "ck-task/1",
+  "key": "task-20261219-xiangqi",
+  "title": "Bổ sung cờ tướng với bài học và chức năng như cờ vua, chuyển nhanh bằng icon góc phải",
+  "type": "feature",
+  "lane": "standard",
+  "status": "analyzed",
+  "source": "text",
+  "source_url": "text",
+  "created_at": "2026-12-19T22:53:11+07:00",
+  "updated_at": "2026-12-19T22:53:11+07:00",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "agent_hint": "cloud",
+  "verify": {
+    "rounds": 0,
+    "max_rounds": 2,
+    "result": null,
+    "report": "task-20261219-xiangqi/test-report.html"
+  },
+  "jira": {
+    "comment_id": null,
+    "transition": null
+  }
+}
+</script>
+</head>
+<body>
+<header class="ck-header">
+<p class="ck-eyebrow"><a href="text">text</a></p>
+<h1>task-20261219-xiangqi · Bổ sung cờ tướng với bài học và chức năng như cờ vua, chuyển nhanh bằng icon góc phải</h1>
+<div class="ck-status" data-ck-status></div>
+</header>
+<main class="ck-main">
+
+<section data-section="request">
+<h2>Yêu cầu</h2>
+<p>Yêu cầu dạng text từ người dùng: <q>bổ sung cờ tướng có các bài học và chức năng như cờ vua. Cho phép chuyển đổi nhanh ở icon ở góc bên phải.</q></p>
+<ul>
+<li>App Kỳ Trạm hiện chỉ dạy cờ vua. Cần thêm <b>cờ tướng</b>.</li>
+<li>Cờ tướng có <b>bài học</b> và <b>các chức năng giống cờ vua</b>: Hôm nay, Học, Puzzles, Chơi (ván tập, khai cuộc), Hồ sơ.</li>
+<li>Có một <b>icon ở góc bên phải</b> để <b>chuyển nhanh</b> giữa cờ vua và cờ tướng.</li>
+</ul>
+<p>Yêu cầu không nói nguồn dữ liệu puzzle/khai cuộc cờ tướng, kiểu chữ trên quân, hay tiến độ hai môn có dùng chung không. Các điểm này được ghi thành giả định ở phần Phân tích để người dùng xác nhận.</p>
+</section>
+
+<section data-section="analysis">
+<h2>Phân tích</h2>
+<h3>Bối cảnh &amp; mục tiêu</h3>
+<p>Kỳ Trạm là web app tĩnh (HTML + JS thuần, chạy được từ <code>file://</code> và GitHub Pages) dạy cờ vua tiếng Việt. Người học Việt Nam chơi cờ tướng phổ biến hơn cờ vua. Mục tiêu: cùng một app, cùng trải nghiệm (lộ trình, puzzle, rating, chuỗi ngày, ván tập với cô Mia, khai cuộc), nhưng chọn được môn cờ bằng một chạm ở góc phải.</p>
+
+<h3>Yêu cầu chức năng</h3>
+<p><b>Đã chốt từ yêu cầu</b></p>
+<ul>
+<li>R1. Nút chuyển môn ở góc phải: mobile là góc trên bên phải; desktop là cuối thanh header. Một chạm đổi môn, ở lại đúng tab đang mở.</li>
+<li>R2. Cờ tướng có đủ 5 tab như cờ vua: Hôm nay, Học, Puzzles, Chơi (Ván tập + Khai cuộc), Hồ sơ.</li>
+<li>R3. Cờ tướng có lộ trình bài học theo chương, mở khóa tuần tự như cờ vua.</li>
+</ul>
+<p><b>Giả định (cần xác nhận khi duyệt plan)</b></p>
+<ul>
+<li>A1. <b>Luật</b>: luật cờ tướng chuẩn (cung, sông, cản mắt tượng, cản chân mã, pháo ăn qua ngòi, lộ mặt tướng, tốt qua sông đi ngang). Hết nước đi là <b>thua</b> (không hòa pat). Ván tập: lặp thế 3 lần thì hòa; 60 nước mỗi bên không ăn quân thì hòa. <i>Không</i> cài luật cấm chiếu dai/đuổi dai kiểu châu Á.</li>
+<li>A2. <b>Tọa độ &amp; ký hiệu</b>: tọa độ nội bộ theo UCCI (cột a–i, hàng 0–9 tính từ phía Đỏ; FEN UCCI). Biên bản hiển thị theo ký hiệu Việt: <code>P2-5</code> (bình), <code>M8.7</code> (tiến), <code>X1/1</code> (thoái), <code>Xt</code>/<code>Xs</code> khi hai quân cùng cột.</li>
+<li>A3. <b>Quân cờ</b>: quân tròn chữ Hán truyền thống (帥仕相傌俥炮兵 / 將士象馬車砲卒), tên tiếng Việt trong aria-label. Bên Đỏ đi trước.</li>
+<li>A4. <b>Puzzle</b>: không có kho puzzle cờ tướng mở (CC0) tương đương Lichess. Đề xuất: script <code>tools/build-xiangqi-puzzles.js</code> sinh thế cờ từ các ván máy tự đánh, chỉ giữ thế có <b>lời giải duy nhất</b> được engine chứng minh (chiếu hết 1/2/3 nước, bắt quân lợi). Kết quả đóng gói sẵn trong <code>src/xiangqi/puzzle-data.js</code> (khoảng 300–500 thế, 6–8 chủ đề), cộng ~20 thế viết tay cho chủ đề kinh điển (lộ mặt tướng, mã ngọa tào, song pháo).</li>
+<li>A5. <b>Khai cuộc</b>: không có dữ liệu thống kê mở. Đề xuất cây khai cuộc biên soạn tay (~60 thế: Pháo đầu, Bình phong mã, Thuận pháo, Nghịch pháo, Phản cung mã, Tiên nhân chỉ lộ, Phi tượng, Quá cung pháo, Sĩ giác pháo, Khởi mã) có tên và mô tả ngắn, <b>không có tỉ lệ thắng</b>. Chế độ Đoán nước chấm theo nước chính/nước phụ trong cây.</li>
+<li>A6. <b>Tiến độ</b>: mỗi môn có tiến độ riêng (bài đã giải, rating bắt đầu 600, lịch sử rating, puzzle hôm nay, ván tập dở). <b>Chuỗi ngày dùng chung</b>: luyện môn nào cũng tính. Xóa tiến độ trong Cài đặt xóa cả hai môn.</li>
+<li>A7. Cô Mia là huấn luyện viên chung cho cả hai môn. Lựa chọn môn lưu trong trình duyệt; lần đầu mở app vẫn vào cờ vua.</li>
+</ul>
+<p><b>Trường hợp biên</b>: chuyển môn khi đang ở màn giải/ván tập → về trang gốc của tab đó ở môn kia (ván dở vẫn được lưu riêng). Link sâu cũ (<code>#hoc/1/2</code>) mở theo môn đang chọn. Chưa có Firebase vẫn chạy.</p>
+
+<h3>Hiện trạng hệ thống</h3>
+<ul>
+<li>Routing hash + render trong <code>src/main.js:55</code> (<code>resolve</code>); danh sách id đã biết dựng từ biến global <code>chapters</code>, <code>puzzles</code>, <code>topicExercises</code> ở <code>src/main.js:8-9</code>.</li>
+<li>Tiến độ: <code>src/store.js:6</code> cố định khóa <code>ky-tram-progress-v2</code>; <code>load/save/clear</code> không nhận khóa (<code>src/store.js:49</code>, <code>:95</code>). Logic rating, chuỗi ngày, puzzle hôm nay độc lập với luật cờ → tái dùng được.</li>
+<li>Phiên giải cờ <code>src/player.js</code> chỉ dùng API kiểu chess.js (<code>new Chess(fen)</code>, <code>move</code>, <code>undo</code>, <code>get</code>, <code>turn</code>, <code>moves</code>, <code>isCheckmate</code>, <code>fen</code>) → tái dùng nếu luật cờ tướng có cùng API. Riêng <code>renderBoard</code> (<code>src/player.js:96</code>) vẽ lưới 8×8.</li>
+<li><code>src/views.js</code> đọc thẳng global <code>chapters</code>/<code>puzzleTopics</code>/<code>topicExercises</code> (<code>:19</code>, <code>:23</code>, <code>:61</code>, <code>:223-256</code>) và ký hiệu quân cờ vua.</li>
+<li><code>src/engine.js</code> gắn chặt nội bộ chess.js (<code>_board</code>, <code>_moves</code>); <code>src/coach.js</code> có nhận xét riêng cờ vua; <code>src/play.js:7</code> cố định khóa ván dở <code>ky-tram-game-v1</code>; khai cuộc dựa trên <code>src/opening-data.js</code> (Lichess).</li>
+<li>Header: trên mobile tab bar nằm đáy và không có header trên (<code>src/style.css:46-62</code>); từ 1024px có header sticky với tab bar bên phải (<code>src/style.css:341-349</code>). Hiện chưa có gì ở góc trên phải trên mobile.</li>
+<li>Test: <code>node --test tests/*.test.js</code>, nạp script vào vm theo thứ tự <code>index.html</code> (<code>tests/load.js</code>).</li>
+</ul>
+</section>
+
+<section data-section="solution">
+<h2>Giải pháp</h2>
+<h3>Thiết kế</h3>
+<p><b>Ý chính</b>: thêm một lớp <code>Variants</code> nhỏ. Mỗi môn là một "gói" cùng hình dạng: luật cờ, vẽ bàn, ký hiệu quân, lộ trình, chủ đề puzzle, engine, nhận xét của cô Mia, khai cuộc, khóa lưu trữ. <code>main.js</code>, <code>views.js</code>, <code>play.js</code> đọc gói đang bật thay vì global. Gói cờ vua bọc lại code hiện có, không đổi hành vi. Gói cờ tướng là code mới trong <code>src/xiangqi/</code>.</p>
+<ol>
+<li><b>Luật cờ tướng</b> <code>src/xiangqi/rules.js</code> → <code>XiangqiRules.Xiangqi</code> có cùng API con mà <code>Player</code>/<code>Coach</code> dùng: <code>fen()</code>, <code>turn()</code> (<code>'w'</code> = Đỏ), <code>get(sq)</code>, <code>board()</code>, <code>move({from,to})</code> (ném lỗi khi sai luật), <code>undo()</code>, <code>moves({square, verbose})</code>, <code>inCheck()</code>, <code>isCheckmate()</code>, <code>isGameOver()</code>, <code>history()</code>, <code>moveNumber()</code>, <code>isThreefoldRepetition()</code>, cộng <code>notation(move)</code> sinh ký hiệu Việt. Biểu diễn mảng 90 ô, sinh nước giả hợp lệ rồi lọc nước để tướng bị chiếu/lộ mặt tướng.</li>
+<li><b>Bàn cờ</b> <code>src/xiangqi/board.js</code>: SVG nền (đường kẻ, cung, sông "Sở hà · Hán giới", dấu vị trí pháo/tốt) + 90 nút trong suốt đặt tại giao điểm (grid 9×10). Giữ đúng hành vi bàn cờ vua: chọn quân, chấm nước đi được, ô vừa đi, ô gợi ý, phím mũi tên (bước 9 theo hàng). Lật bàn khi cầm Đen.</li>
+<li><b>Player</b>: <code>createSession(exercise, variant)</code> lấy lớp luật từ gói; <code>renderBoard</code> chuyển cho gói. Cờ tướng không có phong cấp nên không mở hộp thoại phong cấp.</li>
+<li><b>Store</b>: <code>load/save/clear</code> nhận khóa (mặc định giữ <code>ky-tram-progress-v2</code>). Cờ tướng dùng <code>ky-tram-xiangqi-progress-v1</code>. Chuỗi ngày hiển thị = hợp ngày luyện của hai môn.</li>
+<li><b>Nút chuyển môn</b>: <code>&lt;button class="variant-switch"&gt;</code> trong header. Mobile (&lt;1024px): cố định góc trên phải trên 5 màn gốc của tab, ẩn trên màn giải/ván tập/khai cuộc để không đè nút của <code>player-top</code>. Desktop: phần tử cuối header, luôn hiện. Icon là quân của môn <i>kia</i> (đang cờ vua hiện "帥", đang cờ tướng hiện "♞") kèm chữ nhỏ "Cờ tướng"/"Cờ vua"; <code>aria-label="Chuyển sang cờ tướng"</code>. Bấm → lưu <code>ky-tram-variant</code> → đổi <code>data-variant</code> trên body (đổi màu nhấn, biểu tượng tab) → về hash gốc của tab hiện tại → render lại.</li>
+<li><b>Nội dung cờ tướng</b> (<code>src/xiangqi/curriculum.js</code>): 5 chương, ~22 bài, ~28 thế cờ:
+  <ul>
+  <li>Cách đi quân: Xe, Pháo (đi và ăn qua ngòi), Mã (cản chân), Tượng (cản mắt, không qua sông), Sĩ, Tướng (trong cung, lộ mặt tướng), Tốt (qua sông đi ngang).</li>
+  <li>Chiếu hết cơ bản: chiếu hết bằng xe, song xe, pháo trùng, mã ngọa tào, lộ mặt tướng, xe pháo.</li>
+  <li>Khai cuộc: Pháo đầu, Bình phong mã, ra xe sớm, đáp Thuận pháo/Nghịch pháo.</li>
+  <li>Chiến thuật: bắt đôi bằng mã, ghim bằng pháo/xe, đòn mở, thí quân.</li>
+  <li>Tàn cuộc: tốt thắng tướng trơ, xe thắng sĩ, mã tốt.</li>
+  </ul>
+  Mọi thế cờ được test tự động: nước giải hợp lệ, thế cuối chiếu hết khi đề nói chiếu hết.</li>
+<li><b>Puzzles</b>: theo A4. Script sinh + kiểm chứng lời giải duy nhất; <code>src/xiangqi/puzzle-topics.js</code> chia nhóm Chiếu hết / Chiến thuật / Tàn cuộc như cờ vua; rating thế cờ ước theo độ sâu lời giải và số nước hợp lệ.</li>
+<li><b>Ván tập</b>: <code>src/xiangqi/engine.js</code> (alpha-beta + bảng giá trị vị trí cờ tướng, 3 mức Dễ/Vừa/Khó như cờ vua) và <code>src/xiangqi/coach.js</code> (nhãn Tốt nhất/Tốt/Thiếu chính xác/Sai lầm; lý do: quân bị treo, bỏ lỡ ăn quân, để lộ mặt tướng, nguyên tắc khai cuộc như ra xe, lên mã, đừng đi tướng/sĩ sớm). <code>play.js</code> nhận <code>Coach</code>/<code>Engine</code>/khóa ván dở từ gói; khóa cờ tướng <code>ky-tram-xiangqi-game-v1</code>.</li>
+<li><b>Khai cuộc</b>: theo A5, <code>src/xiangqi/openings.js</code> cùng API <code>lookup/name/grade/available/meta</code> với <code>src/openings.js</code>; <code>Views.explorer</code> ẩn cột tỉ lệ thắng khi gói không có số liệu.</li>
+</ol>
+<p><b>Phương án đã cân nhắc</b>: (a) app cờ tướng riêng ở trang khác — trùng lặp toàn bộ UI, không chuyển nhanh được, loại. (b) Nhét điều kiện <code>if (xiangqi)</code> rải rác trong mọi file — dễ làm hỏng cờ vua, loại. (c) <b>Gói theo môn + giao diện chung</b> — chọn, vì Player/Store/Views đã gần như độc lập với luật.</p>
+
+<figure class="ck-diagram" id="dg-variant">
+<svg viewBox="0 0 960 520" role="img" aria-labelledby="dg-variant-t dg-variant-d">
+  <title id="dg-variant-t">Kiến trúc chuyển môn cờ vua / cờ tướng</title>
+  <desc id="dg-variant-d">Nút chuyển ở header lưu lựa chọn và báo router; router lấy gói môn đang bật từ Variants; Store đọc ghi khóa riêng theo môn; gói cờ vua giữ nguyên, gói cờ tướng là mới.</desc>
+  <defs>
+    <marker id="dg-variant-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10z"/></marker>
+    <marker id="dg-variant-aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head write" d="M0,0 L10,5 L0,10z"/></marker>
+  </defs>
+  <rect class="node new" x="40" y="20" width="400" height="64" rx="8"/>
+  <text class="t" x="56" y="46">Nút chuyển môn (mới)</text><text class="s" x="56" y="68">header · góc phải · index.html, style.css</text>
+  <rect class="node ext" x="560" y="20" width="360" height="64" rx="8"/>
+  <text class="t" x="576" y="46">localStorage</text><text class="s" x="576" y="68">variant · progress · game theo từng môn</text>
+  <rect class="node key" x="40" y="120" width="400" height="64" rx="8"/>
+  <text class="t" x="56" y="146">main.js · router + render (sửa)</text><text class="s" x="56" y="168">đọc gói đang bật thay cho biến global</text>
+  <rect class="node key" x="560" y="120" width="360" height="64" rx="8"/>
+  <text class="t" x="576" y="146">Store (sửa)</text><text class="s" x="576" y="168">khóa theo môn · chuỗi ngày gộp hai môn</text>
+  <rect class="node new" x="240" y="220" width="480" height="64" rx="8"/>
+  <text class="t" x="256" y="246">Variants (mới) · src/variants.js</text><text class="s" x="256" y="268">Player · Views · Play dùng gói đang bật</text>
+  <rect class="grp" x="20" y="310" width="440" height="196" rx="10"/>
+  <text class="grp-title" x="36" y="334">Gói cờ vua</text><text class="grp-sub" x="36" y="350">code hiện có, giữ nguyên hành vi</text>
+  <rect class="node" x="40" y="362" width="400" height="64" rx="8"/>
+  <text class="t" x="56" y="388">chess.js · engine · coach</text><text class="s" x="56" y="410">renderBoard 8×8 · phong cấp</text>
+  <rect class="node" x="40" y="432" width="400" height="64" rx="8"/>
+  <text class="t" x="56" y="458">curriculum · puzzle-data · openings</text><text class="s" x="56" y="480">Lichess CC0 · 22 bài · 3.695 puzzle</text>
+  <rect class="grp" x="500" y="310" width="440" height="196" rx="10"/>
+  <text class="grp-title" x="516" y="334">Gói cờ tướng</text><text class="grp-sub" x="516" y="350">src/xiangqi/ (mới)</text>
+  <rect class="node new" x="520" y="362" width="400" height="64" rx="8"/>
+  <text class="t" x="536" y="388">rules · board · engine · coach</text><text class="s" x="536" y="410">luật UCCI · bàn 9×10 · ký hiệu Việt</text>
+  <rect class="node new" x="520" y="432" width="400" height="64" rx="8"/>
+  <text class="t" x="536" y="458">curriculum · puzzles · openings</text><text class="s" x="536" y="480">bài viết tay · puzzle sinh + kiểm chứng</text>
+  <path class="edge" d="M240,84 V120" marker-end="url(#dg-variant-a)"/>
+  <text class="edge-label" x="248" y="106">đổi môn</text>
+  <path class="edge write" d="M440,52 H560" marker-end="url(#dg-variant-aw)"/>
+  <text class="edge-label" x="458" y="44">lưu variant</text>
+  <path class="edge" d="M440,152 H560" marker-end="url(#dg-variant-a)"/>
+  <text class="edge-label" x="454" y="144">load/save(khóa)</text>
+  <path class="edge write" d="M740,120 V84" marker-end="url(#dg-variant-aw)"/>
+  <path class="edge" d="M300,184 V220" marker-end="url(#dg-variant-a)"/>
+  <path class="edge" d="M360,284 V310" marker-end="url(#dg-variant-a)"/>
+  <path class="edge" d="M600,284 V310" marker-end="url(#dg-variant-a)"/>
+</svg>
+<ul class="ck-legend">
+  <li><span class="ln"></span>Gọi / đọc</li><li><span class="ln write"></span>Ghi dữ liệu</li>
+  <li><span class="bx new"></span>Thành phần mới</li><li><span class="bx ext"></span>Ngoài code app</li>
+</ul>
+<figcaption>Đề xuất. Nguồn hiện trạng: <code>src/main.js:8-9</code>, <code>src/main.js:55</code>, <code>src/store.js:6</code>, <code>src/player.js:96</code>, <code>src/play.js:7</code>.</figcaption>
+</figure>
+
+<h3>File / module</h3>
+<ul>
+<li><b>Mới</b>: <code>src/variants.js</code>; <code>src/xiangqi/rules.js</code>, <code>board.js</code>, <code>curriculum.js</code>, <code>puzzle-data.js</code>, <code>puzzle-topics.js</code>, <code>engine.js</code>, <code>coach.js</code>, <code>openings.js</code>; <code>tools/build-xiangqi-puzzles.js</code>; test <code>tests/xiangqi-rules.test.js</code>, <code>xiangqi-content.test.js</code>, <code>xiangqi-engine.test.js</code>, <code>variants.test.js</code>.</li>
+<li><b>Sửa</b>: <code>index.html</code> (nút chuyển, nạp script), <code>src/style.css</code> (nút chuyển, bàn cờ tướng, màu theo <code>data-variant</code>), <code>src/main.js</code>, <code>src/player.js</code>, <code>src/store.js</code>, <code>src/views.js</code>, <code>src/play.js</code>, <code>tests/load.js</code> (nếu cần), <code>tests/store.test.js</code> (khóa theo môn), <code>README.md</code>.</li>
+<li><b>Không đổi</b>: <code>vendor/chess.js</code>, <code>src/engine.js</code>, <code>src/coach.js</code>, <code>src/openings.js</code>, dữ liệu cờ vua, <code>src/account.js</code>, Firebase rules.</li>
+</ul>
+
+<h3>Ngoài phạm vi · Rủi ro</h3>
+<ul>
+<li><b>Ngoài phạm vi</b>: luật cấm chiếu dai/đuổi dai châu Á; thống kê tỉ lệ thắng khai cuộc thật; đồng bộ tiến độ lên Firebase; cờ úp, cờ thế lớn; tùy chọn quân chữ Việt thay chữ Hán (có thể làm sau).</li>
+<li><b>Rủi ro</b>: (1) refactor global → gói làm hỏng cờ vua → bám test hiện có + AC-2 chụp lại màn cờ vua. (2) engine cờ tướng JS thuần chậm trên điện thoại → giới hạn thời gian mỗi nước như engine cờ vua, mức Khó độ sâu 3. (3) puzzle sinh tự động có thể "máy móc" → chỉ giữ thế có lời giải duy nhất, lọc thế mở đầu/thế quá ít quân; số lượng puzzle có thể ít hơn cờ vua. (4) tải thêm ~200–400 KB JS dữ liệu → script <code>defer</code>, vẫn chạy offline. (5) chuyển môn khi đang ván tập → ván được lưu trước khi đổi.</li>
+</ul>
+</section>
+
+<section data-section="invariants">
+<h2>Quy tắc không được phá</h2>
+<ul>
+<li data-invariant="INV-1">Tiến độ cờ vua hiện có (khóa <code>ky-tram-progress-v2</code>, <code>ky-tram-progress-v1</code>, <code>ky-tram-game-v1</code>) đọc và ghi đúng như cũ; người dùng cũ không mất bài đã giải, rating hay ván dở.</li>
+<li data-invariant="INV-2">Rating chỉ tính lần thử đầu của mỗi puzzle, riêng từng môn; bài học không đổi rating (giữ quy tắc của <code>Store.canRate</code>/<code>ratePuzzle</code>).</li>
+<li data-invariant="INV-3">App vẫn chạy khi mở trực tiếp <code>index.html</code> (offline, không cần build), và khi chưa cấu hình Firebase.</li>
+</ul>
+</section>
+
+<section data-section="acceptance">
+<h2>Tiêu chí kiểm tra</h2>
+<ul>
+<li data-ac="AC-1" data-status="pending">Nút chuyển môn: ở 390px nằm góc trên bên phải của 5 màn gốc (Hôm nay, Học, Puzzles, Chơi, Hồ sơ) và không hiện trên màn giải/ván tập; ở 1280px là phần tử cuối header. Bấm đổi môn trong một chạm, ở lại đúng tab (từ màn con thì về màn gốc của tab), tải lại trang vẫn giữ môn đã chọn; dùng được bằng bàn phím và có aria-label đúng môn sẽ chuyển tới.</li>
+<li data-ac="AC-2" data-status="pending">Ở chế độ cờ vua, mọi màn hình và tiến độ không đổi: toàn bộ test cũ pass, tiến độ ở các khóa cũ được giữ, ảnh chụp Hôm nay/Học/màn giải ở 390px và 1280px khớp bản trước thay đổi (ngoài nút chuyển mới).</li>
+<li data-ac="AC-3" data-status="pending">Luật cờ tướng đúng (test tự động): nước đi của từng quân, cung, sông, cản mắt tượng, cản chân mã, pháo ăn qua đúng một ngòi, tốt qua sông đi ngang, cấm lộ mặt tướng, cấm tự để tướng bị chiếu, chiếu hết, hết nước đi = thua, ký hiệu Việt (<code>P2-5</code>, <code>M8.7</code>, <code>X1/1</code>, <code>Xt/Xs</code>).</li>
+<li data-ac="AC-4" data-status="pending">Tab Học ở chế độ cờ tướng có 5 chương mở khóa tuần tự; mở một bài thấy bàn 9×10 có sông và cung, chọn quân hiện chấm nước đi được, đi đúng báo thành công, đi sai báo thử lại, gợi ý hai nấc (chữ rồi tô quân), giọng đọc phản hồi hoạt động như cờ vua; mọi thế cờ trong lộ trình có lời giải hợp lệ (test).</li>
+<li data-ac="AC-5" data-status="pending">Tab Puzzles ở chế độ cờ tướng có các chủ đề theo nhóm Chiếu hết / Chiến thuật / Tàn cuộc; giải đúng lần đầu tăng rating cờ tướng, sai hoặc dùng gợi ý thì giảm; rating cờ vua không đổi; Hôm nay cờ tướng có puzzle hôm nay cố định trong ngày; mọi puzzle đóng gói có lời giải duy nhất được kiểm chứng (test).</li>
+<li data-ac="AC-6" data-status="pending">Ván tập cờ tướng với cô Mia: chọn bên (Đỏ/Đen/Ngẫu nhiên) và mức (Dễ/Vừa/Khó), máy đáp trong ≤ 2 giây ở mức Khó trên desktop, mỗi nước người chơi có nhãn và lý do, có đi lại, gợi ý, xin thua, kết thúc ván khi chiếu hết/hết nước/hòa; ván dở lưu riêng và khôi phục sau khi tải lại hoặc chuyển môn qua lại; ván cờ vua dở không bị ảnh hưởng.</li>
+<li data-ac="AC-7" data-status="pending">Khám phá khai cuộc cờ tướng: hiện tên thế khai cuộc và các nước tiếp theo trong cây (không có cột tỉ lệ thắng), biên bản theo ký hiệu Việt; chế độ Đoán nước báo đúng/nước phụ/nước ngoài cây rồi đi tiếp theo nước chính.</li>
+<li data-ac="AC-8" data-status="pending">Hồ sơ và Hôm nay hiển thị rating, bài đã học, cột mốc của môn đang chọn; chuỗi ngày tính cả ngày luyện hai môn; Cài đặt › Xóa tiến độ xóa tiến độ và ván dở của cả hai môn (nội dung xác nhận nói rõ).</li>
+<li data-ac="AC-9" data-status="pending">Ở 390px và 1280px không có cuộn ngang, bàn cờ tướng vừa khung và đủ lớn để chạm (giao điểm ≥ 34px ở 390px); phím mũi tên di chuyển giữa các giao điểm; app chạy khi mở từ <code>file://</code>.</li>
+</ul>
+</section>
+
+<section data-section="tasks">
+<h2>Task</h2>
+<ol>
+<li data-task="T1" data-satisfies="AC-3" data-done="false">Viết <code>src/xiangqi/rules.js</code> (FEN UCCI, sinh nước, chiếu, chiếu hết, lặp thế, ký hiệu Việt) và <code>tests/xiangqi-rules.test.js</code> phủ từng luật trong AC-3 (viết test trước).</li>
+<li data-task="T2" data-satisfies="AC-1 AC-2" data-done="false">Chụp baseline màn cờ vua (390/1280). Thêm <code>src/variants.js</code>, cho <code>Store</code> nhận khóa, chuyển <code>main.js</code>/<code>views.js</code>/<code>player.js</code>/<code>play.js</code> sang đọc gói đang bật (gói cờ vua bọc code cũ). Chạy lại toàn bộ test cũ; thêm test giữ nguyên khóa cũ (INV-1).</li>
+<li data-task="T3" data-satisfies="AC-1" data-done="false">Nút chuyển môn trong header + CSS mobile/desktop, lưu <code>ky-tram-variant</code>, điều hướng về màn gốc của tab, <code>data-variant</code> trên body; test <code>variants.test.js</code> cho ánh xạ hash khi chuyển.</li>
+<li data-task="T4" data-satisfies="AC-4 AC-9" data-done="false">Vẽ bàn cờ tướng <code>src/xiangqi/board.js</code> (SVG nền + nút giao điểm, lật bàn, phím mũi tên 9 cột) và CSS responsive.</li>
+<li data-task="T5" data-satisfies="AC-4" data-done="false">Biên soạn <code>src/xiangqi/curriculum.js</code> (5 chương ~22 bài) và <code>tests/xiangqi-content.test.js</code> kiểm mọi thế cờ: FEN hợp lệ, nước giải hợp lệ, chiếu hết khi đề yêu cầu.</li>
+<li data-task="T6" data-satisfies="AC-5" data-done="false">Viết <code>src/xiangqi/engine.js</code> + <code>tools/build-xiangqi-puzzles.js</code> sinh và kiểm chứng puzzle lời giải duy nhất; đóng gói <code>puzzle-data.js</code> + <code>puzzle-topics.js</code> (kèm thế viết tay); test kiểm lời giải; nối Puzzles/puzzle hôm nay vào gói.</li>
+<li data-task="T7" data-satisfies="AC-6" data-done="false">Viết <code>src/xiangqi/coach.js</code> (nhãn, lý do, đi lại, gợi ý, xin thua, kết quả, serialize) + <code>tests/xiangqi-engine.test.js</code> (engine chọn nước ăn quân/chiếu hết, giới hạn thời gian); nối vào <code>play.js</code> với khóa ván dở riêng.</li>
+<li data-task="T8" data-satisfies="AC-7" data-done="false">Biên soạn cây khai cuộc <code>src/xiangqi/openings.js</code> cùng API khai cuộc cờ vua; <code>Views.explorer</code> ẩn số liệu khi gói không có; test mọi nước trong cây hợp lệ.</li>
+<li data-task="T9" data-satisfies="AC-8 AC-2" data-done="false">Hôm nay/Hồ sơ theo môn đang chọn, chuỗi ngày gộp hai môn, Xóa tiến độ xóa cả hai môn (sửa nội dung hộp thoại); test Store cho chuỗi ngày gộp và xóa.</li>
+<li data-task="T10" data-satisfies="AC-9 AC-2" data-done="false">Kiểm tra trên trình duyệt ở 390/1280 và <code>file://</code>, so ảnh cờ vua với baseline; cập nhật <code>README.md</code> (cờ tướng, nguồn dữ liệu, script sinh puzzle).</li>
+</ol>
+</section>
+
+<section data-section="visual-spec">
+<h2>Visual spec (mockup đề xuất)</h2>
+<p>Mockup đề xuất, dữ liệu mẫu; nút và link chỉ minh họa. Màu, chữ, bo góc lấy từ <code>src/style.css</code> hiện tại.</p>
+<style>
+  .xq-mock{display:block;width:100%;max-width:270px;margin:6px auto}
+  .xq-mock .xq-bg{fill:#f1d9a6}
+  .xq-mock .xq-l{stroke:#7a5a2e;stroke-width:1}
+  .xq-mock .xq-river{fill:#7a5a2e;font-size:12px;font-weight:700}
+  .xq-mock .xq-p circle{fill:#fff8e8;stroke-width:1.6}
+  .xq-mock .xq-p.red circle{stroke:#c0392b}.xq-mock .xq-p.red text{fill:#c0392b;font-weight:700}
+  .xq-mock .xq-p.blk circle{stroke:#1e2240}.xq-mock .xq-p.blk text{fill:#1e2240;font-weight:700}
+  .xq-mock .xq-hint{fill:#a9d2f5;stroke:#2f86de;stroke-dasharray:3 2}
+  .vs-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#fff;border:2px solid #ece8dc;font-weight:800;font-size:12px;color:#1e2240}
+  .vs-btn i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff8e8;border:1.6px solid #c0392b;color:#c0392b;font-style:normal;font-size:14px}
+  .vs-btn.to-chess i{border-color:#1e2240;color:#1e2240;background:#efe8d2}
+  .vs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .vs-tabs{display:flex;justify-content:space-around;border-top:1px solid #ece8dc;padding-top:6px;font-size:10px;font-weight:800;color:#9a9ba6}
+  .vs-tabs b{color:#1e2240}
+</style>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="switch-mobile-chess" data-test="AC-1" style="--mk-brand:#1e2240;--mk-cta:#43bf78;--mk-bg:#faf8f2">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="vs-top"><strong>♞ Kỳ Trạm</strong><span class="vs-btn" aria-label="Chuyển sang cờ tướng"><i>帥</i>Cờ tướng</span></div>
+    <div class="ck-mock-crumb">Thứ Bảy, 19 tháng 12</div>
+    <div class="ck-mock-head"><h4>Chào bạn</h4></div>
+    <div class="ck-mock-cards"><div class="ck-mock-card"><span>Chuỗi ngày</span><b>🔥 5</b></div><div class="ck-mock-card"><span>Rating cờ vua</span><b>742</b></div></div>
+    <div class="ck-mock-alert ok">Tiếp tục học · Quân mã — Chương 1</div>
+    <div class="vs-tabs"><b>♚ Hôm nay</b><span>♞ Học</span><span>♝ Puzzles</span><span>♛ Chơi</span><span>Hồ sơ</span></div>
+  </div>
+</div></div>
+<figcaption>Hôm nay · cờ vua · 390px. Nút "帥 Cờ tướng" ở góc trên phải.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="switch-mobile-xiangqi" data-test="AC-8" style="--mk-brand:#c0392b;--mk-cta:#c0392b;--mk-bg:#faf8f2">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="vs-top"><strong>帥 Kỳ Trạm · Cờ tướng</strong><span class="vs-btn to-chess" aria-label="Chuyển sang cờ vua"><i>♞</i>Cờ vua</span></div>
+    <div class="ck-mock-crumb">Thứ Bảy, 19 tháng 12</div>
+    <div class="ck-mock-head"><h4>Chào bạn</h4></div>
+    <div class="ck-mock-cards"><div class="ck-mock-card"><span>Chuỗi ngày (cả hai môn)</span><b>🔥 5</b></div><div class="ck-mock-card"><span>Rating cờ tướng</span><b>600</b></div></div>
+    <div class="ck-mock-alert ok">Tiếp tục học · Quân pháo — Chương 1</div>
+    <div class="ck-mock-alert">Puzzle hôm nay · Chiếu hết 1 nước · Độ khó 650</div>
+    <div class="vs-tabs"><b>帥 Hôm nay</b><span>傌 Học</span><span>炮 Puzzles</span><span>俥 Chơi</span><span>Hồ sơ</span></div>
+  </div>
+</div></div>
+<figcaption>Sau khi bấm: Hôm nay · cờ tướng · 390px. Rating riêng, chuỗi ngày gộp.</figcaption>
+</figure>
+</div>
+
+<figure class="ck-mock" data-spec-id="switch-desktop" data-test="AC-1" style="--mk-brand:#1e2240;--mk-cta:#43bf78">
+<div class="ck-mock-screen">
+  <header class="ck-mock-bar"><span class="brand">♞ Kỳ Trạm</span><span class="sp"></span><span>♚ Hôm nay</span><span>♞ Học</span><span>♝ Puzzles</span><span>♛ Chơi</span><span>Hồ sơ</span><span class="vs-btn" aria-label="Chuyển sang cờ tướng"><i>帥</i>Cờ tướng</span></header>
+  <div class="ck-mock-main">
+    <div class="ck-mock-head"><h4>Học</h4></div>
+    <div class="ck-mock-note">Header 1280px: nút chuyển là phần tử cuối, sau tab Hồ sơ; hiện trên mọi màn (kể cả màn giải).</div>
+  </div>
+</div>
+<figcaption>Header desktop 1280px · chế độ cờ vua.</figcaption>
+</figure>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="xq-lesson" data-test="AC-4" style="--mk-brand:#c0392b;--mk-cta:#43bf78">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="vs-top"><span>←</span><span class="muted">Quân pháo</span><span>🔊</span></div>
+    <div class="ck-mock-crumb">● Đỏ đi · Thế cờ 1/2</div>
+    <div class="ck-mock-head"><h4>Pháo ăn qua ngòi</h4></div>
+    <svg class="xq-mock" viewBox="0 0 270 300" role="img" aria-label="Bàn cờ tướng minh họa"><rect x="0" y="0" width="270" height="300" rx="10" class="xq-bg"/><line class="xq-l" x1="15.0" y1="285.0" x2="255.0" y2="285.0"/><line class="xq-l" x1="15.0" y1="255.0" x2="255.0" y2="255.0"/><line class="xq-l" x1="15.0" y1="225.0" x2="255.0" y2="225.0"/><line class="xq-l" x1="15.0" y1="195.0" x2="255.0" y2="195.0"/><line class="xq-l" x1="15.0" y1="165.0" x2="255.0" y2="165.0"/><line class="xq-l" x1="15.0" y1="135.0" x2="255.0" y2="135.0"/><line class="xq-l" x1="15.0" y1="105.0" x2="255.0" y2="105.0"/><line class="xq-l" x1="15.0" y1="75.0" x2="255.0" y2="75.0"/><line class="xq-l" x1="15.0" y1="45.0" x2="255.0" y2="45.0"/><line class="xq-l" x1="15.0" y1="15.0" x2="255.0" y2="15.0"/><line class="xq-l" x1="15.0" y1="285.0" x2="15.0" y2="15.0"/><line class="xq-l" x1="45.0" y1="285.0" x2="45.0" y2="165.0"/><line class="xq-l" x1="45.0" y1="135.0" x2="45.0" y2="15.0"/><line class="xq-l" x1="75.0" y1="285.0" x2="75.0" y2="165.0"/><line class="xq-l" x1="75.0" y1="135.0" x2="75.0" y2="15.0"/><line class="xq-l" x1="105.0" y1="285.0" x2="105.0" y2="165.0"/><line class="xq-l" x1="105.0" y1="135.0" x2="105.0" y2="15.0"/><line class="xq-l" x1="135.0" y1="285.0" x2="135.0" y2="165.0"/><line class="xq-l" x1="135.0" y1="135.0" x2="135.0" y2="15.0"/><line class="xq-l" x1="165.0" y1="285.0" x2="165.0" y2="165.0"/><line class="xq-l" x1="165.0" y1="135.0" x2="165.0" y2="15.0"/><line class="xq-l" x1="195.0" y1="285.0" x2="195.0" y2="165.0"/><line class="xq-l" x1="195.0" y1="135.0" x2="195.0" y2="15.0"/><line class="xq-l" x1="225.0" y1="285.0" x2="225.0" y2="165.0"/><line class="xq-l" x1="225.0" y1="135.0" x2="225.0" y2="15.0"/><line class="xq-l" x1="255.0" y1="285.0" x2="255.0" y2="15.0"/><line class="xq-l" x1="105.0" y1="285.0" x2="165.0" y2="225.0"/><line class="xq-l" x1="165.0" y1="285.0" x2="105.0" y2="225.0"/><line class="xq-l" x1="105.0" y1="75.0" x2="165.0" y2="15.0"/><line class="xq-l" x1="165.0" y1="75.0" x2="105.0" y2="15.0"/><text class="xq-river" x="75.0" y="155.0" text-anchor="middle">Sở hà</text><text class="xq-river" x="195.0" y="155.0" text-anchor="middle">Hán giới</text><circle class="xq-hint" cx="225.0" cy="225.0" r="15.0"/><g class="xq-p red"><circle cx="135.0" cy="285.0" r="12.9"/><text x="135.0" y="289.8" text-anchor="middle" font-size="13.8">帥</text></g><g class="xq-p red"><circle cx="225.0" cy="225.0" r="12.9"/><text x="225.0" y="229.8" text-anchor="middle" font-size="13.8">炮</text></g><g class="xq-p blk"><circle cx="225.0" cy="105.0" r="12.9"/><text x="225.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g><g class="xq-p blk"><circle cx="225.0" cy="15.0" r="12.9"/><text x="225.0" y="19.8" text-anchor="middle" font-size="13.8">馬</text></g><g class="xq-p blk"><circle cx="135.0" cy="15.0" r="12.9"/><text x="135.0" y="19.8" text-anchor="middle" font-size="13.8">將</text></g><g class="xq-p blk"><circle cx="105.0" cy="15.0" r="12.9"/><text x="105.0" y="19.8" text-anchor="middle" font-size="13.8">士</text></g></svg>
+    <div class="ck-mock-alert">Gợi ý: Pháo h2 cần đúng một quân làm ngòi để ăn mã h9.</div>
+    <div class="ck-mock-filter"><button class="ck-mock-btn">Gợi ý</button><button class="ck-mock-btn">Làm lại</button></div>
+  </div>
+</div></div>
+<figcaption>Bài học cờ tướng · 390px · gợi ý nấc 2 tô quân pháo h2.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="xq-learn" data-test="AC-4" style="--mk-brand:#c0392b">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="ck-mock-head"><h4>Học · Cờ tướng</h4></div>
+    <div class="ck-mock-card"><span>Chương 1 · Cách đi quân</span><b>2/7 bài</b></div>
+    <div class="ck-mock-table-wrap"><table class="ck-mock-table">
+      <tr><td>俥 Quân xe</td><td><span class="ck-mock-badge ok">Đã học</span></td></tr>
+      <tr><td>炮 Quân pháo</td><td><span class="ck-mock-badge warn">Đang học</span></td></tr>
+      <tr><td>傌 Quân mã</td><td>—</td></tr>
+      <tr><td>相 Quân tượng</td><td>—</td></tr>
+    </table></div>
+    <div class="ck-mock-card"><span>🔒 Chương 2 · Chiếu hết cơ bản</span><b>Hoàn thành chương 1 để mở</b></div>
+  </div>
+</div></div>
+<figcaption>Tab Học · cờ tướng · 390px · mở khóa tuần tự.</figcaption>
+</figure>
+</div>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="xq-puzzles" data-test="AC-5" style="--mk-brand:#c0392b">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="ck-mock-head"><h4>Puzzles · Cờ tướng</h4><span class="ck-mock-badge">Rating 600</span></div>
+    <div class="ck-mock-crumb">Chiếu hết</div>
+    <div class="ck-mock-cards"><div class="ck-mock-card"><span>帥 Chiếu hết 1 nước</span><b>0/80</b></div><div class="ck-mock-card"><span>帥 Chiếu hết 2 nước</span><b>0/80</b></div></div>
+    <div class="ck-mock-crumb">Chiến thuật</div>
+    <div class="ck-mock-cards"><div class="ck-mock-card"><span>傌 Bắt đôi</span><b>0/40</b></div><div class="ck-mock-card"><span>炮 Ghim quân</span><b>0/40</b></div></div>
+    <div class="ck-mock-crumb">Tàn cuộc</div>
+    <div class="ck-mock-cards"><div class="ck-mock-card"><span>兵 Tàn cuộc tốt</span><b>0/30</b></div></div>
+  </div>
+</div></div>
+<figcaption>Tab Puzzles · cờ tướng · số bài minh họa (phụ thuộc kết quả script).</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="xq-coach" data-test="AC-6" style="--mk-brand:#c0392b">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="vs-top"><span>←</span><span class="muted">Ván tập · Vừa</span><span></span></div>
+    <svg class="xq-mock" viewBox="0 0 270 300" role="img" aria-label="Bàn cờ tướng minh họa"><rect x="0" y="0" width="270" height="300" rx="10" class="xq-bg"/><line class="xq-l" x1="15.0" y1="285.0" x2="255.0" y2="285.0"/><line class="xq-l" x1="15.0" y1="255.0" x2="255.0" y2="255.0"/><line class="xq-l" x1="15.0" y1="225.0" x2="255.0" y2="225.0"/><line class="xq-l" x1="15.0" y1="195.0" x2="255.0" y2="195.0"/><line class="xq-l" x1="15.0" y1="165.0" x2="255.0" y2="165.0"/><line class="xq-l" x1="15.0" y1="135.0" x2="255.0" y2="135.0"/><line class="xq-l" x1="15.0" y1="105.0" x2="255.0" y2="105.0"/><line class="xq-l" x1="15.0" y1="75.0" x2="255.0" y2="75.0"/><line class="xq-l" x1="15.0" y1="45.0" x2="255.0" y2="45.0"/><line class="xq-l" x1="15.0" y1="15.0" x2="255.0" y2="15.0"/><line class="xq-l" x1="15.0" y1="285.0" x2="15.0" y2="15.0"/><line class="xq-l" x1="45.0" y1="285.0" x2="45.0" y2="165.0"/><line class="xq-l" x1="45.0" y1="135.0" x2="45.0" y2="15.0"/><line class="xq-l" x1="75.0" y1="285.0" x2="75.0" y2="165.0"/><line class="xq-l" x1="75.0" y1="135.0" x2="75.0" y2="15.0"/><line class="xq-l" x1="105.0" y1="285.0" x2="105.0" y2="165.0"/><line class="xq-l" x1="105.0" y1="135.0" x2="105.0" y2="15.0"/><line class="xq-l" x1="135.0" y1="285.0" x2="135.0" y2="165.0"/><line class="xq-l" x1="135.0" y1="135.0" x2="135.0" y2="15.0"/><line class="xq-l" x1="165.0" y1="285.0" x2="165.0" y2="165.0"/><line class="xq-l" x1="165.0" y1="135.0" x2="165.0" y2="15.0"/><line class="xq-l" x1="195.0" y1="285.0" x2="195.0" y2="165.0"/><line class="xq-l" x1="195.0" y1="135.0" x2="195.0" y2="15.0"/><line class="xq-l" x1="225.0" y1="285.0" x2="225.0" y2="165.0"/><line class="xq-l" x1="225.0" y1="135.0" x2="225.0" y2="15.0"/><line class="xq-l" x1="255.0" y1="285.0" x2="255.0" y2="15.0"/><line class="xq-l" x1="105.0" y1="285.0" x2="165.0" y2="225.0"/><line class="xq-l" x1="165.0" y1="285.0" x2="105.0" y2="225.0"/><line class="xq-l" x1="105.0" y1="75.0" x2="165.0" y2="15.0"/><line class="xq-l" x1="165.0" y1="75.0" x2="105.0" y2="15.0"/><text class="xq-river" x="75.0" y="155.0" text-anchor="middle">Sở hà</text><text class="xq-river" x="195.0" y="155.0" text-anchor="middle">Hán giới</text><g class="xq-p red"><circle cx="15.0" cy="285.0" r="12.9"/><text x="15.0" y="289.8" text-anchor="middle" font-size="13.8">俥</text></g><g class="xq-p red"><circle cx="45.0" cy="285.0" r="12.9"/><text x="45.0" y="289.8" text-anchor="middle" font-size="13.8">傌</text></g><g class="xq-p red"><circle cx="75.0" cy="285.0" r="12.9"/><text x="75.0" y="289.8" text-anchor="middle" font-size="13.8">相</text></g><g class="xq-p red"><circle cx="105.0" cy="285.0" r="12.9"/><text x="105.0" y="289.8" text-anchor="middle" font-size="13.8">仕</text></g><g class="xq-p red"><circle cx="135.0" cy="285.0" r="12.9"/><text x="135.0" y="289.8" text-anchor="middle" font-size="13.8">帥</text></g><g class="xq-p red"><circle cx="165.0" cy="285.0" r="12.9"/><text x="165.0" y="289.8" text-anchor="middle" font-size="13.8">仕</text></g><g class="xq-p red"><circle cx="195.0" cy="285.0" r="12.9"/><text x="195.0" y="289.8" text-anchor="middle" font-size="13.8">相</text></g><g class="xq-p red"><circle cx="225.0" cy="285.0" r="12.9"/><text x="225.0" y="289.8" text-anchor="middle" font-size="13.8">傌</text></g><g class="xq-p red"><circle cx="255.0" cy="285.0" r="12.9"/><text x="255.0" y="289.8" text-anchor="middle" font-size="13.8">俥</text></g><g class="xq-p red"><circle cx="45.0" cy="225.0" r="12.9"/><text x="45.0" y="229.8" text-anchor="middle" font-size="13.8">炮</text></g><g class="xq-p red"><circle cx="225.0" cy="225.0" r="12.9"/><text x="225.0" y="229.8" text-anchor="middle" font-size="13.8">炮</text></g><g class="xq-p red"><circle cx="15.0" cy="195.0" r="12.9"/><text x="15.0" y="199.8" text-anchor="middle" font-size="13.8">兵</text></g><g class="xq-p red"><circle cx="75.0" cy="195.0" r="12.9"/><text x="75.0" y="199.8" text-anchor="middle" font-size="13.8">兵</text></g><g class="xq-p red"><circle cx="135.0" cy="195.0" r="12.9"/><text x="135.0" y="199.8" text-anchor="middle" font-size="13.8">兵</text></g><g class="xq-p red"><circle cx="195.0" cy="195.0" r="12.9"/><text x="195.0" y="199.8" text-anchor="middle" font-size="13.8">兵</text></g><g class="xq-p red"><circle cx="255.0" cy="195.0" r="12.9"/><text x="255.0" y="199.8" text-anchor="middle" font-size="13.8">兵</text></g><g class="xq-p blk"><circle cx="15.0" cy="15.0" r="12.9"/><text x="15.0" y="19.8" text-anchor="middle" font-size="13.8">車</text></g><g class="xq-p blk"><circle cx="45.0" cy="15.0" r="12.9"/><text x="45.0" y="19.8" text-anchor="middle" font-size="13.8">馬</text></g><g class="xq-p blk"><circle cx="75.0" cy="15.0" r="12.9"/><text x="75.0" y="19.8" text-anchor="middle" font-size="13.8">象</text></g><g class="xq-p blk"><circle cx="105.0" cy="15.0" r="12.9"/><text x="105.0" y="19.8" text-anchor="middle" font-size="13.8">士</text></g><g class="xq-p blk"><circle cx="135.0" cy="15.0" r="12.9"/><text x="135.0" y="19.8" text-anchor="middle" font-size="13.8">將</text></g><g class="xq-p blk"><circle cx="165.0" cy="15.0" r="12.9"/><text x="165.0" y="19.8" text-anchor="middle" font-size="13.8">士</text></g><g class="xq-p blk"><circle cx="195.0" cy="15.0" r="12.9"/><text x="195.0" y="19.8" text-anchor="middle" font-size="13.8">象</text></g><g class="xq-p blk"><circle cx="225.0" cy="15.0" r="12.9"/><text x="225.0" y="19.8" text-anchor="middle" font-size="13.8">馬</text></g><g class="xq-p blk"><circle cx="255.0" cy="15.0" r="12.9"/><text x="255.0" y="19.8" text-anchor="middle" font-size="13.8">車</text></g><g class="xq-p blk"><circle cx="45.0" cy="75.0" r="12.9"/><text x="45.0" y="79.8" text-anchor="middle" font-size="13.8">砲</text></g><g class="xq-p blk"><circle cx="225.0" cy="75.0" r="12.9"/><text x="225.0" y="79.8" text-anchor="middle" font-size="13.8">砲</text></g><g class="xq-p blk"><circle cx="15.0" cy="105.0" r="12.9"/><text x="15.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g><g class="xq-p blk"><circle cx="75.0" cy="105.0" r="12.9"/><text x="75.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g><g class="xq-p blk"><circle cx="135.0" cy="105.0" r="12.9"/><text x="135.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g><g class="xq-p blk"><circle cx="195.0" cy="105.0" r="12.9"/><text x="195.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g><g class="xq-p blk"><circle cx="255.0" cy="105.0" r="12.9"/><text x="255.0" y="109.8" text-anchor="middle" font-size="13.8">卒</text></g></svg>
+    <div class="ck-mock-alert warn"><b>Thiếu chính xác</b> · P2-5 tốt hơn: bạn đi tướng sớm, cung mất sĩ che.</div>
+    <div class="ck-mock-note">Cô Mia đáp M8.7 — lên mã giữ tốt đầu.</div>
+    <div class="ck-mock-filter"><button class="ck-mock-btn">Đi lại</button><button class="ck-mock-btn">Gợi ý</button><button class="ck-mock-btn">Xin thua</button></div>
+  </div>
+</div></div>
+<figcaption>Ván tập cờ tướng · 390px · nhãn + lý do, biên bản ký hiệu Việt.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="xq-explorer" data-test="AC-7" style="--mk-brand:#c0392b">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="ck-mock-head"><h4>Khai cuộc · Cờ tướng</h4></div>
+    <div class="ck-mock-crumb">1. P2-5 M8.7</div>
+    <div class="ck-mock-card"><span>Thế hiện tại</span><b>Pháo đầu đối Bình phong mã</b></div>
+    <div class="ck-mock-table-wrap"><table class="ck-mock-table">
+      <tr><th>Nước</th><th>Tên</th></tr>
+      <tr><td>M2.3</td><td>Pháo đầu, lên mã (nước chính)</td></tr>
+      <tr><td>X1.1</td><td>Xe nhanh</td></tr>
+      <tr><td>B3.1</td><td>Tốt ba tiến</td></tr>
+    </table></div>
+    <div class="ck-mock-note">Không có cột tỉ lệ thắng: cây khai cuộc biên soạn tay.</div>
+    <div class="ck-mock-filter"><button class="ck-mock-btn">Đoán nước</button><button class="ck-mock-btn">Về đầu</button></div>
+  </div>
+</div></div>
+<figcaption>Khám phá khai cuộc cờ tướng · 390px.</figcaption>
+</figure>
+</div>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="chess-unchanged" data-test="AC-2" style="--mk-brand:#1e2240;--mk-cta:#43bf78">
+<div class="ck-mock-phone"><div class="ck-mock-screen">
+  <div class="ck-mock-main">
+    <div class="vs-top"><span>←</span><span class="muted">Quân mã</span><span>🔊</span></div>
+    <div class="ck-mock-crumb">● Trắng đi · Thế cờ 1/1</div>
+    <div class="ck-mock-head"><h4>Nhảy qua hàng tốt</h4></div>
+    <div class="ck-mock-empty">Bàn 8×8 như hiện tại (không đổi)</div>
+    <div class="ck-mock-note">Màn giải mobile không có nút chuyển môn; mọi thứ khác khớp ảnh baseline.</div>
+  </div>
+</div></div>
+<figcaption>Cờ vua sau thay đổi · 390px · giống bản cũ.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="xq-rules-tests" data-test="AC-3">
+<div class="ck-term"><div class="ck-term-bar"><i></i><i></i><i></i><span>zsh — node --test</span></div>
+<pre><span class="p">~/chess-practice ❯</span> <span class="c">node --test tests/*.test.js</span>
+<span class="ok">✔</span> xiangqi rules › mã bị cản chân không đi được
+<span class="ok">✔</span> xiangqi rules › tượng không qua sông, bị cản mắt
+<span class="ok">✔</span> xiangqi rules › pháo ăn qua đúng một ngòi
+<span class="ok">✔</span> xiangqi rules › cấm lộ mặt tướng
+<span class="ok">✔</span> xiangqi rules › hết nước đi là thua
+<span class="ok">✔</span> xiangqi notation › P2-5, M8.7, X1/1, Xt.1
+<span class="d">ℹ tests 0 failed</span></pre></div>
+<figcaption>AC-3 kiểm bằng test tự động (minh họa tên test).</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="xq-desktop-board" data-test="AC-9" style="--mk-brand:#c0392b">
+<div class="ck-mock-screen">
+  <header class="ck-mock-bar"><span class="brand">帥 Kỳ Trạm</span><span class="sp"></span><span>Hôm nay</span><span>Học</span><span>Puzzles</span><span>Chơi</span><span>Hồ sơ</span><span class="vs-btn to-chess"><i>♞</i>Cờ vua</span></header>
+  <div class="ck-mock-layout">
+    <main class="ck-mock-main">
+      <div class="ck-mock-note">1280px: bàn cờ tướng bên trái (tỉ lệ 9:10, tối đa ~560px cao), thông tin + phản hồi bên phải như màn giải cờ vua. Ô giao điểm đang focus có viền xanh; ← → ↑ ↓ di chuyển theo giao điểm.</div>
+      <div class="ck-mock-note">390px: bàn rộng hết khung (≈366px → giao điểm ≈40px), không cuộn ngang.</div>
+    </main>
+  </div>
+</div>
+<figcaption>Bố cục bàn cờ tướng desktop/mobile và bàn phím.</figcaption>
+</figure>
+</div>
+</section>
+
+<section data-section="changes">
+<h2>Thay đổi</h2>
+<p>Chưa có — ghi sau bước xử lý.</p>
+</section>
+
+<section data-section="verification">
+<h2>Kết quả kiểm tra</h2>
+<p>Chưa có — ghi sau khi chạy ck-test.</p>
+<div class="ck-shots"></div>
+</section>
+
+<section data-section="jira">
+<h2>Jira</h2>
+<p>Yêu cầu dạng text, không có ticket Jira: không gửi comment, không chuyển trạng thái.</p>
+</section>
+
+</main>
+<script>
+/* ck-doc v2 — progressive enhancement for ck task files. The page reads fine without it:
+   this script adds the sidebar navigation, the summary stats and the part dividers. */
+(function () {
+  "use strict";
+  var meta = {};
+  try {
+    var node = document.getElementById("ck-meta");
+    meta = node ? JSON.parse(node.textContent) : {};
+  } catch (e) { meta = {}; }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  var TYPE_LABEL = { bug: "Bug", feature: "Tính năng mới", task: "Task" };
+  // Sections grouped into parts so the request and the proposed solution never blur together.
+  var PARTS = [
+    { id: "problem", label: "Vấn đề", lead: "Ticket yêu cầu gì và hệ thống hiện tại ra sao.",
+      sections: ["request", "annotations", "analysis"] },
+    { id: "solution", label: "Giải pháp đề xuất", lead: "Cách làm, quy tắc phải giữ, tiêu chí kiểm tra và task.",
+      sections: ["solution", "runbook", "invariants", "acceptance", "tasks", "visual-spec", "subtasks"] },
+    { id: "delivery", label: "Thực hiện", lead: "Thay đổi đã làm, kết quả kiểm tra và cập nhật tracker.",
+      sections: ["changes", "verification", "jira"] }
+  ];
+  function partOf(name) {
+    for (var i = 0; i < PARTS.length; i++) if (PARTS[i].sections.indexOf(name) !== -1) return PARTS[i];
+    return null;
+  }
+
+  var acs = document.querySelectorAll("[data-ac]");
+  var passed = document.querySelectorAll('[data-ac][data-status="pass"], [data-ac][data-status="n-a"]').length;
+  var tasks = document.querySelectorAll("[data-task]");
+  var done = document.querySelectorAll('[data-task][data-done="true"]').length;
+  var verify = meta.verify || {};
+
+  function nextCommand(m) {
+    if (!m.key) return "";
+    if (m.status === "analyzed") return m.lane === "standard" ? "/task " + m.key + " (rồi trả lời confirm)" : "/fix " + m.key;
+    if (m.status === "confirmed" || m.status === "in-progress") return "/build " + m.key;
+    if (m.status === "done" && !(m.jira && m.jira.comment_id) && /^jira:|^redmine:/.test(m.source || "")) return "/ship " + m.key;
+    if (m.status === "stopped" && m.verify && m.verify.report) return m.verify.report;
+    return "";
+  }
+
+  // type tag in the eyebrow
+  var eyebrow = document.querySelector(".ck-eyebrow");
+  if (eyebrow && TYPE_LABEL[meta.type] && !eyebrow.querySelector(".ck-type")) {
+    eyebrow.insertBefore(el("span", "ck-type " + meta.type, TYPE_LABEL[meta.type]), eyebrow.firstChild);
+  }
+
+  // status badges + summary stats
+  var status = document.querySelector("[data-ck-status]");
+  if (status) {
+    var tone = { done: "ok", stopped: "bad", confirmed: "warn", "in-progress": "warn" };
+    var badges = [
+      ["lane: " + (meta.lane || "?"), ""],
+      ["status: " + (meta.status || "?"), tone[meta.status] || ""]
+    ];
+    if (meta.agent_hint === "local-ok") badges.push(["local model OK", "ok"]);
+    badges.forEach(function (b) { status.appendChild(el("span", "ck-badge " + b[1], b[0])); });
+
+    var next = nextCommand(meta);
+    if (next) {
+      var wrap = el("span", "ck-next");
+      wrap.appendChild(el("span", "ck-badge", "tiếp theo: " + next));
+      var btn = el("button", null, "Copy");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(next).then(function () { btn.textContent = "Đã copy"; }, function () {});
+      });
+      wrap.appendChild(btn);
+      status.appendChild(wrap);
+    }
+
+    var stats = [];
+    if (meta.lane === "parent") {
+      var subs = document.querySelectorAll("[data-subtask]");
+      var closed = document.querySelectorAll('[data-subtask][data-state="done"], [data-subtask][data-state="skipped"]').length;
+      stats.push([closed + "/" + subs.length, "Subtask đã xong"]);
+    } else if (meta.lane !== "legacy") {
+      stats.push([passed + "/" + acs.length, "Tiêu chí đạt"]);
+      stats.push([done + "/" + tasks.length, "Task hoàn thành"]);
+      stats.push([verify.result || "—", "Kiểm tra · vòng " + (verify.rounds || 0) + "/" + (verify.max_rounds || 2)]);
+    }
+    if (stats.length) {
+      var row = el("div", "ck-stats");
+      stats.forEach(function (s) {
+        var cell = el("div", "ck-stat");
+        cell.appendChild(el("b", null, s[0]));
+        cell.appendChild(el("span", null, s[1]));
+        row.appendChild(cell);
+      });
+      status.parentNode.insertBefore(row, status.nextSibling);
+    }
+  }
+
+  // subtask chips (lane + state)
+  document.querySelectorAll("tr[data-subtask]").forEach(function (row) {
+    var cell = row.querySelector("td");
+    if (!cell) return;
+    ["data-lane", "data-state"].forEach(function (name) {
+      var value = row.getAttribute(name);
+      if (value) cell.appendChild(el("span", "ck-chip " + value, value));
+    });
+  });
+
+  // numbered section headings + part dividers + sidebar navigation
+  var main = document.querySelector(".ck-main");
+  var header = document.querySelector(".ck-header");
+  var sections = main ? main.querySelectorAll("section[data-section]") : [];
+  if (main && header && sections.length && !document.querySelector(".ck-layout")) {
+    var nav = el("nav", "ck-nav");
+    nav.setAttribute("aria-label", "Mục lục");
+    var links = [];
+    var lastPart = null;
+    var partNo = 0;
+    Array.prototype.forEach.call(sections, function (s, i) {
+      var name = s.getAttribute("data-section");
+      if (!s.id) s.id = "s-" + name;
+      var part = partOf(name);
+      if (part && part !== lastPart) {
+        partNo += 1;
+        var divider = el("div", "ck-part");
+        divider.setAttribute("data-part", part.id);
+        divider.id = "part-" + part.id;
+        divider.appendChild(el("p", "ck-part-no", "Phần " + partNo));
+        divider.appendChild(el("h2", null, part.label));
+        divider.appendChild(el("p", "ck-part-lead", part.lead));
+        s.parentNode.insertBefore(divider, s);
+        nav.appendChild(el("p", "ck-nav-group " + part.id, part.label));
+      }
+      if (part) s.setAttribute("data-part", part.id);
+      lastPart = part || lastPart;
+
+      var h = s.querySelector("h2");
+      var title = h ? h.textContent : name;
+      if (h && !h.querySelector(".ck-num")) h.insertBefore(el("span", "ck-num", pad(i + 1)), h.firstChild);
+      var a = el("a");
+      a.href = "#" + s.id;
+      a.appendChild(el("span", null, pad(i + 1)));
+      a.appendChild(document.createTextNode(title));
+      nav.appendChild(a);
+      links.push([s, a]);
+    });
+
+    var side = el("aside", "ck-sidebar");
+    var brand = el("div", "ck-brand");
+    brand.appendChild(document.createTextNode(meta.key || document.title));
+    brand.appendChild(el("small", null, (TYPE_LABEL[meta.type] || "Task file") + (meta.lane ? " · " + meta.lane : "")));
+    side.appendChild(brand);
+    side.appendChild(nav);
+    if (tasks.length) {
+      var foot = el("div", "ck-side-note");
+      var label = el("div", "ck-progress-label");
+      label.appendChild(el("span", null, "Tiến độ task"));
+      label.appendChild(el("b", null, done + "/" + tasks.length));
+      foot.appendChild(label);
+      var bar = el("progress");
+      bar.max = tasks.length;
+      bar.value = done;
+      foot.appendChild(bar);
+      if (meta.updated_at) foot.appendChild(el("p", null, "Cập nhật " + String(meta.updated_at).slice(0, 16).replace("T", " ")));
+      side.appendChild(foot);
+    }
+
+    var layout = el("div", "ck-layout");
+    var content = el("div", "ck-content");
+    header.parentNode.insertBefore(layout, header);
+    layout.appendChild(side);
+    layout.appendChild(content);
+    content.appendChild(header);
+    content.appendChild(main);
+
+    // highlight the section being read: the last one whose top passed 25% of the viewport
+    var current = null;
+    var ticking = false;
+    function markCurrent() {
+      ticking = false;
+      var line = window.innerHeight * 0.25;
+      var active = links[0];
+      links.forEach(function (pair) { if (pair[0].getBoundingClientRect().top <= line) active = pair; });
+      if (!active || active[1] === current) return;
+      if (current) current.removeAttribute("aria-current");
+      current = active[1];
+      current.setAttribute("aria-current", "true");
+      // phone layout: the nav is a horizontal strip, keep the active link visible
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 24;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; setTimeout(markCurrent, 60); }
+    }, { passive: true });
+    markCurrent();
+  }
+
+  // AC filter
+  var acSection = document.querySelector('[data-section="acceptance"]');
+  if (acSection && acSection.querySelectorAll("[data-ac]").length > 3) {
+    var filter = el("div", "ck-filter");
+    ["all", "pending", "pass", "fail", "blocked"].forEach(function (f) {
+      var b = el("button", null, f);
+      b.type = "button";
+      b.setAttribute("aria-pressed", f === "all" ? "true" : "false");
+      b.addEventListener("click", function () {
+        filter.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        acSection.querySelectorAll("[data-ac]").forEach(function (li) {
+          li.hidden = !(f === "all" || li.getAttribute("data-status") === f);
+        });
+      });
+      filter.appendChild(b);
+    });
+    var h2 = acSection.querySelector("h2");
+    acSection.insertBefore(filter, h2 ? h2.nextSibling : acSection.firstChild);
+  }
+})();
+
+</script>
+</body>
+</html>

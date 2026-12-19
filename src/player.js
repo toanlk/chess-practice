@@ -8,8 +8,9 @@ const Player = (() => {
   const pieceNames = { k: 'vua', q: 'hậu', r: 'xe', b: 'tượng', n: 'mã', p: 'tốt' };
   const files = 'abcdefgh';
 
-  function createSession(exercise) {
-    const game = new Chess(exercise.fen);
+  // Rules is the game class of the active pack (chess.js or XiangqiRules.Xiangqi); both share this API.
+  function createSession(exercise, Rules = Chess) {
+    const game = new Rules(exercise.fen);
     const lastMove = exercise.setup ? game.move(exercise.setup) : null;
     return {
       exercise,
@@ -30,8 +31,8 @@ const Player = (() => {
     return move.from === expected.from && move.to === expected.to && move.promotion === expected.promotion;
   }
 
-  function givesMate(fen, move) {
-    const probe = new Chess(fen);
+  function givesMate(fen, move, Rules = Chess) {
+    const probe = new Rules(fen);
     try {
       probe.move(move);
     } catch {
@@ -47,7 +48,7 @@ const Player = (() => {
     const expected = exercise.moves[session.step];
     const isLast = session.step === exercise.moves.length - 1;
     // Any checkmate is as good as the stored one when the solution itself ends in mate.
-    const mateExpected = isLast && givesMate(game.fen(), expected);
+    const mateExpected = isLast && givesMate(game.fen(), expected, game.constructor);
     let move;
     try {
       move = game.move(input);

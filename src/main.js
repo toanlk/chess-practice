@@ -4,9 +4,7 @@ const app = document.querySelector('#app');
 const promotionDialog = document.querySelector('#promotion');
 const promotionOptions = document.querySelector('#promotion-options');
 const settingsDialog = document.querySelector('#settings');
-
-const lessonExercises = chapters.flatMap(({ lessons }) => lessons.flatMap(({ exercises }) => exercises));
-const knownIds = [...puzzles, ...topicExercises, ...lessonExercises].map(({ id }) => id);
+const variantSwitch = document.querySelector('[data-variant-switch]');
 
 function storage() {
   try {
@@ -26,13 +24,42 @@ try {
 }
 
 let today = Store.dateKey();
-let progress = Store.load(storage(), knownIds, today);
+// The active game pack (cờ vua or cờ tướng, see variants.js) and the progress of each pack.
+let active = Variants.get(Variants.stored(storage()));
+const progressBy = new Map();
+function loadProgress(pack) {
+  return Store.load(storage(), pack.knownIds, today, pack.progressKey, pack.legacyKey);
+}
+Variants.all().forEach((pack) => progressBy.set(pack.id, loadProgress(pack)));
+let progress = progressBy.get(active.id);
 let current = null; // { key, kind, exercises, index, session, lastDelta }
 let pendingPromotion = null;
 let previousHash = null;
 
 function persist() {
-  Store.save(storage(), progress);
+  Store.save(storage(), progress, active.progressKey);
+}
+
+// Practice days of both games count for the streak.
+function allDays() {
+  return [...new Set([...progressBy.values()].flatMap(({ days }) => days))].sort();
+}
+
+function applyVariant(pack) {
+  active = pack;
+  progress = progressBy.get(pack.id);
+  Views.use(pack);
+  Play.use(pack);
+  document.body.dataset.variant = pack.id;
+  document.querySelectorAll('.tabbar .tab-icon').forEach((icon, index) => {
+    if (pack.tabIcons[index]) icon.textContent = pack.tabIcons[index];
+  });
+  document.querySelectorAll('.brand-mark').forEach((mark) => { mark.textContent = pack.icons.brand; });
+  const next = Variants.other(pack.id);
+  variantSwitch.setAttribute('aria-label', `Chuyển sang ${next.name.toLowerCase()}`);
+  variantSwitch.querySelector('.variant-piece').textContent = next.icons.brand;
+  variantSwitch.querySelector('.variant-name').textContent = next.name;
+  document.title = `Kỳ Trạm · ${pack.name}`;
 }
 
 function refreshDate() {
@@ -40,7 +67,7 @@ function refreshDate() {
 }
 
 function dailyExercise() {
-  const exercise = Store.dailyPuzzle(progress, topicExercises, today);
+  const exercise = Store.dailyPuzzle(progress, active.topicExercises, today);
   persist();
   return exercise;
 }
@@ -59,7 +86,7 @@ function resolve(hash) {
   const lessonRoute = /^#hoc\/(\d+)\/(\d+)$/.exec(hash);
   if (lessonRoute) {
     const c = Number(lessonRoute[1]);
-    const lesson = chapters[c]?.lessons[Number(lessonRoute[2])];
+    const lesson = active.chapters[c]?.lessons[Number(lessonRoute[2])];
     return lesson && Views.chapterUnlocked(c, progress.solved)
       ? { tab: 'hoc', screen: 'player', kind: 'lesson', lesson }
       : { redirect: '#hoc' };
@@ -67,7 +94,7 @@ function resolve(hash) {
   if (hash === '#puzzles') return { tab: 'puzzles', screen: 'puzzles' };
   const topicRoute = /^#puzzles\/(\w+)$/.exec(hash);
   if (topicRoute) {
-    const topic = puzzleTopics.find(({ id }) => id === topicRoute[1]);
+    const topic = active.puzzleTopics.find(({ id }) => id === topicRoute[1]);
     return topic ? { tab: 'puzzles', screen: 'player', kind: 'topic', topic } : { redirect: '#puzzles' };
   }
   if (hash === '#choi') return { tab: 'choi', screen: 'play' };
@@ -104,7 +131,7 @@ function openPlayer(route) {
 function startExercise(index) {
   if (current.route.kind === 'lesson') lessonSpeech?.cancel();
   current.index = index;
-  current.session = Player.createSession(current.exercises[index]);
+  current.session = Player.createSession(current.exercises[index], active.Rules);
   current.lastDelta = 0;
 }
 
@@ -140,7 +167,7 @@ function playerView() {
       hintFallback: route.lesson.description,
     };
   }
-  const topic = route.kind === 'topic' ? route.topic : puzzleTopics.find(({ id }) => id === exercise.topic);
+  const topic = route.kind === 'topic' ? route.topic : active.puzzleTopics.find(({ id }) => id === exercise.topic);
   return {
     session,
     back: route.kind === 'topic' ? { href: '#puzzles', label: 'Về danh sách chủ đề' } : { href: '#hom-nay', label: 'Về Hôm nay' },
@@ -168,10 +195,10 @@ function render(focusSquare) {
     app.innerHTML = Views.player(playerView());
   } else {
     current = null;
-    const data = { progress, solved: progress.solved, today };
+    const data = { progress, solved: progress.solved, today, days: allDays() };
     if (route.screen === 'today') {
       const daily = dailyExercise();
-      app.innerHTML = Views.today({ ...data, daily, dailyTopic: puzzleTopics.find(({ id }) => id === daily.topic), play: Play.summary() });
+      app.innerHTML = Views.today({ ...data, daily, dailyTopic: active.puzzleTopics.find(({ id }) => id === daily.topic), play: Play.summary() });
     } else if (route.screen === 'learn') app.innerHTML = Views.learn(data);
     else if (route.screen === 'play') app.innerHTML = Views.play(Play.summary());
     else if (route.screen === 'coach' || route.screen === 'explorer') app.innerHTML = Play.html(route.screen);
@@ -367,12 +394,14 @@ app.addEventListener('click', (event) => {
 app.addEventListener('keydown', (event) => {
   const square = event.target.dataset?.square;
   if (!square) return;
-  const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -8, ArrowDown: 8 }[event.key];
+  // Chess has 8 columns, the xiangqi board 9 intersections per row.
+  const columns = event.target.closest('.xq-board') ? 9 : 8;
+  const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
   if (offset === undefined) return;
   event.preventDefault();
   const squares = [...app.querySelectorAll('[data-square]')];
   const index = squares.indexOf(event.target);
-  if ((offset === -1 && index % 8 === 0) || (offset === 1 && index % 8 === 7)) return;
+  if ((offset === -1 && index % columns === 0) || (offset === 1 && index % columns === columns - 1)) return;
   squares[index + offset]?.focus();
 });
 
@@ -408,13 +437,34 @@ settingsDialog.addEventListener('click', (event) => {
   if (action === 'back') settingsDialog.dataset.step = 'menu';
   if (action === 'close') settingsDialog.close();
   if (action === 'clear') {
-    Store.clear(storage());
+    Variants.all().forEach((pack) => {
+      Store.clear(storage(), pack.progressKey, pack.legacyKey);
+      progressBy.set(pack.id, Store.load(null, pack.knownIds, today));
+    });
     Play.clear();
-    progress = Store.load(null, knownIds, today);
+    progress = progressBy.get(active.id);
     persist();
     settingsDialog.close();
     render();
   }
+});
+
+// ---- Switching game ----
+variantSwitch.addEventListener('click', (event) => {
+  if (current?.route.kind === 'lesson') lessonSpeech?.cancel();
+  current = null;
+  applyVariant(Variants.other(active.id));
+  Variants.remember(storage(), active.id);
+  const root = Variants.rootHash(location.hash);
+  if (location.hash === root) {
+    refreshDate();
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    location.hash = root;
+  }
+  // Keyboard users keep focus on the switch so they can switch back at once.
+  if (event.detail === 0) variantSwitch.focus();
 });
 
 // ---- Navigation ----
@@ -441,6 +491,8 @@ window.addEventListener('hashchange', () => {
     }
   }
 });
+
+applyVariant(active);
 
 Play.init({
   app,

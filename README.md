@@ -1,6 +1,6 @@
 # Kỳ Trạm
 
-Web app học cờ vua bằng tiếng Việt với 22 bài và 26 thế cờ tương tác. Lộ trình gồm năm chương về cách đi quân, chiếu hết, khai cuộc, chiến thuật và tàn cuộc. Chương tiếp theo mở khi người học hoàn thành mọi bài trong chương hiện tại.
+Web app học cờ vua và cờ tướng bằng tiếng Việt. Phần cờ vua có 22 bài và 26 thế cờ tương tác (cờ tướng xem mục [Cờ tướng](#cờ-tướng)). Lộ trình gồm năm chương về cách đi quân, chiếu hết, khai cuộc, chiến thuật và tàn cuộc. Chương tiếp theo mở khi người học hoàn thành mọi bài trong chương hiện tại.
 
 App có năm tab: Hôm nay (chuỗi ngày, bài học kế tiếp, puzzle hôm nay, lối vào ván tập và khai cuộc), Học (lộ trình theo chương), Puzzles (chủ đề), Chơi (ván tập và khám phá khai cuộc) và Hồ sơ (rating, tuần này, cột mốc, lộ trình). Bài học, chủ đề puzzle và puzzle hôm nay dùng chung một màn giải cờ. Gợi ý có hai nấc: lần đầu hiện chữ, lần sau tô ô quân cần đi. Khi lời giải kết thúc bằng chiếu hết, mọi nước chiếu hết khác cũng được tính là đúng.
 
@@ -10,7 +10,7 @@ chess.js kiểm tra tính hợp lệ của nước đi. Mỗi thế cờ có m�
 
 ## Tab Chơi
 
-**Ván tập với cô Mia.** Người chơi chọn bên (Trắng, Đen hoặc ngẫu nhiên) và mức (Dễ, Vừa, Khó) rồi đánh trọn một ván với máy. Sau mỗi nước, cô Mia gắn một nhãn (Tốt nhất, Tốt, Thiếu chính xác, Sai lầm) và nói lý do, chẳng hạn quân bị bỏ ngỏ, nước bắt quân bị bỏ lỡ hoặc nguyên tắc khai cuộc. Sau mỗi nước đáp, cô nói ý đồ của nước đó. Có thể đi lại không giới hạn, xin gợi ý và xin thua. Ván dở được lưu dưới khóa `ky-tram-game-v1`. Một ván kết thúc được tính là một ngày luyện tập nhưng không đổi rating. Máy là một engine alpha-beta nhỏ trong `src/engine.js`. Phần nhận xét nằm trong `src/coach.js`.
+**Ván tập với Mirai.** Người chơi chọn bên (Trắng, Đen hoặc ngẫu nhiên) và mức (Dễ, Vừa, Khó) rồi đánh trọn một ván với máy. Sau mỗi nước, cô Mirai gắn một nhãn (Tốt nhất, Tốt, Thiếu chính xác, Sai lầm) và nói lý do, chẳng hạn quân bị bỏ ngỏ, nước bắt quân bị bỏ lỡ hoặc nguyên tắc khai cuộc. Sau mỗi nước đáp, cô nói ý đồ của nước đó. Có thể đi lại không giới hạn, xin gợi ý và xin thua. Ván dở được lưu dưới khóa `ky-tram-game-v1`. Một ván kết thúc được tính là một ngày luyện tập nhưng không đổi rating. Máy là một engine alpha-beta nhỏ trong `src/engine.js`. Phần nhận xét nằm trong `src/coach.js`.
 
 **Khám phá khai cuộc.** Mỗi thế cờ hiện tên khai cuộc, mã ECO, số ván và tỉ lệ Trắng thắng, hòa, Đen thắng của các nước tiếp theo. Ở chế độ Đoán nước, số liệu được ẩn đi. Người chơi đi nước mình nghĩ được chơi nhiều nhất. App báo đúng, báo thứ hạng của nước đó, hoặc báo nước ít gặp, rồi đi tiếp theo nước phổ biến nhất. Nhãn PRO chỉ để trang trí, mọi tính năng đều mở.
 
@@ -26,11 +26,27 @@ Script duyệt từ thế đầu theo chiều rộng. Mỗi thế giữ tối đ
 
 Tab Puzzles có 3.695 thế cờ thực chiến thuộc 27 chủ đề. Dữ liệu được đóng gói trong `src/puzzle-data.js` từ [cơ sở dữ liệu mở Lichess](https://database.lichess.org/#puzzles) theo giấy phép CC0. Các bài trong mỗi chủ đề được xếp theo độ khó của thế cờ trên Lichess và có thể giải ngay khi mở app.
 
+## Cờ tướng
+
+Nút ở góc phải chuyển nhanh giữa cờ vua và cờ tướng. Trên điện thoại, nút nằm ở góc trên bên phải của năm màn chính và ẩn trong màn giải cờ, ván tập và khai cuộc. Trên màn hình rộng, nút là phần tử cuối của thanh trên cùng. Bấm nút thì app ở lại tab đang mở. Lựa chọn được lưu dưới khóa `ky-tram-variant`, và lần đầu mở app vẫn vào cờ vua.
+
+Cờ tướng có đủ năm tab như cờ vua. Lộ trình gồm 5 chương (Cách đi quân, Chiếu hết cơ bản, Khai cuộc, Chiến thuật, Tàn cuộc) với 23 bài. Mỗi môn có tiến độ, rating (bắt đầu từ 600), puzzle hôm nay và ván tập dở riêng, lưu dưới các khóa `ky-tram-xiangqi-progress-v1` và `ky-tram-xiangqi-game-v1`. Chuỗi ngày tính chung cho cả hai môn. Xóa tiến độ trong Hồ sơ › Cài đặt sẽ xóa dữ liệu của cả hai môn.
+
+Luật cờ tướng nằm trong `src/xiangqi/rules.js`, gồm cung, sông, cản mắt tượng, cản chân mã, pháo ăn qua ngòi, tốt qua sông đi ngang và cấm lộ mặt tướng. Bên hết nước đi bị xử thua. Ván tập hòa khi một thế cờ lặp lại ba lần, hoặc sau 60 nước mỗi bên không ăn quân. App không cài luật cấm chiếu dai và đuổi dai. Tọa độ theo UCCI: cột a–i, hàng 0–9 tính từ phía Đỏ. Biên bản ghi theo ký hiệu Việt, ví dụ `P2-5`, `M8.7`, `X1/1`, `Xt.3`.
+
+Puzzle cờ tướng nằm trong `src/xiangqi/puzzle-data.js`. Tệp này được sinh từ các ván máy tự đánh bằng script dưới đây. Script chỉ giữ những thế có một lời giải duy nhất đã được engine chứng minh: chiếu liên tục đến chiếu hết trong 1–3 nước, ăn quân, chiếu để ăn quân, đòn chiến thuật hai nước và tàn cuộc.
+
+```bash
+node tools/build-xiangqi-puzzles.js --games 600 --seed 1
+```
+
+Khai cuộc cờ tướng là cây biên soạn tay trong `src/xiangqi/openings.js`, gồm Pháo đầu, Bình phong mã, Thuận pháo, Nghịch pháo, Phản cung mã, Tiên nhân chỉ lộ, Khởi mã, Phi tượng, Quá cung pháo và Sĩ giác pháo. Cây chỉ có tên thế cờ, không có tỉ lệ thắng. Chế độ Đoán nước chấm theo nước chính của cây.
+
 ## Chạy trên máy
 
 Mở `index.html` trực tiếp trong trình duyệt. Khi đưa lên web, tải `index.html` cùng hai thư mục `src/` và `vendor/` lên máy chủ tĩnh. Mọi tệp JavaScript và CSS được đọc từ các đường dẫn tương đối.
 
-Mã giao diện được chia thành `src/store.js` (tiến độ, rating, puzzle hôm nay), `src/player.js` (logic giải cờ), `src/engine.js` (máy đánh cờ), `src/coach.js` (ván tập và nhận xét), `src/openings.js` (tra cứu khai cuộc), `src/views.js` (các màn hình), `src/play.js` (sự kiện của tab Chơi) và `src/main.js` (điều hướng và sự kiện). Chạy test bằng Node 20 trở lên, không cần cài thêm gói:
+Mã giao diện được chia thành `src/variants.js` (gói theo môn cờ), `src/xiangqi/` (luật, bàn cờ, bài học, puzzle, engine, nhận xét và khai cuộc cờ tướng), `src/store.js` (tiến độ, rating, puzzle hôm nay), `src/player.js` (logic giải cờ), `src/engine.js` (máy đánh cờ), `src/coach.js` (ván tập và nhận xét), `src/openings.js` (tra cứu khai cuộc), `src/views.js` (các màn hình), `src/play.js` (sự kiện của tab Chơi) và `src/main.js` (điều hướng và sự kiện). Chạy test bằng Node 20 trở lên, không cần cài thêm gói:
 
 ```bash
 node --test tests/*.test.js
