@@ -1,0 +1,327 @@
+{
+ "work_id": "task-20261219-ui-ux-unify",
+ "title": "Thống nhất chức năng và làm lại UI/UX theo thiết kế mobile",
+ "implementation_context": "task:task-20261219-ui-ux-unify@no-git+5bfd00c94001",
+ "verification_context": "verify-task-20261219-ui-ux-unify-r1 (fresh subagent)",
+ "environment": "macOS 27.3 arm64; Node v22.22.3; static server http://localhost:8123; Playwright Chromium headless shell 1255",
+ "checks": [
+  {
+   "source": "node --test tests/store.test.js tests/player-rules.test.js",
+   "exit_status": 0,
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "macOS-27.3-arm64-arm-64bit-Mach-O",
+   "status": "PASS",
+   "name": "Unit tests (node --test)"
+  },
+  {
+   "source": "node /private/tmp/claude-501/s/708346381105/scratchpad/verify/inv3.js",
+   "exit_status": 0,
+   "passed": 3726,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "macOS-27.3-arm64-arm-64bit-Mach-O",
+   "status": "PASS",
+   "name": "INV-3 data identity + replay (node)"
+  },
+  {
+   "source": "node /private/tmp/claude-501/s/708346381105/scratchpad/verify/lessonmate.js",
+   "exit_status": 0,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "macOS-27.3-arm64-arm-64bit-Mach-O",
+   "status": "PASS",
+   "name": "AC-5 lesson mate rule (node)"
+  },
+  {
+   "source": "uv run --with playwright python /private/tmp/claude-501/s/708346381105/scratchpad/verify/e2e.py",
+   "exit_status": 0,
+   "passed": 99,
+   "failed": 0,
+   "skipped": 1,
+   "environment": "macOS-27.3-arm64-arm-64bit-Mach-O",
+   "status": "PASS",
+   "name": "Browser E2E (Playwright, 390/1280)"
+  }
+ ],
+ "acceptance_criteria": [
+  {
+   "id": "AC-1",
+   "text": "Ở 390px có tab bar cố định dưới cùng 4 mục Hôm nay · Học · Puzzles · Hồ sơ (icon + nhãn, mục đang mở đậm/tối); ở 1280px cùng 4 mục nằm ở thanh trên. Mở #luyen-tap, #bai-hoc, #bai-hoc/0/1 chuyển sang #hom-nay, #hoc, #hoc/0/1. Không còn tab “Luyện tập”."
+  },
+  {
+   "id": "AC-2",
+   "text": "Màn Học (390px, 1280px): mỗi chương mở hiển thị “Chương N · x/y hoàn thành”, tên chương, thanh tiến độ và các nút tròn zic-zắc; bài kế tiếp tô xanh có viền và nhãn “Tiếp theo”, bài đã xong có dấu ✓, bài còn lại màu xám; chương khóa là thẻ nét đứt “CHƯƠNG N · ĐANG KHÓA” kèm câu “Hoàn thành “…” để mở khóa” và không bấm được."
+  },
+  {
+   "id": "AC-3",
+   "text": "Màn Puzzles: nhãn nhóm chữ in hoa; thẻ chủ đề có ô icon quân nền cam nhạt, tên, “N thế cờ”, thanh tiến độ; lưới 2 cột ở 390px, 3–4 cột ở 1280px; bấm thẻ mở Player của chủ đề tại puzzle chưa giải đầu tiên."
+  },
+  {
+   "id": "AC-4",
+   "text": "Player có cùng bố cục cho bài học, chủ đề puzzle và puzzle hôm nay: nút ←, tiêu đề, (chip rating với puzzle), dòng bên đi + độ khó/bài, tiêu đề mục tiêu, bàn cờ, thẻ “Nước của bạn”, nút Gợi ý / Làm lại; giải xong hiện “Tiếp theo →”. Gợi ý lần 1 hiện chữ, lần 2 tô ô quân cần đi ở mọi nguồn. Nút ← quay về đúng danh sách đã mở và focus thẻ vừa chọn."
+  },
+  {
+   "id": "AC-5",
+   "text": "Ở bất kỳ chủ đề chiếu hết nào và bài học chiếu hết, một nước chiếu hết khác với lời giải ở nước cuối vẫn được tính là đúng; nước hợp lệ nhưng sai báo “thử lại” và hoàn tác."
+  },
+  {
+   "id": "AC-6",
+   "text": "Rating bắt đầu 600; giải đúng puzzle ở lần đầu không gợi ý làm rating tăng, sai nước đầu hoặc dùng gợi ý làm rating giảm (Elo K=32 theo độ khó); làm lại puzzle đã tính không đổi rating; bài học không đổi rating; giá trị còn sau khi tải lại trang và hiện giống nhau ở chip Player, Hôm nay, Hồ sơ."
+  },
+  {
+   "id": "AC-7",
+   "text": "Màn Hồ sơ: avatar + “Bạn” + “Học từ tháng …”, nút cài đặt; thẻ Rating có biểu đồ đường (trạng thái rỗng: điểm xuất phát + đường chấm + câu hướng dẫn) và nút “Giải puzzle hôm nay”; thẻ “Tuần này” 7 vòng tròn T2–CN với ngày đã luyện được tô và hôm nay có viền; lưới cột mốc 2×2 (Bài học, Puzzle, Chuỗi tốt nhất, Chương hoàn thành) kèm mốc tiếp theo; danh sách lộ trình với “x/y” hoặc “Đang khóa”. Cài đặt có “Xóa tiến độ” với hộp thoại xác nhận."
+  },
+  {
+   "id": "AC-8",
+   "text": "Màn Hôm nay: chuỗi ngày hiện tại; thẻ “Tiếp tục học” mở bài chưa xong đầu tiên của chương đang mở; thẻ “Puzzle hôm nay” mở cùng một puzzle trong cả ngày (tải lại vẫn vậy), đã giải thì hiện trạng thái hoàn thành."
+  },
+  {
+   "id": "AC-9",
+   "text": "Trình duyệt có ky-tram-progress-v1 chứa id bài học và puzzle: sau khi mở bản mới, các bài đó vẫn có ✓, chương đã mở vẫn mở, số đã giải trên thẻ chủ đề giữ nguyên (INV-1, INV-2). Khi localStorage bị chặn, app vẫn chạy và không có lỗi console."
+  },
+  {
+   "id": "AC-10",
+   "text": "Không đổi: chess.js chặn nước không hợp lệ, hộp thoại phong cấp hoạt động (bài “Tốt tới đích”), nước đáp của đối thủ chạy ở bài 2 nước (“Một mã, hai mục tiêu”, “Hậu đứng sau vua”) và puzzle nhiều nước, phím mũi tên di chuyển giữa các ô, bàn lật khi cầm quân đen (INV-3). Không có cuộn ngang và không có lỗi console ở 390px và 1280px."
+  },
+  {
+   "id": "AC-11",
+   "text": "Toàn bộ chữ hiển thị bằng tiếng Việt, tên app là Kỳ Trạm; không xuất hiện tên/thương hiệu của app tham chiếu và không có thẻ quảng cáo gói trả phí."
+  },
+  {
+   "id": "INV-1",
+   "text": "Mọi id đã giải trong ky-tram-progress-v1 vẫn được tính là đã giải sau khi nâng cấp; không thao tác nào ngoài “Xóa tiến độ” (có xác nhận) làm mất tiến độ."
+  },
+  {
+   "id": "INV-2",
+   "text": "Quy tắc mở khóa giữ nguyên: chương N mở khi mọi bài của các chương trước đã hoàn thành."
+  },
+  {
+   "id": "INV-3",
+   "text": "Lời giải, FEN, nước đáp của 22 bài học và 3.695 puzzle không đổi; mọi nước vẫn do chess.js kiểm tra hợp lệ."
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-1",
+   "ac": "AC-1",
+   "title": "Điều hướng 4 tab + chuyển hướng hash cũ",
+   "type": "ui",
+   "expected": "Ở 390px có tab bar cố định dưới cùng 4 mục Hôm nay · Học · Puzzles · Hồ sơ (icon + nhãn, mục đang mở đậm/tối); ở 1280px cùng 4 mục nằm ở thanh trên. Mở #luyen-tap, #bai-hoc, #bai-hoc/0/1 chuyển sang #hom-nay, #hoc, #hoc/0/1. Không còn tab “Luyện tập”.",
+   "actual": "✔ 390: default route; ✔ 390: 4 tabs with icon + label; ✔ 390: tab labels Hôm nay · Học · Puzzles · Hồ sơ; ✔ 390: active tab marked and darker; ✔ 390: tab bar fixed at bottom; ✔ 390: no \"Luyện tập\" tab; ✔ 1280: default route; ✔ 1280: 4 tabs with icon + label; ✔ 1280: tab labels Hôm nay · Học · Puzzles · Hồ sơ; ✔ 1280: active tab marked and darker; ✔ 1280: tabs in top bar; ✔ 1280: no \"Luyện tập\" tab; ✔ full load #luyen-tap -> #hom-nay; ✔ hashchange #luyen-tap -> #hom-nay; ✔ full load #bai-hoc -> #hoc; ✔ hashchange #bai-hoc -> #hoc; ✔ full load #bai-hoc/0/1 -> #hoc/0/1; ✔ hashchange #bai-hoc/0/1 -> #hoc/0/1",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 18/18 passed (e2e.py, log in scratchpad).",
+   "steps": [
+    "Mở #, #luyen-tap, #bai-hoc, #bai-hoc/0/1 bằng full load và hashchange",
+    "Đo vị trí .tabbar ở 390 và 1280",
+    "Đọc nhãn, icon, aria-current, màu mục đang mở"
+   ],
+   "screenshot": [
+    "screenshots/tc-1-390-today.png",
+    "screenshots/tc-1-1280-today.png"
+   ]
+  },
+  {
+   "id": "TC-2",
+   "ac": "AC-2",
+   "title": "Màn Học: lộ trình zic-zắc, chương khóa",
+   "type": "ui",
+   "expected": "Màn Học (390px, 1280px): mỗi chương mở hiển thị “Chương N · x/y hoàn thành”, tên chương, thanh tiến độ và các nút tròn zic-zắc; bài kế tiếp tô xanh có viền và nhãn “Tiếp theo”, bài đã xong có dấu ✓, bài còn lại màu xám; chương khóa là thẻ nét đứt “CHƯƠNG N · ĐANG KHÓA” kèm câu “Hoàn thành “…” để mở khóa” và không bấm được.",
+   "actual": "✔ 390: chapter header \"Chương 1 · 0/y hoàn thành\"; ✔ 390: round nodes zig-zag; ✔ 390: next lesson blue with ring + \"Tiếp theo\"; ✔ 390: other lessons grey; ✔ 390: locked chapters dashed, not clickable, unlock sentence; ✔ 1280: chapter header \"Chương 1 · 0/y hoàn thành\"; ✔ 1280: round nodes zig-zag; ✔ 1280: next lesson blue with ring + \"Tiếp theo\"; ✔ 1280: other lessons grey; ✔ 1280: locked chapters dashed, not clickable, unlock sentence; ✔ completed lesson shows ✓, next moves to lesson 2",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 11/11 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-2-390-learn.png",
+    "screenshots/tc-2-1280-learn.png",
+    "screenshots/tc-2-390-learn-progress.png"
+   ]
+  },
+  {
+   "id": "TC-3",
+   "ac": "AC-3",
+   "title": "Màn Puzzles: lưới chủ đề",
+   "type": "ui",
+   "expected": "Màn Puzzles: nhãn nhóm chữ in hoa; thẻ chủ đề có ô icon quân nền cam nhạt, tên, “N thế cờ”, thanh tiến độ; lưới 2 cột ở 390px, 3–4 cột ở 1280px; bấm thẻ mở Player của chủ đề tại puzzle chưa giải đầu tiên.",
+   "actual": "✔ 390: uppercase group captions; ✔ 390: card has peach tile, name, \"N thế cờ\", bar; ✔ 390: grid columns (2,); ✔ 1280: uppercase group captions; ✔ 1280: card has peach tile, name, \"N thế cờ\", bar; ✔ 1280: grid columns (3, 4); ✔ card click opens topic Player at first unsolved puzzle; ✔ solved count shown on card — Lưới 2 cột ở 390, 4 cột ở 1280; bấm “Ghim quân” khi đã giải puzzle 1 → mở index 1.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 8/8 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-3-390-puzzles.png",
+    "screenshots/tc-3-1280-puzzles.png"
+   ]
+  },
+  {
+   "id": "TC-4",
+   "ac": "AC-4",
+   "title": "Player thống nhất cho bài học / chủ đề / puzzle hôm nay",
+   "type": "ui",
+   "expected": "Player có cùng bố cục cho bài học, chủ đề puzzle và puzzle hôm nay: nút ←, tiêu đề, (chip rating với puzzle), dòng bên đi + độ khó/bài, tiêu đề mục tiêu, bàn cờ, thẻ “Nước của bạn”, nút Gợi ý / Làm lại; giải xong hiện “Tiếp theo →”. Gợi ý lần 1 hiện chữ, lần 2 tô ô quân cần đi ở mọi nguồn. Nút ← quay về đúng danh sách đã mở và focus thẻ vừa chọn.",
+   "actual": "✔ daily: shared Player layout; ✔ daily: ← returns to Hôm nay and focuses the card; ✔ daily: solved shows Làm lại / … → (Về Hôm nay); ✔ topic: shared Player layout; ✔ topic: solved shows Tiếp theo →; ✔ topic: Tiếp theo opens next unsolved puzzle; ✔ topic: hint 1 text only, hint 2 marks the piece square; ✔ topic: Bỏ qua moves to another puzzle; ✔ topic: ← returns to Puzzles and focuses the topic card; ✔ lesson: shared Player layout; ✔ lesson: hint 1 text, hint 2 marks square; ✔ lesson: solved shows Làm lại / … →; ✔ lesson: ← returns to Học and focuses the lesson node; ✔ 1280: Player board left / info right; ✔ daily: hint 1 text only, hint 2 marks the piece square",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 15/15 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-4-390-lesson.png",
+    "screenshots/tc-4-390-lesson-solved.png",
+    "screenshots/tc-4-390-topic-hint2.png",
+    "screenshots/tc-4-390-daily-hint2.png",
+    "screenshots/tc-6-390-daily-solved.png",
+    "screenshots/tc-4-1280-player.png"
+   ]
+  },
+  {
+   "id": "TC-5",
+   "ac": "AC-5",
+   "title": "Chấp nhận nước chiếu hết khác lời giải; nước sai hoàn tác",
+   "type": "ui",
+   "expected": "Ở bất kỳ chủ đề chiếu hết nào và bài học chiếu hết, một nước chiếu hết khác với lời giải ở nước cuối vẫn được tính là đúng; nước hợp lệ nhưng sai báo “thử lại” và hoàn tác.",
+   "actual": "✔ legal wrong move: feedback \"thử\" + move undone; ✔ puzzle topic mateIn2 (not mateIn1): alternative final mate accepted — Node (dữ liệu thật qua src/player.js): 48/48 puzzle trong các chủ đề chiếu hết có nước chiếu hết thay thế ở nước cuối đều được chấp nhận (ví dụ lichess-02UNP Rxg1#). 6 bài học kết thúc bằng chiếu hết (back-rank-white, back-rank-black, learn-queen-mate, learn-rook-mate, learn-smothered-mate, learn-endgame-queen) chỉ có MỘT nước chiếu hết nên không thể diễn trên dữ liệu thật; quy tắc không rẽ nhánh theo nguồn (một điểm gọi duy nhất src/main.js:173 → Player.attempt, src/player.js:51-60) và bài tập dạng bài học (id/hint của back-rank-white, thế cờ có 2 nước chiếu hết) trả về solved.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 2/2 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-5-390-alt-mate.png",
+    "screenshots/tc-5-390-wrong-move.png"
+   ]
+  },
+  {
+   "id": "TC-6",
+   "ac": "AC-6",
+   "title": "Rating Elo K=32, chỉ lần thử đầu, hiển thị nhất quán",
+   "type": "ui",
+   "expected": "Rating bắt đầu 600; giải đúng puzzle ở lần đầu không gợi ý làm rating tăng, sai nước đầu hoặc dùng gợi ý làm rating giảm (Elo K=32 theo độ khó); làm lại puzzle đã tính không đổi rating; bài học không đổi rating; giá trị còn sau khi tải lại trang và hiện giống nhau ở chip Player, Hôm nay, Hồ sơ.",
+   "actual": "✔ starting rating 600 on Today; ✔ daily Player chip shows 600; ✔ daily first-try correct raises rating by Elo (+17); ✔ redoing a rated puzzle leaves rating unchanged; ✔ rating persists after reload and matches Player chip / Today / Profile; ✔ topic wrong first move lowers rating (-18); ✔ solving after a wrong first move does not change rating again; ✔ using a hint counts as a loss (-15); ✔ second hint does not change rating again; ✔ lesson solve does not change rating — Daily đúng lần đầu 600→617 (+17); chủ đề sai nước đầu −18; dùng gợi ý −15; làm lại / gợi ý lần 2 / bài học: không đổi; sau reload chip Player = Hôm nay = Hồ sơ.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 10/10 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-6-390-daily-solved.png",
+    "screenshots/tc-4-390-topic-hint2.png",
+    "screenshots/tc-7-390-profile.png"
+   ]
+  },
+  {
+   "id": "TC-7",
+   "ac": "AC-7",
+   "title": "Màn Hồ sơ + Cài đặt xóa tiến độ",
+   "type": "ui",
+   "expected": "Màn Hồ sơ: avatar + “Bạn” + “Học từ tháng …”, nút cài đặt; thẻ Rating có biểu đồ đường (trạng thái rỗng: điểm xuất phát + đường chấm + câu hướng dẫn) và nút “Giải puzzle hôm nay”; thẻ “Tuần này” 7 vòng tròn T2–CN với ngày đã luyện được tô và hôm nay có viền; lưới cột mốc 2×2 (Bài học, Puzzle, Chuỗi tốt nhất, Chương hoàn thành) kèm mốc tiếp theo; danh sách lộ trình với “x/y” hoặc “Đang khóa”. Cài đặt có “Xóa tiến độ” với hộp thoại xác nhận.",
+   "actual": "✔ header: avatar, \"Bạn\", \"Học từ tháng …\", settings button; ✔ rating card has line chart + \"Giải puzzle hôm nay\"; ✔ week: 7 circles T2–CN, practiced filled, today ringed; ✔ milestones 2×2 with next tier; ✔ path list x/y or Đang khóa; ✔ milestone grid has 2 columns at 390; ✔ Xóa tiến độ asks for confirmation first, then clears; ✔ empty rating state: start point + dotted guide + hint text; ✔ guide path is dotted",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 9/9 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-7-390-profile.png",
+    "screenshots/tc-7-390-profile-empty.png",
+    "screenshots/tc-7-390-settings.png",
+    "screenshots/tc-7-390-settings-confirm.png",
+    "screenshots/tc-7-1280-profile.png"
+   ]
+  },
+  {
+   "id": "TC-8",
+   "ac": "AC-8",
+   "title": "Màn Hôm nay: chuỗi ngày, tiếp tục học, puzzle hôm nay",
+   "type": "ui",
+   "expected": "Màn Hôm nay: chuỗi ngày hiện tại; thẻ “Tiếp tục học” mở bài chưa xong đầu tiên của chương đang mở; thẻ “Puzzle hôm nay” mở cùng một puzzle trong cả ngày (tải lại vẫn vậy), đã giải thì hiện trạng thái hoàn thành.",
+   "actual": "✔ Tiếp tục học opens first unfinished lesson of open chapter; ✔ daily puzzle fixed across reload; ✔ Puzzle hôm nay card opens the daily puzzle; ✔ daily card shows completed state after solving; ✔ streak count increases after practice today",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 5/5 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-8-390-today-fresh.png",
+    "screenshots/tc-8-390-today-solved.png",
+    "screenshots/tc-8-1280-today.png"
+   ]
+  },
+  {
+   "id": "TC-9",
+   "ac": "AC-9",
+   "title": "Người dùng cũ (v1) và localStorage bị chặn",
+   "type": "ui",
+   "expected": "Trình duyệt có ky-tram-progress-v1 chứa id bài học và puzzle: sau khi mở bản mới, các bài đó vẫn có ✓, chương đã mở vẫn mở, số đã giải trên thẻ chủ đề giữ nguyên (INV-1, INV-2). Khi localStorage bị chặn, app vẫn chạy và không có lỗi console.",
+   "actual": "✔ v1 user: chapter 1 lessons keep ✓ and chapter 2 is unlocked; ✔ v1 key is left untouched; ✔ v1 user: topic cards keep solved counts; ✔ localStorage blocked: app runs, progress kept in session, no console errors — v1 = toàn bộ bài chương 1 + bài đầu chương 2 + 3 puzzle Đòn đôi + 2 puzzle Ghim quân, xóa v2, full load. Chặn storage bằng init script ném SecurityError khi truy cập window.localStorage.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 4/4 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-9-390-v1-learn.png",
+    "screenshots/tc-9-390-v1-puzzles.png",
+    "screenshots/tc-9-390-blocked-storage.png"
+   ]
+  },
+  {
+   "id": "TC-10",
+   "ac": "AC-10",
+   "title": "Hành vi giữ nguyên: hợp lệ, phong cấp, nước đáp, phím, lật bàn, không cuộn ngang",
+   "type": "ui",
+   "expected": "Không đổi: chess.js chặn nước không hợp lệ, hộp thoại phong cấp hoạt động (bài “Tốt tới đích”), nước đáp của đối thủ chạy ở bài 2 nước (“Một mã, hai mục tiêu”, “Hậu đứng sau vua”) và puzzle nhiều nước, phím mũi tên di chuyển giữa các ô, bàn lật khi cầm quân đen (INV-3). Không có cuộn ngang và không có lỗi console ở 390px và 1280px.",
+   "actual": "✔ chess.js blocks illegal moves (board unchanged); ✔ arrow keys move focus between squares (edge stops); ✔ promotion dialog works in “Tốt tới đích”; ✔ opponent reply plays in 2-move lesson fork-queen; ✔ opponent reply plays in 2-move lesson learn-skewer; ✔ multi-move Lichess puzzle (mateIn3) plays replies and completes; ✔ board flips when playing black; ✔ 390: no horizontal scroll on any screen; ✔ 390: no console errors during sweep; ✔ 1280: no horizontal scroll on any screen; ✔ 1280: no console errors during sweep",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 11/11 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-10-390-promotion.png",
+    "screenshots/tc-10-390-reply.png",
+    "screenshots/tc-10-390-black.png"
+   ]
+  },
+  {
+   "id": "TC-11",
+   "ac": "AC-11",
+   "title": "Chữ tiếng Việt, thương hiệu Kỳ Trạm",
+   "type": "ui",
+   "expected": "Toàn bộ chữ hiển thị bằng tiếng Việt, tên app là Kỳ Trạm; không xuất hiện tên/thương hiệu của app tham chiếu và không có thẻ quảng cáo gói trả phí.",
+   "actual": "✔ 390: no English UI / reference brand / paid-plan text; ✔ 390: app name Kỳ Trạm; ✔ 1280: no English UI / reference brand / paid-plan text; ✔ 1280: app name Kỳ Trạm — Quét innerText của 8 màn + gợi ý + đã giải + hộp thoại cài đặt ở cả 2 viewport với regex tên tham chiếu/tiếng Anh/gói trả phí: không khớp.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 4/4 passed (e2e.py, log in scratchpad).",
+   "screenshot": [
+    "screenshots/tc-1-390-today.png",
+    "screenshots/tc-7-390-settings.png"
+   ]
+  },
+  {
+   "id": "TC-INV-1",
+   "ac": "INV-1",
+   "title": "Không mất id đã giải",
+   "type": "runtime",
+   "expected": "Mọi id đã giải trong ky-tram-progress-v1 vẫn được tính là đã giải sau khi nâng cấp; không thao tác nào ngoài “Xóa tiến độ” (có xác nhận) làm mất tiến độ.",
+   "actual": "✔ every v1 id is in migrated v2 solved set; ✔ navigation, Làm lại and reloads keep every solved id",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "Sub-checks: 2/2 passed (e2e.py, log in scratchpad)."
+  },
+  {
+   "id": "TC-INV-2",
+   "ac": "INV-2",
+   "title": "Quy tắc mở khóa giữ nguyên",
+   "type": "code",
+   "expected": "Quy tắc mở khóa giữ nguyên: chương N mở khi mọi bài của các chương trước đã hoàn thành.",
+   "actual": "src/views.js:22-24 chapterUnlocked = chapters.slice(0,index).every(lessons.every(lessonComplete)) — giống baseline src/main.js:137-139; main.js:53 chặn route bài học khi chương khóa; TC-9 xác nhận chương 2 mở khi chương 1 xong, TC-2 xác nhận chương 2–5 khóa khi chưa xong.",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "src/views.js:22-24 chapterUnlocked = chapters.slice(0,index).every(lessons.every(lessonComplete)) — giống baseline src/main.js:137-139; main.js:53 chặn route bài học khi chương khóa; TC-9 xác nhận chương 2 mở khi chương 1 xong, TC-2 xác nhận chương 2–5 khóa khi chưa xong."
+  },
+  {
+   "id": "TC-INV-3",
+   "ac": "INV-3",
+   "title": "Dữ liệu bài học/puzzle không đổi, chess.js kiểm tra nước",
+   "type": "runtime",
+   "expected": "Lời giải, FEN, nước đáp của 22 bài học và 3.695 puzzle không đổi; mọi nước vẫn do chess.js kiểm tra hợp lệ.",
+   "actual": "inv3.js: (id, fen, setup, moves, replies, reply) của 3.726 bài (31 bài exercises/curriculum + 3.695 puzzle) giống hệt baseline; phát lại lời giải qua Player: 3726/3726 solved. exercises.js, curriculum.js, puzzle-data.js, vendor/chess.js byte-identical (cmp). Nước không hợp lệ bị chặn (TC-10).",
+   "status": "PASS",
+   "environment": "http://localhost:8123 (python http.server), Playwright Chromium headless shell 1255; viewports 390×844 and 1280×800",
+   "evidence": "inv3.js: (id, fen, setup, moves, replies, reply) của 3.726 bài (31 bài exercises/curriculum + 3.695 puzzle) giống hệt baseline; phát lại lời giải qua Player: 3726/3726 solved. exercises.js, curriculum.js, puzzle-data.js, vendor/chess.js byte-identical (cmp). Nước không hợp lệ bị chặn (TC-10)."
+  }
+ ],
+ "unverified_scope": "E2E sub-check \"lesson ending in mate: alternative mate accepted\" counted as skipped: no real lesson has a second mating move, so the AC-5 lesson clause is verified at code level and with a lesson-shaped synthetic position, not by clicking through real lesson data. Not tested: opening index.html directly via file:// (only HTTP), real iOS Safari safe-area / rounded font rendering (Chromium on macOS only), prefers-reduced-motion, screen-reader output, a day rollover while the app is open. Visual comparison against the 9 reference images was by eye on screenshots, not pixel diff. Not a git repo: implementation fingerprint is a sha256 of the changed source files (5bfd00c94001), unchanged between start and end of the run.",
+ "verdict": "PASS",
+ "next_stage": "ck-ship (via /task, after the user confirms)"
+}

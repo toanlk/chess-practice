@@ -1,0 +1,23 @@
+# Kỳ Trạm
+
+Web app học cờ vua bằng tiếng Việt với 22 bài và 26 thế cờ tương tác. Lộ trình gồm năm chương về cách đi quân, chiếu hết, khai cuộc, chiến thuật và tàn cuộc. Chương tiếp theo mở khi người học hoàn thành mọi bài trong chương hiện tại.
+
+App có bốn tab: Hôm nay (chuỗi ngày, bài học kế tiếp, puzzle hôm nay), Học (lộ trình theo chương), Puzzles (chủ đề) và Hồ sơ (rating, tuần này, cột mốc, lộ trình). Bài học, chủ đề puzzle và puzzle hôm nay dùng chung một màn giải cờ. Gợi ý có hai nấc: lần đầu hiện chữ, lần sau tô ô quân cần đi. Khi lời giải kết thúc bằng chiếu hết, mọi nước chiếu hết khác cũng được tính là đúng.
+
+Rating puzzle bắt đầu ở 600 và chỉ tính lần thử đầu tiên của mỗi puzzle. Giải đúng ngay mà không dùng gợi ý thì rating tăng. Đi sai nước đầu hoặc dùng gợi ý thì rating giảm. Bài học không ảnh hưởng rating.
+
+chess.js kiểm tra tính hợp lệ của nước đi. Mỗi thế cờ có mục tiêu, gợi ý và chuỗi nước giải. Một số thế cờ có nước đáp mẫu của đối thủ. Tiến độ được lưu trong trình duyệt dưới khóa `ky-tram-progress-v2`. Dữ liệu cũ ở khóa `ky-tram-progress-v1` được chuyển sang tự động. Có thể xóa tiến độ trong Hồ sơ › Cài đặt.
+
+Tab Puzzles có 3.695 thế cờ thực chiến thuộc 27 chủ đề. Dữ liệu được đóng gói trong `src/puzzle-data.js` từ [cơ sở dữ liệu mở Lichess](https://database.lichess.org/#puzzles) theo giấy phép CC0. Các bài trong mỗi chủ đề được xếp theo độ khó của thế cờ trên Lichess và có thể giải ngay khi mở app.
+
+## Chạy trên máy
+
+Mở `index.html` trực tiếp trong trình duyệt. Khi đưa lên web, tải `index.html` cùng hai thư mục `src/` và `vendor/` lên máy chủ tĩnh. Mọi tệp JavaScript và CSS được đọc từ các đường dẫn tương đối.
+
+Mã giao diện được chia thành `src/store.js` (tiến độ, rating, puzzle hôm nay), `src/player.js` (logic giải cờ), `src/views.js` (các màn hình) và `src/main.js` (điều hướng và sự kiện). Chạy test bằng Node 20 trở lên, không cần cài thêm gói:
+
+```bash
+node --test tests/*.test.js
+```
+
+Mã giao diện và dữ liệu bài tập nằm trong `src/`. Bản JavaScript cục bộ của chess.js nằm trong `vendor/` cùng giấy phép. Trình duyệt lưu tiến độ riêng cho từng địa chỉ của trang, vì vậy bản mở từ tệp và bản chạy qua HTTP có thể hiển thị tiến độ khác nhau.

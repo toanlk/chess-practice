@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FAF8F2">
+    <title>Kỳ Trạm · Luyện cờ</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <script defer src="./vendor/chess.js"></script>
+    <script defer src="./src/exercises.js"></script>
+    <script defer src="./src/curriculum.js"></script>
+    <script defer src="./src/puzzle-data.js"></script>
+    <script defer src="./src/puzzle-topics.js"></script>
+    <script defer src="./src/store.js"></script>
+    <script defer src="./src/player.js"></script>
+    <script defer src="./src/views.js"></script>
+    <script defer src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell header-inner">
+        <a class="brand" href="#hom-nay"><span class="brand-mark" aria-hidden="true">♞</span>Kỳ Trạm</a>
+        <nav class="tabbar" aria-label="Điều hướng chính">
+          <a href="#hom-nay" data-tab="hom-nay"><span class="tab-icon" aria-hidden="true">♚</span><span>Hôm nay</span></a>
+          <a href="#hoc" data-tab="hoc"><span class="tab-icon" aria-hidden="true">♞</span><span>Học</span></a>
+          <a href="#puzzles" data-tab="puzzles"><span class="tab-icon" aria-hidden="true">♝</span><span>Puzzles</span></a>
+          <a href="#ho-so" data-tab="ho-so"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c.8-5 4.2-7.5 8.5-7.5s7.7 2.5 8.5 7.5z"/></svg></span><span>Hồ sơ</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="app" class="shell"></main>
+    <dialog id="promotion" aria-labelledby="promotion-title">
+      <h2 id="promotion-title">Chọn quân phong cấp</h2>
+      <div id="promotion-options"></div>
+      <button class="btn" id="cancel-promotion" type="button">Quay lại</button>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settings-title" data-step="menu">
+      <div class="settings-menu">
+        <h2 id="settings-title">Cài đặt</h2>
+        <p class="muted">Tiến độ, rating và chuỗi ngày được lưu trong trình duyệt này.</p>
+        <button class="btn danger" type="button" data-settings="ask">Xóa tiến độ…</button>
+        <button class="btn" type="button" data-settings="close">Đóng</button>
+      </div>
+      <div class="settings-confirm">
+        <h2>Xóa toàn bộ tiến độ?</h2>
+        <p class="muted">Bài đã giải, rating và chuỗi ngày sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.</p>
+        <button class="btn danger" type="button" data-settings="clear">Xóa tiến độ</button>
+        <button class="btn" type="button" data-settings="back">Hủy</button>
+      </div>
+    </dialog>
+  </body>
+</html>

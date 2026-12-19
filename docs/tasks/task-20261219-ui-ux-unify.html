@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-20261219-ui-ux-unify · Thống nhất chức năng và làm lại UI/UX theo thiết kế mobile</title>
+<link rel="stylesheet" href="../assets/ck-doc.css">
+<script type="application/json" id="ck-meta">
+{
+  "schema": "ck-task/1",
+  "key": "task-20261219-ui-ux-unify",
+  "title": "Thống nhất chức năng và làm lại UI/UX theo thiết kế mobile",
+  "type": "feature",
+  "lane": "standard",
+  "status": "done",
+  "source": "text",
+  "source_url": "text",
+  "created_at": "2026-12-19T11:47:38+07:00",
+  "updated_at": "2026-12-19T12:10:48+07:00",
+  "confirmed_by": "Le Khanh Toan",
+  "confirmed_at": "2026-12-19T11:52:55+07:00",
+  "agent_hint": "cloud",
+  "verify": {
+    "rounds": 1,
+    "max_rounds": 2,
+    "result": "PASS",
+    "report": "task-20261219-ui-ux-unify/test-report.html"
+  },
+  "jira": {
+    "comment_id": null,
+    "transition": null
+  },
+  "confirmed_digest": "sha256:30cb05cd0b6cfb4c3de6ae425ab39fddc13ed09c9d683333980207d2eff7532f"
+}
+</script>
+</head>
+<body>
+<header class="ck-header">
+<p class="ck-eyebrow"><a href="text">text</a></p>
+<h1>task-20261219-ui-ux-unify · Thống nhất chức năng và làm lại UI/UX theo thiết kế mobile</h1>
+<div class="ck-status" data-ck-status></div>
+</header>
+<main class="ck-main">
+
+<section data-section="request">
+<h2>Yêu cầu</h2>
+<p>Người dùng (chat, 19/12/2026): <q>lên plan để tối ưu và thống nhất chức năng và trải nghiệm web app. Sửa lại UI/UX như thiết kế</q>.</p>
+<p>Kèm 9 ảnh chụp màn hình mobile (390px) làm thiết kế tham chiếu, lưu tại <code>docs/tasks/task-20261219-ui-ux-unify/design/</code>:</p>
+<ul>
+<li><b>Learn</b> (ảnh 1–2): tiêu đề chương “Unit 1 · 0 of 8 complete”, tên chương lớn, thanh tiến độ; các bài là nút tròn xếp zic-zắc, bài kế tiếp tô xanh có viền, các bài sau màu xám; chương bị khóa là thẻ viền nét đứt kèm điều kiện mở khóa.</li>
+<li><b>Puzzles</b> (ảnh 3–6): nhóm chủ đề có nhãn chữ in hoa; lưới 2 cột thẻ trắng bo góc lớn gồm ô biểu tượng quân cờ nền cam nhạt, tên chủ đề, số thế cờ, thanh tiến độ.</li>
+<li><b>Màn giải puzzle</b> (ảnh 7): nút quay lại tròn, tên chủ đề, chip “Rating 600”; dòng “Black to move · Rated 1013”; tiêu đề lớn “Find the fork”; bàn cờ xanh/kem viền tối bo góc; thẻ “Your move” chứa gợi ý ngắn; hai nút Hint / Restart ở cuối.</li>
+<li><b>Profile</b> (ảnh 8–9): avatar, tên, “Learning since…”, nút cài đặt; thẻ Rating với đường tăng trưởng và nút “Solve today's puzzle”; thẻ “This week” 7 vòng tròn ngày; lưới 2×2 cột mốc (Lessons, Puzzles, Best streak, …); danh sách “Your path” theo chương.</li>
+<li>Thanh điều hướng dưới cùng 5 tab: Today, Learn, Puzzles, Play, Profile; nền kem sáng, chữ xanh than đậm, font bo tròn.</li>
+</ul>
+</section>
+
+<section data-section="analysis">
+<h2>Phân tích</h2>
+<h3>Bối cảnh & mục tiêu</h3>
+<p>Kỳ Trạm là web app tĩnh (HTML + vanilla JS, không build) dạy cờ vua tiếng Việt: 5 chương / 22 bài, 3.695 puzzle Lichess trong 27 chủ đề. Giao diện hiện tại là theme tối, điều hướng ở header, bố cục thiên về desktop. Mục tiêu: một trải nghiệm mobile-first nhất quán như thiết kế, mỗi chức năng chỉ có một màn hình và một cách hoạt động, có thêm động lực luyện tập (rating, chuỗi ngày, cột mốc).</p>
+
+<h3>Yêu cầu chức năng</h3>
+<ul>
+<li><b>Đã chốt từ ảnh:</b> theme sáng; tab bar dưới cùng; màn Learn dạng lộ trình nút tròn; lưới chủ đề Puzzles 2 cột; màn giải puzzle thống nhất (tiêu đề, bàn cờ, thẻ “Nước của bạn”, Gợi ý / Làm lại); màn Hồ sơ có rating, tuần này, cột mốc, lộ trình.</li>
+<li><b>Giả định (cần xác nhận):</b>
+  <ul>
+  <li>Giữ tên <b>Kỳ Trạm</b>, toàn bộ chữ tiếng Việt, bảng màu và icon tự thiết kế theo tinh thần ảnh. Không dùng tên/thương hiệu của app trong ảnh (“Chess Coach Pro”, “Coach Mira”), không làm thẻ quảng cáo gói trả phí — README đã cam kết “thiết kế tự viết”.</li>
+  <li>Tab <b>Play</b> (đánh với máy) <b>ngoài phạm vi</b>: dự án không có engine. Tab bar còn 4 mục: Hôm nay · Học · Puzzles · Hồ sơ.</li>
+  <li>Rating là rating puzzle cục bộ: bắt đầu 600, chỉ tính lần thử đầu của puzzle Lichess; bài học không đổi rating.</li>
+  <li>Desktop (≥ 1024px) dùng cùng 4 mục điều hướng ở thanh trên, nội dung căn giữa tối đa ~1100px; màn giải puzzle chia bàn cờ trái / thông tin phải.</li>
+  </ul></li>
+<li><b>Biên:</b> localStorage bị chặn → app vẫn chạy, tiến độ chỉ giữ trong phiên; người dùng cũ có tiến độ dạng <code>ky-tram-progress-v1</code> không được mất bài đã giải; hash cũ (<code>#bai-hoc</code>, <code>#luyen-tap</code>, <code>#bai-hoc/c/l</code>) vẫn mở đúng nội dung.</li>
+</ul>
+
+<h3>Hiện trạng hệ thống</h3>
+<ul>
+<li><b>Ba tab chồng chéo:</b> “Luyện tập” (<code>index.html:20-24</code>, <code>src/exercises.js:30-72</code>) chỉ là 5 thế cờ đã có sẵn trong lộ trình — <code>src/curriculum.js:82</code>, <code>:104</code>, <code>:178</code>, <code>:183</code> lấy lại chính các bài đó qua <code>puzzles.filter(...)</code>. Người học gặp cùng một bài ở hai nơi.</li>
+<li><b>Một màn chơi, ba hành vi:</b> <code>renderPractice()</code> (<code>src/main.js:84-131</code>) rẽ nhánh theo <code>activeLesson</code>/<code>activeTopic</code>: tiêu đề, meta, danh sách bài, nút “Bài trước/Bỏ qua” chỉ có ở topic; gợi ý khác nhau (<code>src/main.js:335-340</code>: topic chỉ “Hãy thử dùng quân ở ô …”, bài học dùng <code>hint</code>/<code>continuationHint</code>); “Tiếp theo” khác nhau (<code>src/main.js:320-326</code>).</li>
+<li><b>Ngoại lệ cứng:</b> chỉ chủ đề <code>mateIn1</code> chấp nhận nước chiếu hết khác lời giải (<code>src/main.js:246-247</code>); các chủ đề mate khác và bài học thì không.</li>
+<li><b>Tiến độ header</b> đổi nghĩa theo tab (<code>src/main.js:222-228</code>); không có rating, chuỗi ngày, lịch sử.</li>
+<li><b>Lưu trữ:</b> <code>ky-tram-progress-v1</code> là mảng id đã giải (<code>src/main.js:11-21</code>, <code>:261-266</code>).</li>
+<li><b>Tái dùng được:</b> chess.js, logic chọn ô / phong cấp / bàn phím (<code>src/main.js:275-369</code>), quy tắc mở khóa chương (<code>src/main.js:137-139</code>), dữ liệu bài học và puzzle (<code>src/curriculum.js</code>, <code>src/puzzle-topics.js</code>, <code>src/puzzle-data.js</code>) — giữ nguyên lời giải.</li>
+<li>Toàn bộ UI nằm trong một file 382 dòng, chưa có test tự động.</li>
+</ul>
+</section>
+
+<section data-section="solution">
+<h2>Giải pháp</h2>
+<p>Lane <b>standard</b> do: tính năng mới (rating, Hôm nay, Hồ sơ), đổi cấu trúc lưu tiến độ (migration v1 → v2), hơn 5 file và nhiều module.</p>
+
+<h3>Thiết kế</h3>
+<h4>1. Kiến trúc thông tin — 4 tab, mỗi chức năng một chỗ</h4>
+<table class="ck-table">
+<tr><th>Tab / route</th><th>Nội dung</th><th>Thay cho</th></tr>
+<tr><td>Hôm nay <code>#hom-nay</code> (mặc định)</td><td>Chào + chuỗi ngày; thẻ “Tiếp tục học” (bài kế tiếp); thẻ “Puzzle hôm nay”; tóm tắt rating</td><td>Tab “Luyện tập”</td></tr>
+<tr><td>Học <code>#hoc</code>, <code>#hoc/c/l</code></td><td>Lộ trình nút tròn theo chương, chương khóa dạng thẻ nét đứt</td><td><code>#bai-hoc</code></td></tr>
+<tr><td>Puzzles <code>#puzzles</code>, <code>#puzzles/&lt;topic&gt;</code></td><td>Lưới chủ đề theo nhóm</td><td>giữ route</td></tr>
+<tr><td>Hồ sơ <code>#ho-so</code></td><td>Rating + biểu đồ, tuần này, cột mốc, lộ trình, cài đặt (xóa tiến độ)</td><td>mới</td></tr>
+<tr><td>Màn giải <code>#hoc/c/l</code>, <code>#puzzles/&lt;topic&gt;</code>, <code>#hom-nay/puzzle</code></td><td>Một component <code>Player</code> chung</td><td><code>renderPractice()</code></td></tr>
+</table>
+<p>Hash cũ được chuyển hướng bằng <code>history.replaceState</code>: <code>#luyen-tap</code> → <code>#hom-nay</code>, <code>#bai-hoc…</code> → <code>#hoc…</code>.</p>
+
+<h4>2. Player thống nhất</h4>
+<ul>
+<li>Bố cục giống ảnh 7: nút ← (về đúng danh sách gốc, focus lại thẻ vừa mở), tiêu đề nguồn, chip “Rating N” (chỉ hiện với puzzle); dòng meta “● Đen đi · Độ khó 1013” hoặc “● Trắng đi · Bài 2/3”; tiêu đề lớn = <code>goal</code> ngắn; bàn cờ; thẻ “Nước của bạn” hiển thị phản hồi; hàng nút Gợi ý / Làm lại, khi giải xong đổi thành Làm lại / Tiếp theo →.</li>
+<li>Gợi ý 2 nấc cho mọi nguồn: lần 1 hiện chữ (<code>hint</code>/<code>continuationHint</code> nếu có, nếu không là gợi ý theo chủ đề); lần 2 tô ô quân cần đi. Dùng gợi ý = không tính “lần đầu đúng”.</li>
+<li>Quy tắc chấp nhận nước: đúng nước trong lời giải, <b>hoặc</b> nước cuối của lời giải là chiếu hết và nước người chơi cũng chiếu hết (áp dụng chung, bỏ ngoại lệ <code>mateIn1</code>).</li>
+<li>Tiếp theo: bài học → thế cờ chưa giải kế tiếp trong bài, hết bài thì về lộ trình; chủ đề → puzzle kế tiếp chưa giải; puzzle hôm nay → về Hôm nay. Bỏ danh sách bài bên cạnh và nút “Bài trước/Bỏ qua”; thay bằng “Bỏ qua” nhỏ ở meta cho puzzle chủ đề.</li>
+<li>Giữ nguyên: chess.js kiểm tra nước, hộp thoại phong cấp, điều hướng phím mũi tên, lật bàn theo bên đi, ô nước vừa đi, chấm nước hợp lệ.</li>
+</ul>
+
+<h4>3. Lưu tiến độ v2 và rating</h4>
+<pre><code>ky-tram-progress-v2 = {
+  solved: [id…],               // giữ id cũ
+  rating: 600, history: [[ngày, rating]…],   // tối đa 90 điểm
+  days: ["2026-12-19"…],        // ngày có giải ít nhất 1 bài
+  firstTry: { solved: n, total: n },
+  createdAt: "2026-12-19"
+}</code></pre>
+<ul>
+<li>Đọc v2; nếu không có thì đọc mảng v1 và chuyển sang v2 (không xóa key v1). localStorage lỗi → giữ trong bộ nhớ.</li>
+<li>Rating: Elo với K = 32 so với độ khó puzzle, chỉ cập nhật ở lần thử đầu (đúng ngay, không gợi ý → thắng; sai nước đầu hoặc dùng gợi ý → thua); làm lại cùng puzzle không cộng thêm.</li>
+<li>Puzzle hôm nay: chọn theo ngày (hash ngày) trong các puzzle chưa giải có độ khó gần rating nhất (±150), cố định cả ngày.</li>
+<li>Chuỗi ngày: số ngày liên tiếp có trong <code>days</code>; “Tuần này” = các ngày T2–CN tuần hiện tại.</li>
+</ul>
+
+<h4>4. Hệ thống giao diện</h4>
+<ul>
+<li>Token CSS: nền <code>#FAF8F2</code>, bề mặt trắng, viền <code>#ECE8DC</code>, chữ <code>#1E2240</code>, chữ phụ <code>#5D6078</code>, nhấn xanh dương <code>#2F86DE</code>, CTA xanh lá <code>#43BF78</code>, ô icon cam nhạt <code>#FCD9A9</code>, ô bàn cờ <code>#EFE8D2</code>/<code>#86A586</code>; bo góc thẻ 24–28px; font hệ thống bo tròn (<code>ui-rounded, "SF Pro Rounded", system-ui</code>) — không tải font ngoài, chạy được khi mở file trực tiếp.</li>
+<li>Thành phần dùng chung: tab bar, tiêu đề mục chữ in hoa, thẻ, ô icon quân, thanh tiến độ, nút (primary/secondary), chip, nút tròn trên lộ trình. Vùng chạm ≥ 44px, focus-visible rõ, tôn trọng <code>prefers-reduced-motion</code>, safe-area iOS cho tab bar.</li>
+<li>Quân cờ giữ ký tự Unicode như hiện tại (tô trắng/đen viền tối), không lấy asset của app khác.</li>
+</ul>
+
+<figure class="ck-diagram" id="dg-arch">
+<svg viewBox="0 0 960 470" role="img" aria-labelledby="dg-arch-t dg-arch-d">
+  <title id="dg-arch-t">Kiến trúc đề xuất của Kỳ Trạm</title>
+  <desc id="dg-arch-d">index.html nạp router main.js; router hiển thị bốn màn hình và Player chung; Player và các màn hình đọc ghi store.js; dữ liệu bài học và puzzle chỉ đọc.</desc>
+  <defs>
+    <marker id="dg-arch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10z"/></marker>
+    <marker id="dg-arch-aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head write" d="M0,0 L10,5 L0,10z"/></marker>
+  </defs>
+  <rect class="node" x="350" y="20" width="260" height="64" rx="8"/>
+  <text class="t" x="366" y="46">index.html (sửa)</text><text class="s" x="366" y="68">tab bar 4 mục · nạp script</text>
+  <rect class="node key" x="350" y="120" width="260" height="64" rx="8"/>
+  <text class="t" x="366" y="146">main.js · router (sửa)</text><text class="s" x="366" y="168">hash cũ → mới · chọn màn hình</text>
+  <rect class="grp" x="20" y="210" width="920" height="120" rx="10"/>
+  <text class="grp-title" x="36" y="232">src/views.js (mới)</text>
+  <rect class="node new" x="40" y="246" width="200" height="64" rx="8"/>
+  <text class="t" x="56" y="272">Hôm nay</text><text class="s" x="56" y="294">tiếp tục · puzzle ngày</text>
+  <rect class="node" x="260" y="246" width="200" height="64" rx="8"/>
+  <text class="t" x="276" y="272">Học (làm lại)</text><text class="s" x="276" y="294">lộ trình nút tròn</text>
+  <rect class="node" x="480" y="246" width="200" height="64" rx="8"/>
+  <text class="t" x="496" y="272">Puzzles (làm lại)</text><text class="s" x="496" y="294">lưới chủ đề</text>
+  <rect class="node new" x="700" y="246" width="220" height="64" rx="8"/>
+  <text class="t" x="716" y="272">Hồ sơ</text><text class="s" x="716" y="294">rating · tuần · cột mốc</text>
+  <rect class="node new" x="40" y="370" width="280" height="84" rx="8"/>
+  <text class="t" x="56" y="396">src/player.js (mới)</text><text class="s" x="56" y="418">bàn cờ · gợi ý · chấp nhận nước</text><text class="s" x="56" y="438">dùng chung cho mọi nguồn</text>
+  <rect class="node new" x="360" y="370" width="260" height="84" rx="8"/>
+  <text class="t" x="376" y="396">src/store.js (mới)</text><text class="s" x="376" y="418">progress v2 · migrate v1</text><text class="s" x="376" y="438">rating · chuỗi ngày · daily</text>
+  <rect class="node ext" x="660" y="370" width="280" height="84" rx="8"/>
+  <text class="t" x="676" y="396">Dữ liệu (chỉ đọc)</text><text class="s" x="676" y="418">curriculum · puzzle-topics/data</text><text class="s" x="676" y="438">chess.js · localStorage</text>
+  <path class="edge" d="M480,84 V120" marker-end="url(#dg-arch-a)"/>
+  <path class="edge" d="M480,184 V210" marker-end="url(#dg-arch-a)"/>
+  <path class="edge" d="M180,330 V370" marker-end="url(#dg-arch-a)"/>
+  <text class="edge-label" x="188" y="356">mở bài</text>
+  <path class="edge write" d="M320,412 H360" marker-end="url(#dg-arch-aw)"/>
+  <path class="edge" d="M490,330 V370" marker-end="url(#dg-arch-a)"/>
+  <text class="edge-label" x="498" y="356">đọc tiến độ</text>
+  <path class="edge" d="M620,412 H660" marker-end="url(#dg-arch-a)"/>
+</svg>
+<ul class="ck-legend">
+  <li><span class="ln"></span>Gọi / đọc</li><li><span class="ln write"></span>Ghi tiến độ</li>
+  <li><span class="bx new"></span>Thành phần mới</li><li><span class="bx ext"></span>Có sẵn, không đổi</li>
+</ul>
+<figcaption>Đề xuất. Hiện tại mọi phần nằm trong <code>src/main.js:1-382</code>; <code>src/exercises.js</code> chỉ còn dữ liệu bài, không còn tab riêng.</figcaption>
+</figure>
+
+<h3>File / module</h3>
+<ul>
+<li><code>index.html</code> — header gọn (logo), <code>&lt;nav class="tabbar"&gt;</code> 4 mục, thêm script mới, <code>theme-color</code> sáng.</li>
+<li><code>src/style.css</code> — viết lại theo token và thành phần ở mục 4; mobile-first, breakpoint 800px và 1024px.</li>
+<li><code>src/store.js</code> (mới) — đọc/ghi/migrate tiến độ, rating, chuỗi ngày, chọn puzzle hôm nay.</li>
+<li><code>src/player.js</code> (mới) — tách từ <code>src/main.js:38-82</code>, <code>:243-369</code>: trạng thái bàn, render bàn, chọn ô, phong cấp, gợi ý 2 nấc, quy tắc chấp nhận nước.</li>
+<li><code>src/views.js</code> (mới) — render Hôm nay, Học, Puzzles, Hồ sơ (biểu đồ rating SVG inline).</li>
+<li><code>src/main.js</code> — chỉ còn router, chuyển hướng hash cũ, quản lý focus khi đổi màn.</li>
+<li><code>src/exercises.js</code> — giữ dữ liệu <code>puzzles</code>/<code>lessons</code> cho curriculum, bỏ vai trò tab “Luyện tập”.</li>
+<li><code>src/puzzle-topics.js</code> — thêm trường <code>rating</code> dạng số cho từng puzzle (giữ <code>level</code>), tên nhóm theo ảnh: Chiếu hết · Chiến thuật · Tàn cuộc · Khai cuộc · Cấp câu lạc bộ.</li>
+<li><code>tests/store.test.js</code>, <code>tests/player-rules.test.js</code> (mới) — <code>node --test</code>, nạp file qua <code>vm</code>, không thêm dependency.</li>
+<li><code>README.md</code> — cập nhật mô tả tab và cách chạy test.</li>
+</ul>
+
+<h3>Ngoài phạm vi · Rủi ro</h3>
+<ul>
+<li><b>Ngoài phạm vi:</b> tab Play / đánh với máy; tài khoản, đồng bộ đám mây, gói trả phí; đổi tên người dùng; PWA/offline cache; viết thêm bài học; thay ký tự quân bằng bộ SVG.</li>
+<li><b>Rủi ro:</b> migration sai làm mất bài đã giải → khóa lại chương (giảm bằng test migration, không xóa key v1); refactor Player làm hỏng phong cấp, nước đáp của đối thủ hoặc bàn phím (giảm bằng test quy tắc + kiểm tra tay các bài có <code>reply</code>/<code>promotion</code>); tab bar cố định che nội dung/bàn cờ trên màn thấp (padding-bottom + safe-area); font bo tròn không có trên Windows/Android (fallback system-ui, chấp nhận khác biệt nhỏ).</li>
+</ul>
+</section>
+
+<section data-section="invariants">
+<h2>Quy tắc không được phá</h2>
+<ul>
+<li data-invariant="INV-1">Mọi id đã giải trong <code>ky-tram-progress-v1</code> vẫn được tính là đã giải sau khi nâng cấp; không thao tác nào ngoài “Xóa tiến độ” (có xác nhận) làm mất tiến độ.</li>
+<li data-invariant="INV-2">Quy tắc mở khóa giữ nguyên: chương N mở khi mọi bài của các chương trước đã hoàn thành.</li>
+<li data-invariant="INV-3">Lời giải, FEN, nước đáp của 22 bài học và 3.695 puzzle không đổi; mọi nước vẫn do chess.js kiểm tra hợp lệ.</li>
+</ul>
+</section>
+
+<section data-section="acceptance">
+<h2>Tiêu chí kiểm tra</h2>
+<ul>
+<li data-ac="AC-1" data-status="pass">Ở 390px có tab bar cố định dưới cùng 4 mục Hôm nay · Học · Puzzles · Hồ sơ (icon + nhãn, mục đang mở đậm/tối); ở 1280px cùng 4 mục nằm ở thanh trên. Mở <code>#luyen-tap</code>, <code>#bai-hoc</code>, <code>#bai-hoc/0/1</code> chuyển sang <code>#hom-nay</code>, <code>#hoc</code>, <code>#hoc/0/1</code>. Không còn tab “Luyện tập”.</li>
+<li data-ac="AC-2" data-status="pass">Màn Học (390px, 1280px): mỗi chương mở hiển thị “Chương N · x/y hoàn thành”, tên chương, thanh tiến độ và các nút tròn zic-zắc; bài kế tiếp tô xanh có viền và nhãn “Tiếp theo”, bài đã xong có dấu ✓, bài còn lại màu xám; chương khóa là thẻ nét đứt “CHƯƠNG N · ĐANG KHÓA” kèm câu “Hoàn thành “…” để mở khóa” và không bấm được.</li>
+<li data-ac="AC-3" data-status="pass">Màn Puzzles: nhãn nhóm chữ in hoa; thẻ chủ đề có ô icon quân nền cam nhạt, tên, “N thế cờ”, thanh tiến độ; lưới 2 cột ở 390px, 3–4 cột ở 1280px; bấm thẻ mở Player của chủ đề tại puzzle chưa giải đầu tiên.</li>
+<li data-ac="AC-4" data-status="pass">Player có cùng bố cục cho bài học, chủ đề puzzle và puzzle hôm nay: nút ←, tiêu đề, (chip rating với puzzle), dòng bên đi + độ khó/bài, tiêu đề mục tiêu, bàn cờ, thẻ “Nước của bạn”, nút Gợi ý / Làm lại; giải xong hiện “Tiếp theo →”. Gợi ý lần 1 hiện chữ, lần 2 tô ô quân cần đi ở mọi nguồn. Nút ← quay về đúng danh sách đã mở và focus thẻ vừa chọn.</li>
+<li data-ac="AC-5" data-status="pass">Ở bất kỳ chủ đề chiếu hết nào và bài học chiếu hết, một nước chiếu hết khác với lời giải ở nước cuối vẫn được tính là đúng; nước hợp lệ nhưng sai báo “thử lại” và hoàn tác.</li>
+<li data-ac="AC-6" data-status="pass">Rating bắt đầu 600; giải đúng puzzle ở lần đầu không gợi ý làm rating tăng, sai nước đầu hoặc dùng gợi ý làm rating giảm (Elo K=32 theo độ khó); làm lại puzzle đã tính không đổi rating; bài học không đổi rating; giá trị còn sau khi tải lại trang và hiện giống nhau ở chip Player, Hôm nay, Hồ sơ.</li>
+<li data-ac="AC-7" data-status="pass">Màn Hồ sơ: avatar + “Bạn” + “Học từ tháng …”, nút cài đặt; thẻ Rating có biểu đồ đường (trạng thái rỗng: điểm xuất phát + đường chấm + câu hướng dẫn) và nút “Giải puzzle hôm nay”; thẻ “Tuần này” 7 vòng tròn T2–CN với ngày đã luyện được tô và hôm nay có viền; lưới cột mốc 2×2 (Bài học, Puzzle, Chuỗi tốt nhất, Chương hoàn thành) kèm mốc tiếp theo; danh sách lộ trình với “x/y” hoặc “Đang khóa”. Cài đặt có “Xóa tiến độ” với hộp thoại xác nhận.</li>
+<li data-ac="AC-8" data-status="pass">Màn Hôm nay: chuỗi ngày hiện tại; thẻ “Tiếp tục học” mở bài chưa xong đầu tiên của chương đang mở; thẻ “Puzzle hôm nay” mở cùng một puzzle trong cả ngày (tải lại vẫn vậy), đã giải thì hiện trạng thái hoàn thành.</li>
+<li data-ac="AC-9" data-status="pass">Trình duyệt có <code>ky-tram-progress-v1</code> chứa id bài học và puzzle: sau khi mở bản mới, các bài đó vẫn có ✓, chương đã mở vẫn mở, số đã giải trên thẻ chủ đề giữ nguyên (INV-1, INV-2). Khi localStorage bị chặn, app vẫn chạy và không có lỗi console.</li>
+<li data-ac="AC-10" data-status="pass">Không đổi: chess.js chặn nước không hợp lệ, hộp thoại phong cấp hoạt động (bài “Tốt tới đích”), nước đáp của đối thủ chạy ở bài 2 nước (“Một mã, hai mục tiêu”, “Hậu đứng sau vua”) và puzzle nhiều nước, phím mũi tên di chuyển giữa các ô, bàn lật khi cầm quân đen (INV-3). Không có cuộn ngang và không có lỗi console ở 390px và 1280px.</li>
+<li data-ac="AC-11" data-status="pass">Toàn bộ chữ hiển thị bằng tiếng Việt, tên app là Kỳ Trạm; không xuất hiện tên/thương hiệu của app tham chiếu và không có thẻ quảng cáo gói trả phí.</li>
+</ul>
+</section>
+
+<section data-section="tasks">
+<h2>Task</h2>
+<ol>
+<li data-task="T1" data-satisfies="AC-6 AC-9" data-done="true">Tạo <code>src/store.js</code>: progress v2, migrate v1, an toàn khi localStorage lỗi, rating Elo, chuỗi ngày, chọn puzzle hôm nay; thêm <code>rating</code> số vào <code>src/puzzle-topics.js</code>. Regression test <code>tests/store.test.js</code> (migration, rating, streak, daily cố định theo ngày).</li>
+<li data-task="T2" data-satisfies="AC-4 AC-5 AC-10" data-done="true">Tách <code>src/player.js</code> từ <code>main.js</code>: state bàn, render, chọn ô, phong cấp, bàn phím, gợi ý 2 nấc, quy tắc chấp nhận chiếu hết chung, điều hướng Tiếp theo theo nguồn; nối với store để ghi kết quả lần đầu. Test <code>tests/player-rules.test.js</code> cho quy tắc chấp nhận nước và nước đáp.</li>
+<li data-task="T3" data-satisfies="AC-1 AC-11" data-done="true">Viết lại <code>src/style.css</code> theo token/thành phần; sửa <code>index.html</code> (tab bar 4 mục, header, script); router trong <code>main.js</code> với chuyển hướng hash cũ và quản lý focus.</li>
+<li data-task="T4" data-satisfies="AC-2" data-done="true">Màn Học trong <code>src/views.js</code>: lộ trình nút tròn zic-zắc, trạng thái kế tiếp/xong/chưa, thẻ chương khóa.</li>
+<li data-task="T5" data-satisfies="AC-3" data-done="true">Màn Puzzles: nhóm, thẻ chủ đề, lưới đáp ứng.</li>
+<li data-task="T6" data-satisfies="AC-4" data-done="true">Giao diện Player theo ảnh 7 (header, chip, meta, thẻ “Nước của bạn”, hàng nút, layout desktop 2 cột); bỏ danh sách bài bên cạnh.</li>
+<li data-task="T7" data-satisfies="AC-7" data-done="true">Màn Hồ sơ: thẻ rating + biểu đồ SVG + trạng thái rỗng, tuần này, cột mốc, lộ trình, cài đặt xóa tiến độ có xác nhận.</li>
+<li data-task="T8" data-satisfies="AC-8" data-done="true">Màn Hôm nay: chuỗi ngày, Tiếp tục học, Puzzle hôm nay, tóm tắt rating.</li>
+<li data-task="T9" data-satisfies="AC-9 AC-10 AC-11" data-done="true">Rà soát: chạy <code>node --test tests/</code>, kiểm tra trong trình duyệt ở 390px và 1280px (mở file trực tiếp và qua HTTP), dữ liệu v1 mẫu, localStorage bị chặn, không lỗi console; cập nhật <code>README.md</code>.</li>
+</ol>
+</section>
+
+<section data-section="visual-spec">
+<h2>Visual spec (mockup đề xuất)</h2>
+<p>Mockup đề xuất với dữ liệu mẫu tiếng Việt; nút và link chỉ minh họa. Màu và bố cục lấy theo ảnh tham chiếu bên dưới, thương hiệu là Kỳ Trạm.</p>
+<style>
+.kt{--bg:#FAF8F2;--ink:#1E2240;--mut:#5D6078;--ln:#ECE8DC;--blue:#2F86DE;--green:#43BF78;--peach:#FCD9A9;font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:18px 16px 0;position:relative;min-height:560px;display:flex;flex-direction:column}
+.kt-body{flex:1}
+.kt .eyebrow{color:var(--mut);font-weight:700;font-size:13px}
+.kt .cap{color:var(--mut);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 8px}
+.kt h3{font-size:26px;line-height:1.1;margin:4px 0 10px;font-weight:800}
+.kt .bar{height:6px;border-radius:9px;background:#E6E3DA;overflow:hidden}.kt .bar i{display:block;height:100%;background:var(--green)}
+.kt .node{display:flex;align-items:center;gap:12px;margin:12px 0}
+.kt .dot{width:58px;height:58px;border-radius:50%;background:#ECE9DF;display:grid;place-items:center;font-size:28px;color:#77786f;flex:none}
+.kt .dot.cur{background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}
+.kt .dot.done{background:var(--green);color:#fff}
+.kt .node b{display:block;font-size:17px;font-weight:600}.kt .node small{color:var(--mut);font-weight:700;font-size:12px}
+.kt .lock{border:2px dashed #D9D5C8;border-radius:18px;padding:14px;margin:10px 0}
+.kt .lock .cap{margin:0 0 4px}.kt .lock b{font-size:18px;font-weight:600}.kt .lock p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.kt .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kt .card{background:#fff;border:2px solid var(--ln);border-radius:22px;padding:14px}
+.kt .tile{width:38px;height:38px;border-radius:10px;background:var(--peach);display:grid;place-items:center;font-size:22px}
+.kt .card b{display:block;margin:10px 0 2px;font-weight:800;font-size:15px}.kt .card small{color:var(--mut);font-weight:700;font-size:12px}
+.kt .card .bar{margin-top:10px;height:5px}
+.kt .tabs{display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#fff;margin:14px -16px 0;padding:8px 0 12px}
+.kt .tabs span{display:grid;justify-items:center;font-size:11px;font-weight:700;color:#9A9BA6}.kt .tabs span i{font-style:normal;font-size:22px}
+.kt .tabs .on{color:var(--ink)}
+.kt .top{display:flex;align-items:center;justify-content:space-between}
+.kt .round{width:38px;height:38px;border-radius:50%;border:2px solid var(--ln);background:#fff;display:grid;place-items:center}
+.kt .chip{border:2px solid var(--ln);background:#fff;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--mut)}
+.kt .board{display:grid;grid-template-columns:repeat(8,1fr);border:5px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:1;margin:10px 0}
+.kt .board i{background:#EFE8D2;display:grid;place-items:center;font-style:normal;font-size:20px}.kt .board i.d{background:#86A586}.kt .board i.h{background:#EED989}
+.kt .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kt .btn{background:#fff;border:2px solid var(--ln);border-bottom-width:5px;border-radius:16px;padding:12px;text-align:center;font-weight:800}
+.kt .btn.cta{background:var(--green);border-color:#35A565;color:#fff}
+.kt .ok{border-color:#BDE7CD;background:#F1FBF5}
+.kt .week{display:flex;justify-content:space-between;margin-top:8px}.kt .week span{display:grid;justify-items:center;gap:4px;font-size:11px;font-weight:800}
+.kt .week i{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}.kt .week i.on{background:var(--green);border-color:var(--green)}.kt .week i.today{border:3px solid var(--ink)}
+.kt .big{font-size:40px;font-weight:600;margin:4px 0}
+.kt-desk{background:#FAF8F2;font-family:ui-rounded,system-ui,sans-serif;color:#1E2240;border:1px solid #ECE8DC;border-radius:10px;overflow:hidden}
+.kt-desk .nav{display:flex;align-items:center;gap:18px;padding:12px 20px;background:#fff;border-bottom:1px solid #ECE8DC;font-weight:800}
+.kt-desk .nav span{color:#9A9BA6}.kt-desk .nav .on{color:#1E2240;border-bottom:3px solid #1E2240}
+.kt-desk .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:20px}
+</style>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="hoc" data-test="AC-2">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="eyebrow">Chương 1 · 1/8 hoàn thành</div>
+  <h3>Cách đi quân</h3>
+  <div class="bar"><i style="width:12%"></i></div>
+  <div class="node"><span class="dot done">✓</span><span><b>Quân xe</b><small>Đi ngang, đi dọc</small></span></div>
+  <div class="node" style="margin-left:70px"><span class="dot cur">♝</span><span><b>Quân tượng</b><small>Tiếp theo · Đi chéo</small></span></div>
+  <div class="node" style="margin-left:130px"><span class="dot">♛</span><span><b>Quân hậu</b><small>Cả hai cùng lúc</small></span></div>
+  <div class="node" style="margin-left:70px"><span class="dot">♞</span><span><b>Quân mã</b><small>Nước nhảy chữ L</small></span></div>
+  <div class="lock"><div class="cap">Chương 2 · Đang khóa</div><b>Các mẫu chiếu hết</b><p>Hoàn thành “Cách đi quân” để mở khóa.</p></div>
+</div>
+<div class="tabs"><span><i>♔</i>Hôm nay</span><span class="on"><i>♞</i>Học</span><span><i>♗</i>Puzzles</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Học — chương đang mở và chương khóa, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="puzzles" data-test="AC-3">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="cap">Chiếu hết</div>
+  <div class="grid">
+    <div class="card"><span class="tile">♕</span><b>Chiếu hết 1 nước</b><small>176 thế cờ</small><div class="bar"><i style="width:8%"></i></div></div>
+    <div class="card"><span class="tile">♕</span><b>Chiếu hết 2 nước</b><small>433 thế cờ</small><div class="bar"><i style="width:0"></i></div></div>
+    <div class="card"><span class="tile">♖</span><b>Chiếu hết hàng cuối</b><small>116 thế cờ</small><div class="bar"><i style="width:0"></i></div></div>
+    <div class="card"><span class="tile">♔</span><b>Tấn công vua</b><small>182 thế cờ</small><div class="bar"><i style="width:0"></i></div></div>
+  </div>
+  <div class="cap">Chiến thuật</div>
+  <div class="grid">
+    <div class="card"><span class="tile">♙</span><b>Quân treo</b><small>112 thế cờ</small><div class="bar"><i style="width:0"></i></div></div>
+    <div class="card"><span class="tile">♘</span><b>Đòn đôi</b><small>282 thế cờ</small><div class="bar"><i style="width:3%"></i></div></div>
+  </div>
+</div>
+<div class="tabs"><span><i>♔</i>Hôm nay</span><span><i>♞</i>Học</span><span class="on"><i>♗</i>Puzzles</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Puzzles — lưới chủ đề 2 cột, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="player" data-test="AC-4">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Đòn đôi</b><span class="chip">Rating 612</span></div>
+  <div class="cap">● Đen đi · Độ khó 1013 · <u>Bỏ qua</u></div>
+  <h3>Tìm đòn đôi</h3>
+  <div class="board">
+    <i>♜</i><i class="d">♞</i><i class="h"></i><i class="d">♚</i><i>♛</i><i class="d"></i><i></i><i class="d">♜</i>
+    <i class="d">♟</i><i>♟</i><i class="d">♟</i><i></i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i>
+    <i></i><i class="d"></i><i></i><i class="d">♗</i><i class="h">♗</i><i class="d">♘</i><i></i><i class="d"></i>
+    <i class="d"></i><i></i><i class="d"></i><i>♙</i><i class="d">♙</i><i>♙</i><i class="d"></i><i></i>
+    <i></i><i class="d"></i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i><i class="d"></i>
+    <i class="d"></i><i>♟</i><i class="d"></i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i>
+    <i>♟</i><i class="d">♝</i><i>♟</i><i class="d"></i><i>♞</i><i class="d">♟</i><i>♟</i><i class="d">♟</i>
+    <i class="d">♜</i><i>♞</i><i class="d"></i><i>♚</i><i class="d">♛</i><i>♝</i><i class="d"></i><i>♜</i>
+  </div>
+  <div class="card"><div class="cap" style="margin:0 0 4px">Nước của bạn</div>Tấn công hai mục tiêu cùng lúc.</div>
+  <div class="btns"><span class="btn">Gợi ý</span><span class="btn">Làm lại</span></div>
+</div></div></div>
+<figcaption>Player — đang giải (dùng chung cho bài học, chủ đề, puzzle hôm nay), 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="player-solved" data-test="AC-5">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Quân tượng</b><span></span></div>
+  <div class="cap">● Trắng đi · Bài 1/1</div>
+  <h3>Dùng tượng bắt mã đen</h3>
+  <div class="board">
+    <i>♚</i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i>
+    <i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i>
+    <i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i>
+    <i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i>
+    <i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d h">♗</i><i></i><i class="d"></i>
+    <i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i>
+    <i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i>
+    <i class="d"></i><i></i><i class="d h"></i><i></i><i class="d"></i><i></i><i class="d"></i><i>♔</i>
+  </div>
+  <div class="card ok"><div class="cap" style="margin:0 0 4px;color:#2E9A5E">Chính xác</div>Tượng đã bắt mã ở f4 theo đường chéo.</div>
+  <div class="btns"><span class="btn">Làm lại</span><span class="btn cta">Tiếp theo →</span></div>
+</div></div></div>
+<figcaption>Player — đã giải, nút Tiếp theo, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="ho-so" data-test="AC-7">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span style="display:flex;gap:10px;align-items:center"><span class="dot cur" style="width:50px;height:50px;box-shadow:none">♔</span><span><b style="font-size:24px">Bạn</b><br><small style="color:#5D6078">Học từ tháng 12</small></span></span><span class="round">⚙</span></div>
+  <div class="card" style="margin-top:14px"><div class="top"><span class="cap" style="margin:0">Rating</span><small style="font-weight:800">Điểm xuất phát</small></div>
+    <div class="big">600</div>
+    <svg viewBox="0 0 300 70" width="100%" aria-hidden="true"><circle cx="8" cy="62" r="6" fill="#43BF78"/><path d="M20 60 Q150 50 292 10" stroke="#9FDDB9" stroke-width="3" stroke-dasharray="2 8" fill="none" stroke-linecap="round"/></svg>
+    <p style="margin:6px 0;color:#5D6078;font-size:13px">Giải puzzle để đường rating bắt đầu đi lên. Lần thử đầu được tính nhiều nhất.</p>
+    <div class="btn cta">Giải puzzle hôm nay</div></div>
+  <div class="card" style="margin-top:10px"><div class="top"><span class="cap" style="margin:0">Tuần này</span><small style="font-weight:800">2/4 ngày</small></div>
+    <div class="week"><span><i class="on"></i>T2</span><span><i></i>T3</span><span><i class="on"></i>T4</span><span><i></i>T5</span><span><i></i>T6</span><span><i class="today"></i>T7</span><span><i></i>CN</span></div></div>
+  <div class="cap">Cột mốc</div>
+  <div class="grid"><div class="card"><span class="tile" style="background:#BDEBCF">♞</span><b>3 bài học</b><small>Mốc tiếp: 10</small></div><div class="card"><span class="tile" style="background:#BDEBCF">♛</span><b>12 puzzle</b><small>Mốc tiếp: 50</small></div></div>
+</div>
+<div class="tabs"><span><i>♔</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♗</i>Puzzles</span><span class="on"><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Hồ sơ — rating (trạng thái mới bắt đầu), tuần này, cột mốc, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="hom-nay" data-test="AC-8">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="eyebrow">Thứ Bảy, 19 tháng 12</div>
+  <h3>Chào bạn 👋</h3>
+  <div class="card"><div class="top"><span><span class="cap" style="margin:0">Chuỗi ngày</span><div class="big">🔥 3</div></span><span class="chip">Rating 612</span></div></div>
+  <div class="card" style="margin-top:10px"><div class="cap" style="margin:0 0 6px">Tiếp tục học</div>
+    <div class="node" style="margin:0"><span class="dot cur" style="width:46px;height:46px;font-size:22px">♝</span><span><b>Quân tượng</b><small>Chương 1 · Cách đi quân</small></span></div>
+    <div class="btn cta" style="margin-top:12px">Học tiếp</div></div>
+  <div class="card" style="margin-top:10px"><div class="cap" style="margin:0 0 6px">Puzzle hôm nay</div>
+    <div class="top"><span class="tile">♘</span><span style="flex:1;margin-left:10px"><b style="margin:0">Đòn đôi</b><small>Độ khó 640 · Trắng đi</small></span><span class="round">→</span></div></div>
+</div>
+<div class="tabs"><span class="on"><i>♔</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♗</i>Puzzles</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Hôm nay — chuỗi ngày, tiếp tục học, puzzle hôm nay, 390px.</figcaption>
+</figure>
+</div>
+
+<figure class="ck-mock" data-spec-id="desktop-player" data-test="AC-1">
+<div class="kt-desk">
+  <div class="nav"><b style="color:#1E2240">♞ Kỳ Trạm</b><span class="sp" style="flex:1"></span><span>Hôm nay</span><span>Học</span><span class="on">Puzzles</span><span>Hồ sơ</span></div>
+  <div class="wrap">
+    <div style="aspect-ratio:1;max-width:460px;border:6px solid #1E2240;border-radius:16px;background:repeating-conic-gradient(#86A586 0 25%,#EFE8D2 0 50%) 0 0/25% 25%"></div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>← Đòn đôi</b><span style="border:2px solid #ECE8DC;border-radius:99px;padding:6px 12px;font-weight:800;color:#5D6078">Rating 612</span></div>
+      <p style="color:#5D6078;font-weight:800;font-size:12px;letter-spacing:.08em">● ĐEN ĐI · ĐỘ KHÓ 1013</p>
+      <h3 style="font-size:32px;margin:6px 0 14px">Tìm đòn đôi</h3>
+      <div style="background:#fff;border:2px solid #ECE8DC;border-radius:20px;padding:16px">NƯỚC CỦA BẠN<br>Tấn công hai mục tiêu cùng lúc.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><span style="background:#fff;border:2px solid #ECE8DC;border-bottom-width:5px;border-radius:16px;padding:12px;text-align:center;font-weight:800">Gợi ý</span><span style="background:#fff;border:2px solid #ECE8DC;border-bottom-width:5px;border-radius:16px;padding:12px;text-align:center;font-weight:800">Làm lại</span></div>
+    </div>
+  </div>
+</div>
+<figcaption>Desktop 1280px — điều hướng ở thanh trên, Player chia 2 cột.</figcaption>
+</figure>
+
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="rating-change" data-test="AC-6">
+<div class="ck-mock-phone"><div class="kt" style="min-height:0;padding-bottom:16px">
+  <div class="top"><span class="round">←</span><b>Đòn đôi</b><span class="chip" style="color:#2E9A5E;border-color:#BDE7CD">Rating 612 ▲12</span></div>
+  <div class="card ok" style="margin-top:12px"><div class="cap" style="margin:0 0 4px;color:#2E9A5E">Chính xác ngay lần đầu · +12</div>Mã f4 chiếu vua và tấn công hậu cùng lúc.</div>
+  <div class="card" style="margin-top:10px;border-color:#F3D2B5;background:#FFF7F0"><div class="cap" style="margin:0 0 4px;color:#B4622A">Chưa đúng · −8</div>Nước đi hợp lệ nhưng chưa đạt mục tiêu. Thử lại nhé.</div>
+</div></div>
+<figcaption>Rating — phản hồi khi đúng lần đầu và khi sai lần đầu (dùng gợi ý cũng tính như sai).</figcaption>
+</figure>
+<figure class="ck-mock" data-spec-id="migration" data-test="AC-9">
+<div class="ck-mock-phone"><div class="kt" style="min-height:0;padding-bottom:16px">
+  <div class="eyebrow">Chương 2 · 4/4 hoàn thành</div>
+  <h3>Các mẫu chiếu hết</h3>
+  <div class="bar"><i style="width:100%"></i></div>
+  <div class="node"><span class="dot done">✓</span><span><b>Chiếu hết hàng cuối</b><small>Đã hoàn thành</small></span></div>
+  <div class="node" style="margin-left:70px"><span class="dot done">✓</span><span><b>Chiếu hết bằng hậu</b><small>Đã hoàn thành</small></span></div>
+  <div class="eyebrow" style="margin-top:12px">Chương 3 · 0/3 hoàn thành</div>
+</div></div>
+<figcaption>Người dùng cũ (dữ liệu v1): bài đã giải giữ ✓, chương 3 vẫn mở.</figcaption>
+</figure>
+<figure class="ck-mock" data-spec-id="promotion" data-test="AC-10">
+<div class="ck-mock-phone"><div class="kt" style="min-height:0;padding-bottom:16px">
+  <div class="card" style="box-shadow:0 10px 30px #1e224033"><b style="font-size:20px;margin:0 0 12px">Chọn quân phong cấp</b>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-weight:700;font-size:12px"><span class="card" style="padding:8px"><span style="font-size:28px;display:block">♕</span>hậu</span><span class="card" style="padding:8px"><span style="font-size:28px;display:block">♖</span>xe</span><span class="card" style="padding:8px"><span style="font-size:28px;display:block">♗</span>tượng</span><span class="card" style="padding:8px"><span style="font-size:28px;display:block">♘</span>mã</span></div>
+  <div class="btn" style="margin-top:12px">Quay lại</div></div>
+</div></div>
+<figcaption>Hộp thoại phong cấp — giữ chức năng, đổi sang style mới.</figcaption>
+</figure>
+<figure class="ck-mock" data-spec-id="brand" data-test="AC-11">
+<div class="ck-mock-phone"><div class="kt" style="min-height:0;padding-bottom:16px">
+  <div class="top"><b style="font-size:20px">♞ Kỳ Trạm</b><span class="round">⚙</span></div>
+  <div class="card" style="margin-top:12px"><b style="margin:0 0 6px">Cài đặt</b><div style="color:#5D6078;font-size:13px">Tiến độ được lưu trong trình duyệt này.</div><div class="btn" style="margin-top:10px;color:#B23B3B">Xóa tiến độ…</div></div>
+</div></div>
+<figcaption>Thương hiệu Kỳ Trạm, chữ tiếng Việt; không có thẻ gói trả phí hay tên app tham chiếu.</figcaption>
+</figure>
+</div>
+<h3>Ảnh thiết kế tham chiếu (người dùng cung cấp)</h3>
+<div class="ck-shots">
+<figure><img src="task-20261219-ui-ux-unify/design/1.webp" alt="Thiết kế Learn: lộ trình nút tròn" loading="lazy" width="231"><figcaption>Learn — lộ trình</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/design/2.webp" alt="Thiết kế Learn: chương khóa nét đứt" loading="lazy" width="231"><figcaption>Learn — chương khóa</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/design/3.webp" alt="Thiết kế Puzzles: nhóm chiếu hết" loading="lazy" width="231"><figcaption>Puzzles — lưới chủ đề</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/design/7.webp" alt="Thiết kế màn giải puzzle" loading="lazy" width="231"><figcaption>Màn giải puzzle</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/design/9.webp" alt="Thiết kế Profile: rating và tuần này" loading="lazy" width="231"><figcaption>Profile — rating</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/design/8.webp" alt="Thiết kế Profile: cột mốc và lộ trình" loading="lazy" width="231"><figcaption>Profile — cột mốc</figcaption></figure>
+</div>
+</section>
+
+<section data-section="changes">
+<h2>Thay đổi</h2>
+<ul>
+<li><code>src/store.js</code> (mới) — tiến độ v2, chuyển từ v1 (giữ key cũ), an toàn khi localStorage lỗi, rating Elo K=32 chỉ lần thử đầu, chuỗi ngày, tuần, puzzle hôm nay cố định theo ngày.</li>
+<li><code>src/player.js</code> (mới) — phiên giải cờ dùng chung: chấp nhận nước (đúng lời giải hoặc chiếu hết khác khi lời giải kết thúc bằng chiếu hết), nước đáp, gợi ý 2 nấc, render bàn cờ.</li>
+<li><code>src/views.js</code> (mới) — màn Hôm nay, Học (lộ trình zic-zắc, chương khóa nét đứt), Puzzles (lưới chủ đề), Player, Hồ sơ (biểu đồ rating, tuần này, cột mốc, lộ trình).</li>
+<li><code>src/main.js</code> — viết lại thành router 4 tab + chuyển hướng hash cũ, nối Player với Store, focus khi đổi màn, phong cấp, phím mũi tên, cài đặt xóa tiến độ.</li>
+<li><code>src/style.css</code> — viết lại theme sáng theo thiết kế, tab bar dưới (mobile) / thanh trên (≥1024px), Player 2 cột từ 800px.</li>
+<li><code>index.html</code> — tab bar 4 mục, hộp thoại cài đặt, nạp script mới.</li>
+<li><code>src/puzzle-topics.js</code> — thêm <code>prompt</code> mỗi chủ đề, <code>rating</code> số và <code>topic</code> cho mỗi puzzle, đổi nhóm “Nâng cao” → “Cấp câu lạc bộ”. FEN/lời giải không đổi.</li>
+<li><code>tests/load.js</code>, <code>tests/store.test.js</code>, <code>tests/player-rules.test.js</code> (mới) — 18 test <code>node --test</code>.</li>
+<li><code>README.md</code> — mô tả 4 tab, rating, khóa lưu trữ, cách chạy test. <code>.claude/launch.json</code> — server tĩnh 127.0.0.1:8123 để xem thử.</li>
+<li><code>src/exercises.js</code>, <code>src/curriculum.js</code>, <code>src/puzzle-data.js</code>, <code>vendor/</code> — không đổi.</li>
+</ul>
+</section>
+
+<section data-section="verification">
+<h2>Kết quả kiểm tra</h2>
+<p><b>Vòng 1 (19/12/2026) — PASS.</b> AC-1…AC-11: pass; INV-1, INV-2, INV-3: đạt. Kiểm tra bởi subagent mới (verify-task-20261219-ui-ux-unify-r1), mã nguồn sha256 5bfd00c94001, không đổi trong suốt lượt chạy.</p>
+<ul>
+<li><code>node --test tests/*.test.js</code>: 18/18 pass.</li>
+<li>Dữ liệu (INV-3): id/FEN/setup/lời giải/nước đáp của 3.726 bài giống hệt bản trước khi sửa; phát lại lời giải qua Player: 3.726/3.726 giải được. 48/48 puzzle chủ đề chiếu hết có nước chiếu hết thay thế đều được chấp nhận.</li>
+<li>Trình duyệt (Playwright, 390px và 1280px, http://localhost:8123): 99/99 kiểm tra con đạt, 0 lỗi console, không cuộn ngang. Rating: đúng lần đầu +17, sai nước đầu −18, dùng gợi ý −15; làm lại, gợi ý lần 2 và bài học không đổi rating; giá trị giống nhau ở Player, Hôm nay, Hồ sơ sau khi tải lại. Người dùng v1: giữ ✓, chương 2 mở, số đã giải trên thẻ chủ đề giữ nguyên, key v1 không bị sửa. localStorage bị chặn: app vẫn chạy, không lỗi.</li>
+<li>Chưa kiểm chứng: không có bài học thật nào có nước chiếu hết thứ hai, nên phần “bài học chiếu hết” của AC-5 được kiểm ở mức mã và bằng thế cờ dạng bài học tự tạo; chưa mở trực tiếp qua file://; chưa thử Safari iOS thật, reduced-motion, trình đọc màn hình.</li>
+</ul>
+<p>Báo cáo: <a href="task-20261219-ui-ux-unify/test-report.html">task-20261219-ui-ux-unify/test-report.html</a></p>
+<div class="ck-shots">
+<figure><img src="task-20261219-ui-ux-unify/screenshots/tc-2-390-learn.png" alt="Màn Học 390px"><figcaption>Học, 390px</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/screenshots/tc-4-390-topic-hint2.png" alt="Player chủ đề, gợi ý lần 2"><figcaption>Player: gợi ý lần 2 tô ô quân cần đi</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/screenshots/tc-7-390-profile.png" alt="Hồ sơ 390px"><figcaption>Hồ sơ, 390px</figcaption></figure>
+<figure><img src="task-20261219-ui-ux-unify/screenshots/tc-4-1280-player.png" alt="Player 1280px"><figcaption>Player 2 cột, 1280px</figcaption></figure>
+</div>
+</section>
+
+<section data-section="jira">
+<h2>Jira</h2>
+<p>Không có ticket tracker (yêu cầu qua chat) — bước ship chỉ báo cáo kết quả, không gửi comment.</p>
+</section>
+
+</main>
+<script src="../assets/ck-doc.js" defer></script>
+</body>
+</html>
