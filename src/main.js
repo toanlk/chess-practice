@@ -16,6 +16,15 @@ function storage() {
   }
 }
 
+const voicePreferenceKey = 'ky-tram-lesson-voice';
+const lessonSpeech = typeof window.SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null;
+let lessonVoiceEnabled = true;
+try {
+  lessonVoiceEnabled = storage()?.getItem(voicePreferenceKey) !== 'off';
+} catch {
+  // The voice toggle still works for this visit when storage is unavailable.
+}
+
 let today = Store.dateKey();
 let progress = Store.load(storage(), knownIds, today);
 let current = null; // { key, kind, exercises, index, session, lastDelta }
@@ -90,6 +99,7 @@ function openPlayer(route) {
 }
 
 function startExercise(index) {
+  if (current.route.kind === 'lesson') lessonSpeech?.cancel();
   current.index = index;
   current.session = Player.createSession(current.exercises[index]);
   current.lastDelta = 0;
@@ -121,6 +131,7 @@ function playerView() {
       goal: exercise.goal,
       meta: `Thế cờ ${index + 1}/${exercises.length}`,
       rating: null,
+      voiceEnabled: lessonSpeech ? lessonVoiceEnabled : null,
       nextLabel: finished || nextOpen < 0 ? 'Về lộ trình' : 'Tiếp theo',
       note: route.lesson.description,
       hintFallback: route.lesson.description,
@@ -170,6 +181,51 @@ function render(focusSquare) {
 }
 
 // ---- Solving ----
+const lessonMoveLines = {
+  illegal: [
+    'Ô đó nằm ngoài đường đi của quân này rồi. Thử ô khác nhé!',
+    'Quân này chưa tới được ô đó. Nhìn lại các ô đang sáng nha!',
+    'Mình chọn lại ô đến nhé. Quân này không đi được tới đó.',
+    'Ô đó chưa đi được đâu. Thử một ô trên đường đi của quân này nhé!',
+  ],
+  wrong: [
+    'Nước đó đi được, nhưng chưa đạt mục tiêu. Mình thử thêm một nước nhé!',
+    'Thử hay đó! Mình nhìn lại mục tiêu rồi chọn nước khác nha.',
+    'Chưa trúng ý của thế cờ này rồi. Bạn thử một hướng khác nhé!',
+    'Cứ thong thả nha. Tìm một nước khác giúp bạn đạt mục tiêu của bài nhé!',
+  ],
+  continue: ['Hay đó!', 'Đúng hướng rồi!', 'Nước đi đẹp đó!', 'Chuẩn rồi, mình đi tiếp nhé!'],
+  solved: ['Giỏi quá!', 'Bạn làm được rồi!', 'Tuyệt vời!', 'Giải đẹp lắm!', 'Hay lắm, xong rồi!'],
+};
+const lessonMoveLineIndex = { illegal: 0, wrong: 0, continue: 0, solved: 0 };
+
+function speakLessonFeedback({ title, text }) {
+  if (current.route.kind !== 'lesson' || !lessonSpeech || !lessonVoiceEnabled) return;
+  const utterance = new window.SpeechSynthesisUtterance(title ? `${title} ${text}` : text);
+  utterance.lang = 'vi-VN';
+  utterance.rate = 0.95;
+  utterance.pitch = 1.1;
+  const voices = lessonSpeech.getVoices();
+  const voice = voices.find(({ lang }) => lang.toLowerCase() === 'vi-vn')
+    ?? voices.find(({ lang }) => /^vi(?:-|$)/i.test(lang));
+  if (voice) utterance.voice = voice;
+  lessonSpeech.cancel();
+  lessonSpeech.speak(utterance);
+}
+
+function showMoveFeedback(status, focusSquare) {
+  const { feedback } = current.session;
+  if (current.route.kind === 'lesson') {
+    const lines = lessonMoveLines[status];
+    const index = lessonMoveLineIndex[status];
+    lessonMoveLineIndex[status] = (index + 1) % lines.length;
+    if (feedback.kind === 'wrong') feedback.text = lines[index];
+    else feedback.title = lines[index];
+  }
+  render(focusSquare);
+  speakLessonFeedback(feedback);
+}
+
 function playMove(input, focusSquare) {
   const { session } = current;
   const wasClean = session.clean;
@@ -187,7 +243,7 @@ function playMove(input, focusSquare) {
     persist();
     session.feedback = { kind: 'success', text: session.exercise.success ?? 'Bạn đã giải đúng thế cờ.', delta };
   }
-  render(focusSquare);
+  showMoveFeedback(result.status, focusSquare);
 }
 
 function selectSquare(square, keyboard) {
@@ -204,7 +260,7 @@ function selectSquare(square, keyboard) {
   const attempts = Player.legalTargets(session, session.selected).filter((move) => move.to === square);
   if (attempts.length === 0) {
     session.feedback = { kind: 'wrong', text: 'Quân đã chọn không thể đi đến ô đó.' };
-    render(focusSquare);
+    showMoveFeedback('illegal', focusSquare);
     return;
   }
   if (attempts[0].promotion) {
@@ -267,6 +323,16 @@ app.addEventListener('click', (event) => {
   }
   if (!current) return;
   switch (action) {
+    case 'lesson-voice':
+      lessonVoiceEnabled = !lessonVoiceEnabled;
+      button.setAttribute('aria-pressed', String(lessonVoiceEnabled));
+      if (!lessonVoiceEnabled) lessonSpeech?.cancel();
+      try {
+        storage()?.setItem(voicePreferenceKey, lessonVoiceEnabled ? 'on' : 'off');
+      } catch {
+        // Keep the in-memory choice.
+      }
+      return;
     case 'reset':
       startExercise(current.index);
       break;
@@ -339,6 +405,7 @@ settingsDialog.addEventListener('click', (event) => {
 
 // ---- Navigation ----
 window.addEventListener('hashchange', () => {
+  if (current?.route.kind === 'lesson') lessonSpeech?.cancel();
   if (promotionDialog.open) promotionDialog.close();
   if (settingsDialog.open) settingsDialog.close();
   Account.close();

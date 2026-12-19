@@ -126,15 +126,19 @@ const Views = (() => {
   };
 
   function player(view) {
-    const { session, back, title, heading, goal, meta, rating, delta, canSkip, note } = view;
+    const { session, back, title, heading, goal, meta, rating, delta, canSkip, note, voiceEnabled } = view;
     const feedback = session.feedback ?? { kind: 'idle', text: goal };
     const deltaText = feedback.delta ? ` · ${signed(feedback.delta)}` : '';
+    const lessonControl = voiceEnabled === null ? '<span class="player-top-spacer"></span>' : `
+      <button type="button" class="round-btn lesson-voice" data-action="lesson-voice" aria-label="Giọng đọc phản hồi" aria-pressed="${voiceEnabled}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="voice-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="voice-off" d="m16 10 5 5m0-5-5 5"/></svg>
+      </button>`;
     return `
       <div class="player">
         <div class="player-top">
           <a class="round-btn" href="${back.href}" aria-label="${back.label}"><span aria-hidden="true">←</span></a>
           <p class="player-source">${title}</p>
-          ${rating === null ? '<span class="player-top-spacer"></span>'
+          ${rating === null ? lessonControl
             : `<span class="chip${delta ? (delta > 0 ? ' up' : ' down') : ''}">Rating ${rating}${delta ? ` <span aria-label="${delta > 0 ? 'tăng' : 'giảm'} ${Math.abs(delta)}">${delta > 0 ? '▲' : '▼'}${Math.abs(delta)}</span>` : ''}</span>`}
         </div>
         <div class="player-layout">
@@ -147,7 +151,7 @@ const Views = (() => {
           </div>
           <div class="player-panel">
             <div class="card feedback ${feedback.kind}" role="status">
-              <p class="caption">${feedbackTitles[feedback.kind]}${deltaText}</p>
+              <p class="caption">${feedback.title ?? feedbackTitles[feedback.kind]}${deltaText}</p>
               <p>${feedback.text}</p>
             </div>
             <div class="player-actions">

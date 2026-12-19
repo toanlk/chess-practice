@@ -132,6 +132,8 @@ body[data-screen="player"] main { padding-bottom: 32px; }
 .player-top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin-bottom: 20px; }
 .player-source { text-align: center; font-size: 19px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player-top-spacer { width: 48px; }
+.lesson-voice[aria-pressed="true"] .voice-off,
+.lesson-voice[aria-pressed="false"] .voice-on { display: none; }
 .player-layout { display: grid; grid-template-areas: "info" "board" "panel"; gap: 14px; }
 .player-info { grid-area: info; }
 .board-wrap { grid-area: board; }
