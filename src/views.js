@@ -224,9 +224,10 @@ const Views = (() => {
     return `
       <div class="profile-head">
         <span class="avatar" aria-hidden="true">♚</span>
-        <div><h1 tabindex="-1">Bạn</h1><p class="muted">Học từ tháng ${month}/${year}</p></div>
+        <div><h1 id="profile-name" tabindex="-1">Bạn</h1><p class="muted">Học từ tháng ${month}/${year}</p></div>
         <button type="button" class="round-btn" data-action="settings" aria-label="Cài đặt">${gearIcon}</button>
       </div>
+      <button type="button" class="btn account-button" data-action="account">Tài khoản</button>
       <div class="profile-grid">
         <section class="card rating-card" aria-labelledby="rating-title">
           <div class="card-row"><h2 class="caption" id="rating-title">Rating</h2>

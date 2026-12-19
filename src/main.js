@@ -160,7 +160,10 @@ function render(focusSquare) {
       app.innerHTML = Views.today({ ...data, daily, dailyTopic: puzzleTopics.find(({ id }) => id === daily.topic) });
     } else if (route.screen === 'learn') app.innerHTML = Views.learn(data);
     else if (route.screen === 'puzzles') app.innerHTML = Views.puzzles(data);
-    else app.innerHTML = Views.profile(data);
+    else {
+      app.innerHTML = Views.profile(data);
+      Account.paintProfile();
+    }
   }
   if (focusSquare) app.querySelector(`[data-square="${focusSquare}"]`)?.focus();
   return route;
@@ -258,6 +261,10 @@ app.addEventListener('click', (event) => {
     openSettings();
     return;
   }
+  if (action === 'account') {
+    Account.open();
+    return;
+  }
   if (!current) return;
   switch (action) {
     case 'reset':
@@ -334,6 +341,7 @@ settingsDialog.addEventListener('click', (event) => {
 window.addEventListener('hashchange', () => {
   if (promotionDialog.open) promotionDialog.close();
   if (settingsDialog.open) settingsDialog.close();
+  Account.close();
   refreshDate();
   const leaving = previousHash;
   const route = render();

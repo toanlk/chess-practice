@@ -14,6 +14,8 @@
     <script defer src="./src/store.js"></script>
     <script defer src="./src/player.js"></script>
     <script defer src="./src/views.js"></script>
+    <script defer src="./src/firebase-config.js"></script>
+    <script defer src="./src/account.js"></script>
     <script defer src="./src/main.js"></script>
   </head>
   <body>
@@ -47,6 +49,35 @@
         <button class="btn danger" type="button" data-settings="clear">Xóa tiến độ</button>
         <button class="btn" type="button" data-settings="back">Hủy</button>
       </div>
+    </dialog>
+    <dialog id="account" aria-labelledby="account-title">
+      <h2 id="account-title">Tài khoản</h2>
+      <form id="account-auth" hidden>
+        <label for="account-email">Email</label>
+        <input id="account-email" name="email" type="email" autocomplete="username" required>
+        <div id="account-password-field">
+          <label for="account-password">Mật khẩu</label>
+          <input id="account-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn primary" id="account-auth-submit" type="submit">Đăng nhập</button>
+        <div class="account-links">
+          <button class="link-btn" type="button" data-account-mode="register">Tạo tài khoản</button>
+          <button class="link-btn" type="button" data-account-mode="reset">Quên mật khẩu?</button>
+          <button class="link-btn" type="button" data-account-mode="login" hidden>Về đăng nhập</button>
+        </div>
+      </form>
+      <form id="account-profile" hidden>
+        <p class="muted" id="account-signed-in-email"></p>
+        <label for="account-name">Tên hiển thị</label>
+        <input id="account-name" type="text" autocomplete="nickname" maxlength="60" required>
+        <p class="muted" id="account-connection">Đang chờ kết nối để lưu hồ sơ…</p>
+        <button class="btn primary" id="account-save" type="submit">Lưu tên</button>
+        <button class="btn" id="account-sign-out" type="button">Đăng xuất</button>
+      </form>
+      <p class="muted" id="account-status" role="status"></p>
+      <form method="dialog">
+        <button class="btn" type="submit">Đóng</button>
+      </form>
     </dialog>
   </body>
 </html>

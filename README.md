@@ -21,3 +21,12 @@ node --test tests/*.test.js
 ```
 
 Mã giao diện và dữ liệu bài tập nằm trong `src/`. Bản JavaScript cục bộ của chess.js nằm trong `vendor/` cùng giấy phép. Trình duyệt lưu tiến độ riêng cho từng địa chỉ của trang, vì vậy bản mở từ tệp và bản chạy qua HTTP có thể hiển thị tiến độ khác nhau.
+
+## Bật tài khoản Firebase
+
+1. Trong [Firebase Console](https://console.firebase.google.com/), tạo hoặc chọn dự án rồi đăng ký Web App. Trong **Authentication › Sign-in method**, bật **Email/Password**.
+2. Tạo **Realtime Database** ở chế độ khóa. Trong tab **Rules**, đăng các quy tắc từ [database.rules.json](database.rules.json). Nếu cơ sở dữ liệu đã có quy tắc, thêm nhánh `users/$uid/profile` và kiểm tra các quy tắc cấp cha để bảo đảm hồ sơ chỉ mở cho chính chủ.
+3. Điền cấu hình Web App vào [src/firebase-config.js](src/firebase-config.js), gồm `apiKey`, `authDomain`, `databaseURL`, `projectId` và `appId`. Lấy `databaseURL` từ màn hình Realtime Database nếu cấu hình Web App chưa có trường này.
+4. Mở ứng dụng qua HTTP trên máy phát triển hoặc HTTPS khi triển khai. Trong **Hồ sơ › Tài khoản**, người dùng có thể đăng ký, đăng nhập, đặt lại mật khẩu, đổi tên hiển thị và đăng xuất. Firebase Authentication quản lý email, mật khẩu và phiên đăng nhập. Realtime Database chỉ lưu tên hiển thị tại `users/<uid>/profile/displayName`. Tiến độ luyện cờ tiếp tục lưu theo trình duyệt.
+
+Khi chưa cấu hình Firebase, người dùng vẫn có thể học và giải puzzle.

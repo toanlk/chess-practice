@@ -229,6 +229,14 @@ dialog p { margin: 10px 0 8px; line-height: 1.5; }
 .promotion-piece span { font: 32px/1 'DejaVu Sans', 'Segoe UI Symbol', 'Apple Symbols', serif; }
 .promotion-piece:hover { background: #f6f4ee; }
 #settings[data-step="menu"] .settings-confirm, #settings[data-step="confirm"] .settings-menu { display: none; }
+.profile-head h1 { overflow-wrap: anywhere; }
+.account-button { margin-bottom: 16px; }
+#account label { display: block; margin: 12px 0 5px; font-weight: 800; }
+#account input { width: 100%; padding: 10px 12px; border: 2px solid var(--line-strong); border-radius: 12px; color: inherit; font: inherit; }
+#account button:disabled { opacity: .55; cursor: default; }
+#account [hidden], #account-status:empty { display: none; }
+.account-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+#account-signed-in-email { overflow-wrap: anywhere; }
 
 @media (min-width: 800px) {
   .shell { width: min(1100px, calc(100% - 64px)); }
