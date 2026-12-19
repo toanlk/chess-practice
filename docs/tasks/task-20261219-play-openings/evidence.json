@@ -1,0 +1,444 @@
+{
+ "title": "ck-test round 1 — Ván tập với cô Mia và Khám phá khai cuộc",
+ "work_id": "task-20261219-play-openings",
+ "ticket": {
+  "key": "task-20261219-play-openings",
+  "summary": "Yêu cầu từ chat, không có ticket"
+ },
+ "implementation_context": "task:task-20261219-play-openings@5b56b6c+b52d111f",
+ "verification_context": "verify-task-20261219-play-openings-r1",
+ "environment": "macOS 27.3 arm64; Node v26.8.2; Chrome 159 via Playwright channel=chrome; static server http://127.0.0.1:8765/; file:// offline for AC-9",
+ "acceptance_criteria": [
+  {
+   "id": "AC-1",
+   "text": "Tab bar có 5 mục Hôm nay · Học · Puzzles · Chơi · Hồ sơ ở 390px (dưới cùng) và 1280px (thanh trên), tab đang mở được đánh dấu. #choi hiện hai thẻ Ván tập và Khám phá khai cuộc; màn Hôm nay hiện thêm hai thẻ đó dưới Puzzle hôm nay, bấm vào mở đúng màn."
+  },
+  {
+   "id": "AC-2",
+   "text": "Ở #choi/huan-luyen khi chưa có ván: chọn bên và mức rồi “Bắt đầu”. Chọn Đen → bàn cờ xoay (hàng 1 ở trên) và cô Mia đi nước đầu; chọn Trắng → người chơi đi trước."
+  },
+  {
+   "id": "AC-3",
+   "text": "Khi chơi: nước không hợp lệ bị từ chối như màn giải cờ; sau mỗi nước hợp lệ, thẻ nhận xét hiện một nhãn (Tốt nhất / Tốt / Thiếu chính xác / Sai lầm) kèm lý do, rồi máy đáp trong ≤ 2 giây (mức Khó, 1280px) và có câu về nước đáp. Ví dụ: để hậu bị bắt miễn phí → nhãn “Sai lầm” và lý do nhắc quân bị bỏ."
+  },
+  {
+   "id": "AC-4",
+   "text": "“Đi lại” đưa bàn cờ về đúng thế trước nước gần nhất của người chơi (FEN trùng), bị vô hiệu khi chưa có nước nào, và vẫn dùng được sau khi ván kết thúc."
+  },
+  {
+   "id": "AC-5",
+   "text": "Ván kết thúc (chiếu hết, hết nước, hòa hoặc “Xin thua”) → thẻ kết quả ghi thắng/thua/hòa và lý do, số nước theo từng nhãn, nút “Ván mới”. Hôm nay được tính là đã luyện (chuỗi ngày / tuần này); rating và số puzzle đã giải không đổi (INV-1)."
+  },
+  {
+   "id": "AC-6",
+   "text": "Tải lại trang giữa ván → cùng thế cờ, cùng bên, cùng mức, cùng lượt đi. Cài đặt › Xóa tiến độ cũng xóa ván dở."
+  },
+  {
+   "id": "AC-7",
+   "text": "Ở #choi/khai-cuoc thế đầu hiện tổng số ván, các nước tiếp theo xếp theo số ván, mỗi dòng có thanh Trắng/Hòa/Đen với % cộng đúng 100. Đi 1.e4 e5 2.Nf3 Nc6 3.Bb5 (bấm dòng hoặc đi trên bàn) → tên “Ruy Lopez” và mã ECO tương ứng; “Lùi” bỏ đúng một nước; thế ngoài dữ liệu hiện thông báo và vẫn lùi được."
+  },
+  {
+   "id": "AC-8",
+   "text": "Bật “Đoán nước”: số liệu bị ẩn; đi nước phổ biến nhất → “Đúng”; đi nước khác trong danh sách → thứ hạng và % ván; đi nước ngoài danh sách → “Ít gặp”. Sau mỗi lần đoán số liệu hiện ra và chuỗi đoán đúng cập nhật."
+  },
+  {
+   "id": "AC-9",
+   "text": "src/opening-data.js được sinh bằng tools/build-openings.js từ Lichess, đầu file ghi nguồn, nhóm rating, loại ván, ngày lấy; màn khai cuộc ghi nguồn ngắn gọn; README ghi cách sinh lại và giấy phép. Mở index.html bằng file:// không có mạng vẫn dùng được cả hai chức năng."
+  },
+  {
+   "id": "AC-10",
+   "text": "Không hồi quy: node --test tests/*.test.js pass; bài học, puzzle chủ đề, puzzle hôm nay (chọn ô, gợi ý, phong cấp), Hồ sơ và rating hoạt động như trước; tiến độ v2/v1 nạp như cũ (INV-2)."
+  },
+  {
+   "id": "AC-11",
+   "text": "Test đơn vị mới pass: engine tìm được chiếu hết 1 nước và bắt hậu treo, không bao giờ trả nước bất hợp lệ; nhận xét phân loại đúng các thế mẫu; đi lại khôi phục FEN; openings.grade trả đúng best/listed/rare; Store.recordPractice không chạm rating."
+  }
+ ],
+ "checks": [
+  {
+   "source": "node --test tests/coach.test.js tests/engine.test.js tests/openings.test.js tests/player-rules.test.js tests/store.test.js",
+   "exit_status": 0,
+   "passed": 36,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "Node v26.8.2 macOS arm64",
+   "status": "PASS",
+   "log": "logs/check-3988bccd8c7e42289b741add47b7a89d.log"
+  },
+  {
+   "source": "node data_check.js (scratchpad): integrity of src/opening-data.js via Openings API",
+   "exit_status": 0,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "Node v26.8.2",
+   "status": "PASS",
+   "notes": "1200 positions, 0 bad FEN, 0 illegal SAN, 0 percentage rows != 100, Ruy Lopez C60 after 1.e4 e5 2.Nf3 Nc6 3.Bb5"
+  },
+  {
+   "source": "uv run --with playwright python e2e.py + mini.py + mini2.py (scratchpad)",
+   "exit_status": 0,
+   "passed": 13,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "status": "PASS"
+  },
+  {
+   "source": "visual_diff.py baseline vs after (learn-390, lesson-390, puzzle-390, puzzle-1280)",
+   "exit_status": 0,
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "headless Chrome --window-size, same as baseline",
+   "status": "PASS",
+   "notes": "lesson/puzzle 390 ratio 0; learn-390 and puzzle-1280 differ only inside the tab bar (5th tab, intended by AC-1)"
+  }
+ ],
+ "test_cases": [
+  {
+   "id": "TC-1",
+   "ac": [
+    "AC-1"
+   ],
+   "type": "ui",
+   "title": "Tab Chơi, thẻ Hôm nay và trang #choi",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "Mở #hom-nay ở 390 và 1280",
+    "Đọc 5 link [data-tab], vị trí, aria-current",
+    "Kiểm tra 2 thẻ .feature-card nằm sau thẻ Puzzle hôm nay, bấm từng thẻ",
+    "Bấm tab Chơi, đọc thẻ và bấm thẻ"
+   ],
+   "expected": "5 tab Hôm nay · Học · Puzzles · Chơi · Hồ sơ (390 dưới cùng, 1280 thanh trên), tab mở được đánh dấu; #choi và Hôm nay có 2 thẻ mở đúng màn.",
+   "actual": "390: 5 tab ở y=779, x 4→386, không tràn ngang (scrollWidth 390); 1280: 5 tab ở y=13. aria-current=page đúng tab (hom-nay, rồi choi). Hôm nay có 2 thẻ sau Puzzle hôm nay (\"Đánh với cô Mia\", \"Khám phá khai cuộc · PRO · Tỉ lệ thắng từ 3,1 tỉ ván\"); bấm → #choi/huan-luyen và #choi/khai-cuoc. #choi có đúng 2 thẻ, bấm mở đúng màn.",
+   "evidence": "e2e.py tc1: tabs geometry + aria-current + hash sau click ở cả 2 viewport.",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-1-390-today.png",
+    "screenshots/tc-1-1280-today.png",
+    "screenshots/tc-1-390-choi.png",
+    "screenshots/tc-1-1280-choi.png"
+   ]
+  },
+  {
+   "id": "TC-2",
+   "ac": [
+    "AC-2"
+   ],
+   "type": "ui",
+   "title": "Bắt đầu ván: chọn bên/mức, hướng bàn cờ, ai đi trước",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "#choi/huan-luyen chưa có ván",
+    "Chọn Đen + Dễ, Bắt đầu",
+    "Đọc ô đầu tiên trong DOM, chờ nước của máy",
+    "Xóa ván, chọn Trắng, Bắt đầu, chờ 1,2 s"
+   ],
+   "expected": "Đen → hàng 1 ở trên và cô Mia đi trước; Trắng → người chơi đi trước.",
+   "actual": "Đen: ô đầu tiên h1 (hàng 1 ở trên), máy đi 1 nước (d3 / h4), tới lượt Đen; nút chọn có aria-pressed đúng. Trắng: ô đầu a8, sau 1,2 s chưa có nước nào, câu \"Bạn đi trước\". Cả 390 và 1280.",
+   "evidence": "e2e.py tc2",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-2-390-setup.png",
+    "screenshots/tc-2-1280-setup.png",
+    "screenshots/tc-2-390-black-coach-first.png",
+    "screenshots/tc-2-1280-black-coach-first.png",
+    "screenshots/tc-2-390-white-start.png",
+    "screenshots/tc-2-1280-white-start.png"
+   ]
+  },
+  {
+   "id": "TC-3",
+   "ac": [
+    "AC-3"
+   ],
+   "type": "ui",
+   "title": "Nước không hợp lệ, nhãn nhận xét, thời gian máy đáp (Khó, 1280), bỏ hậu",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "Seed ván Trắng/Khó 1.e4 d5",
+    "Bấm a2 rồi a5 (không hợp lệ)",
+    "Bấm d1→g4 (bỏ hậu cho Bc8), đo click→câu đáp",
+    "Đi lại, đi thêm 6 nước Khó, đo mỗi nước",
+    "Seed thế trung cuộc QGD 10 nước, đi 5 nước Khó, đo",
+    "Phong cấp b7xa8 trong ván tập (hộp phong cấp dùng chung)"
+   ],
+   "expected": "Nước sai bị từ chối; mỗi nước hợp lệ có 1 nhãn + lý do; máy đáp ≤ 2 s có câu về nước đáp; bỏ hậu → \"Sai lầm\" nhắc quân bị bỏ.",
+   "actual": "Nước a2-a5: thông báo \"Quân đã chọn không thể đi đến ô đó.\", FEN không đổi. Qg4: nhãn \"Sai lầm\", \"Hậu ở g4 không được bảo vệ — đối thủ có thể bắt miễn phí…\", máy đáp \"Cô đi Bxg4, bắt hậu ở g4.\" sau 466 ms. 6 nước Khó: 455–494 ms, mỗi nước có nhãn (Tốt/Thiếu chính xác/Sai lầm/Tốt nhất) + lý do + câu đáp. Trung cuộc: 499–729 ms. Phong cấp: hộp hiện n/b/r/q, chọn mã → bxa8=N, nhãn \"Sai lầm: Nước tốt hơn là bxa8=Q\". 390: cùng kết quả, không tràn ngang.",
+   "evidence": "Thời gian đo bằng Playwright từ click ô đích tới khi .coach-reply hiện (gồm review đồng bộ + trễ 350 ms + engine). Max 729 ms < 2000 ms.",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-3-1280-illegal.png",
+    "screenshots/tc-3-1280-mistake-hard.png",
+    "screenshots/tc-3-1280-playing-hard.png",
+    "screenshots/tc-3-1280-hard-middlegame.png",
+    "screenshots/tc-3-1280-promotion.png",
+    "screenshots/tc-3-390-mistake.png"
+   ]
+  },
+  {
+   "id": "TC-4",
+   "ac": [
+    "AC-4"
+   ],
+   "type": "ui",
+   "title": "Đi lại: FEN trùng, vô hiệu khi chưa đi, dùng được sau khi kết thúc",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "Ván mới Trắng/Dễ: kiểm tra nút Đi lại",
+    "e4 + đáp, ghi FEN; d4 + đáp; Đi lại",
+    "Seed 1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6, đi Qxf7#, Đi lại trên thẻ kết quả"
+   ],
+   "expected": "Đi lại về đúng FEN trước nước gần nhất của người chơi; disabled khi chưa có nước; dùng được sau khi ván kết thúc.",
+   "actual": "Lúc đầu disabled=true. Sau Đi lại: FEN trùng FEN đã ghi (moves [e4,Nc6]), d2 lại có tốt trắng. Sau chiếu hết: nút Đi lại enabled, bấm → FEN trùng thế trước Qxf7#, thẻ kết quả biến mất.",
+   "evidence": "e2e.py tc4",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-4-1280-after-takeback.png",
+    "screenshots/tc-4-390-ended.png",
+    "screenshots/tc-4-390-after-end-takeback.png"
+   ]
+  },
+  {
+   "id": "TC-5",
+   "ac": [
+    "AC-5"
+   ],
+   "type": "ui",
+   "title": "Kết thúc ván: thẻ kết quả, tóm tắt nhãn, Ván mới, ngày luyện, rating không đổi",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "preconditions": "Seed ky-tram-progress-v2: rating 735, solved [learn-rook], rated, history, firstTry 3/5, days [2026-12-01].",
+   "steps": [
+    "Chiếu hết (Qxf7#) ở 390 và 1280",
+    "Xin thua (có bước xác nhận)",
+    "Hòa pat (chuỗi Loyd, người chơi đi Qe6)",
+    "So progress trước/sau",
+    "Bấm Ván mới"
+   ],
+   "expected": "Thẻ ghi thắng/thua/hòa + lý do, số nước theo nhãn, nút Ván mới; hôm nay vào days; rating/rated/firstTry/history/solved không đổi.",
+   "actual": "Chiếu hết: \"Kết thúc · Chiếu hết\", \"Bạn thắng! 🎉\", 1 Tốt nhất/0/0/0, nút Ván mới → màn chọn bên. Xin thua: xác nhận → \"Kết thúc · Bạn xin thua\", \"Cô Mia thắng\". Pat: \"Kết thúc · Hết nước đi (hòa pat)\", \"Hòa\". days thêm 2026-12-19; rating/rated/firstTry/history/solved giống hệt seed ở cả 3 trường hợp (INV-1).",
+   "evidence": "e2e.py tc5",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-5-390-win.png",
+    "screenshots/tc-5-1280-win.png",
+    "screenshots/tc-5-1280-resign.png",
+    "screenshots/tc-5-1280-draw.png"
+   ]
+  },
+  {
+   "id": "TC-6",
+   "ac": [
+    "AC-6"
+   ],
+   "type": "ui",
+   "title": "Tải lại giữa ván và Xóa tiến độ",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "390: Đen/Vừa, máy đi, người đi, máy đáp",
+    "Ghi FEN, tiêu đề, hướng bàn, toàn bộ ô; reload",
+    "Hôm nay: thẻ ván dở",
+    "Hồ sơ › Cài đặt › Xóa tiến độ",
+    "Mở lại #choi/huan-luyen, reload"
+   ],
+   "expected": "Cùng thế, bên, mức, lượt; Xóa tiến độ xóa ván dở.",
+   "actual": "Trước/sau reload: FEN rnbqkbnr/pppp1ppp/8/4p3/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq - 1 2 trùng, \"Ván tập · Vừa\", \"Đen đi · Bạn cầm Đen\", ô đầu h1, aria-label 64 ô trùng. Thẻ Hôm nay: \"Ván dở · nước 2 · Vừa\". Câu xác nhận có \"ván tập đang dở\". Sau xóa: ky-tram-game-v1 = null, progress về mặc định, #choi/huan-luyen hiện màn chọn bên (cả sau reload).",
+   "evidence": "e2e.py tc6",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-6-390-before-reload.png",
+    "screenshots/tc-6-390-after-reload.png",
+    "screenshots/tc-6-390-after-clear.png"
+   ]
+  },
+  {
+   "id": "TC-7",
+   "ac": [
+    "AC-7"
+   ],
+   "type": "ui",
+   "title": "Khám phá khai cuộc: số liệu, Ruy Lopez, Lùi, ngoài dữ liệu",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "#choi/khai-cuoc thế đầu",
+    "So thứ tự dòng với Openings.lookup, cộng % từng thanh",
+    "Bấm dòng e4, e5, Nf3, Nc6 rồi đi f1→b5 trên bàn",
+    "Lùi",
+    "Về đầu, đi a3 trên bàn (ngoài dữ liệu), Lùi",
+    "Lật bàn"
+   ],
+   "expected": "Tổng số ván, nước xếp theo số ván, % cộng 100; Ruy Lopez + ECO; Lùi bỏ đúng 1 nước; ngoài dữ liệu báo và lùi được.",
+   "actual": "Thế đầu: \"3.081.761.974 ván\", e4 1,9 tỉ / d4 767,6 tr / c4 99,2 tr (sắp xếp giảm dần, khớp dữ liệu), tổng % mỗi thanh = 100. Sau 3.Bb5: \"Ruy Lopez\", \"C60 · Khai cuộc\", 78.450.168 ván, 5 dòng đều = 100%. Lùi → \"1.e4 e5 2.Nf3 Nc6\". 1.a3: \"Thế này nằm ngoài dữ liệu khai cuộc\", Lùi → thế đầu 3 dòng. Lật bàn: ô đầu h1. Cả 390 và 1280, không tràn ngang.",
+   "evidence": "e2e.py tc7; kiểm tra dữ liệu Node: 1200 thế, 0 FEN lỗi, 0 nước bất hợp lệ, 0 thanh % ≠ 100.",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-7-390-start.png",
+    "screenshots/tc-7-1280-start.png",
+    "screenshots/tc-7-390-ruy-lopez.png",
+    "screenshots/tc-7-1280-ruy-lopez.png",
+    "screenshots/tc-7-390-out-of-data.png",
+    "screenshots/tc-7-1280-out-of-data.png"
+   ]
+  },
+  {
+   "id": "TC-8",
+   "ac": [
+    "AC-8"
+   ],
+   "type": "ui",
+   "title": "Chế độ Đoán nước",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "Bật Đoán",
+    "Đi e4 (phổ biến nhất)",
+    "Đoán tiếp, đi c5 (hạng 2)",
+    "Đoán tiếp, đi a3 (ngoài danh sách)",
+    "Phiên mới: e4 rồi e5 để xem chuỗi"
+   ],
+   "expected": "Ẩn số liệu; best → Đúng; listed → thứ hạng + %; rare → Ít gặp; sau đoán hiện số liệu, chuỗi cập nhật.",
+   "actual": "Bật: 0 dòng, khối ẩn hiện, không còn số ván. e4: \"Đúng rồi · chuỗi đúng 1 … (62% ván)\", hiện 3 dòng. c5: \"Gần đúng · chuỗi đúng 0 · thứ 2 (19% ván) · Phổ biến nhất là e5 (42%)\", hiện 5 dòng. a3: \"Ít gặp · chuỗi đúng 0 … Nf3 (63%)\". Hai lần đúng liên tiếp: chuỗi 1 → 2. Lần đoán đầu ghi ngày luyện, rating/solved không đổi.",
+   "evidence": "e2e.py tc8",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-8-390-hidden.png",
+    "screenshots/tc-8-1280-hidden.png",
+    "screenshots/tc-8-390-best.png",
+    "screenshots/tc-8-1280-best.png",
+    "screenshots/tc-8-390-listed.png",
+    "screenshots/tc-8-1280-listed.png",
+    "screenshots/tc-8-390-rare.png",
+    "screenshots/tc-8-1280-rare.png"
+   ]
+  },
+  {
+   "id": "TC-9",
+   "ac": [
+    "AC-9"
+   ],
+   "type": "ui",
+   "title": "Dữ liệu Lichess đóng gói, ghi nguồn, README, chạy file:// offline",
+   "environment": "Playwright Chrome, context offline=True, mọi request http(s) bị abort, URL file:///…/index.html",
+   "steps": [
+    "Đọc đầu src/opening-data.js và meta",
+    "Chạy tools/build-openings.js không có token",
+    "Đọc README",
+    "Mở file:// offline: #choi/khai-cuoc và #choi/huan-luyen, đi 1 nước"
+   ],
+   "expected": "Đầu file ghi nguồn, nhóm rating, loại ván, ngày lấy; màn khai cuộc ghi nguồn; README ghi cách sinh lại và giấy phép; file:// offline dùng được cả hai chức năng.",
+   "actual": "Đầu file: \"Generated by tools/build-openings.js on 2026-12-19 … Lichess opening explorer (database.lichess.org, CC0); blitz, rapid, classical games, players rated 1400–1999\", meta partial=false, 1200 thế, 3.081.761.974 ván. Script không token → exit 1 kèm hướng dẫn. README có mục Tab Chơi, lệnh LICHESS_TOKEN=<token> node tools/build-openings.js, CC0. file:// offline: khai cuộc hiện e4/d4/c4 + \"Nguồn: Lichess opening explorer, rating 1400–1999, blitz, rapid, cổ điển, lấy 12/2026.\"; ván tập: e4 → \"Tốt nhất\", máy đáp \"Cô đi h5.\". Lỗi console chỉ là 3 tệp Firebase CDN bị chặn (tính năng tài khoản sẵn có), không có pageerror.",
+   "evidence": "e2e.py tc9; node tools/build-openings.js (exit 1)",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-9-1280-file-offline-explorer.png",
+    "screenshots/tc-9-1280-file-offline-coach.png"
+   ]
+  },
+  {
+   "id": "TC-10",
+   "ac": [
+    "AC-10"
+   ],
+   "type": "ui",
+   "title": "Không hồi quy: test, bài học, puzzle, phong cấp, Hồ sơ, tiến độ v1/v2, so ảnh baseline",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case; visual diff bằng headless Chrome --window-size như baseline",
+   "steps": [
+    "node --test tests/*.test.js",
+    "Bài học #hoc/0/0: chọn d4 (ô đích), đi d7",
+    "Bài #hoc/0/6 phong hậu: hộp phong cấp",
+    "Puzzle chủ đề fork: gợi ý 2 lần",
+    "Puzzle hôm nay",
+    "Seed v1 → Học; seed v2 → Hồ sơ",
+    "visual_diff learn/lesson/puzzle 390 + puzzle 1280"
+   ],
+   "expected": "Mọi test pass; màn giải cờ, phong cấp, gợi ý, rating, Hồ sơ như trước; v2/v1 nạp như cũ; trang không đổi giống baseline (trừ thanh tab).",
+   "actual": "36/36 test pass. Bài học: 13 ô đích, giải đúng (\"Giỏi quá!…\"), learn-rook vào solved. Phong cấp: hộp n/b/r/q, chọn hậu → a8 hậu trắng, promote-queen solved. Puzzle chủ đề: gợi ý lần 1 trừ rating 600→583 (luật cũ), lần 2 tô ô a2. Puzzle hôm nay mở. v1 [\"learn-rook\",\"learn-bishop\"] → \"Chương 1 · 2/8 hoàn thành\", khóa v1 giữ nguyên; v2 rating 735 → Hồ sơ 735 (INV-2). Visual: lesson-390 và puzzle-390 ratio 0 (PASS); learn-390 ratio 0.0102 bbox [27,787,335,45] = thanh tab dưới (thêm tab Chơi); puzzle-1280 ratio 0.0037 bbox [688,13,489,46] = thanh tab trên — thay đổi theo AC-1, ngoài thanh tab không khác.",
+   "evidence": "Visual diff JSON: learn-390 {ratio:0.01019,bbox:[27,787,335,45],status:FAIL-expected nav}, lesson-390 {ratio:0,PASS}, puzzle-390 {ratio:0,PASS}, puzzle-1280 {ratio:0.003677,bbox:[688,13,489,46],status:FAIL-expected nav}, hom-nay-390 {ratio:0.0357,bbox:[16,655,374,177]: thẻ mới + tab, thay đổi chủ đích}.",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-10-390-lesson-solved.png",
+    "screenshots/tc-10-390-lesson-promotion-dialog.png",
+    "screenshots/tc-10-1280-topic-hint.png",
+    "screenshots/tc-10-390-topic-hint-square.png",
+    "screenshots/tc-10-390-daily.png",
+    "screenshots/tc-10-390-profile-v2.png",
+    "screenshots/baseline-learn-390.png",
+    "screenshots/after-learn-390.png",
+    "screenshots/diff-learn-390.png",
+    "screenshots/baseline-lesson-390.png",
+    "screenshots/after-lesson-390.png",
+    "screenshots/diff-lesson-390.png",
+    "screenshots/baseline-puzzle-390.png",
+    "screenshots/after-puzzle-390.png",
+    "screenshots/diff-puzzle-390.png",
+    "screenshots/baseline-puzzle-1280.png",
+    "screenshots/after-puzzle-1280.png",
+    "screenshots/diff-puzzle-1280.png",
+    "screenshots/baseline-hom-nay-390.png",
+    "screenshots/after-hom-nay-390.png",
+    "screenshots/diff-hom-nay-390.png"
+   ]
+  },
+  {
+   "id": "TC-11",
+   "ac": [
+    "AC-11"
+   ],
+   "type": "unit",
+   "title": "Test đơn vị mới",
+   "environment": "Node v26.8.2, macOS arm64",
+   "steps": [
+    "node --test tests/*.test.js (đọc nội dung tests/engine|coach|openings|store.test.js)"
+   ],
+   "expected": "engine: chiếu hết 1 nước, bắt hậu treo, luôn hợp lệ; coach phân loại thế mẫu; đi lại khôi phục FEN; openings.grade best/listed/rare; recordPractice không chạm rating.",
+   "actual": "Pass: \"finds mate in one at every level\", \"wins a hanging queen\", \"only returns legal moves over a played-out game\" (60 nửa nước), \"hard level answers in under 2 seconds\", \"a move that drops the queen is a mistake…\", \"the best move is labelled best\", \"missing a mate in one is a mistake…\", \"takeback restores the position…\", \"lookup, names, percentages and grading…\" (best/listed/rare), \"recordPractice counts the day without touching rating or solved puzzles\". Không test cũ nào bị sửa kỳ vọng (diff tests/store.test.js chỉ thêm 1 test).",
+   "evidence": "logs/check-3988bccd8c7e42289b741add47b7a89d.log: tests 36, pass 36, fail 0",
+   "status": "PASS"
+  },
+  {
+   "id": "TC-INV-1",
+   "ac": [
+    "AC-5",
+    "AC-8"
+   ],
+   "type": "ui",
+   "title": "INV-1 rating/rated/firstTry/history/solved không đổi",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "So localStorage progress trước/sau: chiếu hết, xin thua, pat, đoán nước"
+   ],
+   "expected": "Chỉ days thay đổi.",
+   "actual": "4/4 trường hợp: rating 735, rated, firstTry 3/5, history, solved giống seed; days thêm 2026-12-19.",
+   "evidence": "e2e.py tc5/tc8 *_inv1_unchanged=true; unit test recordPractice",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-5-1280-win.png",
+    "screenshots/tc-8-1280-best.png"
+   ]
+  },
+  {
+   "id": "TC-INV-2",
+   "ac": [
+    "AC-10"
+   ],
+   "type": "ui",
+   "title": "INV-2 tiến độ v2/v1 nạp như cũ",
+   "environment": "Chrome 159 (Playwright channel=chrome) on http://127.0.0.1:8765/index.html, viewports 390x844 and 1280x900, fresh context + cleared localStorage per case",
+   "steps": [
+    "Seed v1, mở Học",
+    "Seed v2, mở Hồ sơ"
+   ],
+   "expected": "v1 chuyển đổi, v2 đọc như cũ, ván dở ở khóa riêng.",
+   "actual": "v1 → 2/8 hoàn thành, khóa v1 không bị sửa; v2 rating 735 hiện ở Hồ sơ; ván dở chỉ nằm ở ky-tram-game-v1 (Store.serialize không có trường mới).",
+   "evidence": "e2e.py tc10; store.js diff chỉ thêm recordPractice",
+   "status": "PASS",
+   "screenshot": [
+    "screenshots/tc-10-390-profile-v2.png"
+   ]
+  }
+ ],
+ "root_cause": "N/A — no failing check.",
+ "unverified_scope": "Same-subagent independence only (fresh verifier subagent, not the implementer). Authenticity of the opening statistics against live Lichess was not re-fetched (no external calls allowed; no token): only internal consistency of src/opening-data.js was checked; note the 1400–1999 tree ranks d6 above a6 after 3.Bb5 — plausible but unconfirmed. Firebase account features under file:// offline not in scope (CDN blocked, logged as console errors). Hard-level ≤2 s timing measured on a fast Mac (max 729 ms), not on a low-end phone. Draw by 50-move rule / threefold repetition / insufficient material not exercised in the UI (status() code read; stalemate exercised). Random side selection, Easy-level randomness and keyboard-only play not exercised. 390 checks used Playwright viewport 390x844; visual diffs used headless Chrome (renders ~500px layout cropped to 390, same method as baseline).",
+ "verdict": "PASS",
+ "next_stage": "ck-ship is not applicable for tracker (no ticket); return to caller for /task second confirmation."
+}

@@ -88,3 +88,14 @@ test('daily puzzle stays fixed for the day and changes with the date', () => {
   assert.notEqual(tomorrow.id, first.id);
   assert.ok(Math.abs(tomorrow.rating - 1200) <= 150);
 });
+
+test('recordPractice counts the day without touching rating or solved puzzles', () => {
+  const state = Store.load(null, ['learn-rook'], today);
+  state.solved.add('learn-rook');
+  const before = plain({ rating: state.rating, rated: [...state.rated], firstTry: state.firstTry, history: state.history, solved: [...state.solved] });
+  Store.recordPractice(state, today);
+  Store.recordPractice(state, today);
+  assert.deepEqual(plain(state.days), [today]);
+  assert.deepEqual(plain({ rating: state.rating, rated: [...state.rated], firstTry: state.firstTry, history: state.history, solved: [...state.solved] }), before);
+  assert.equal(Store.currentStreak(state.days, today), 1);
+});

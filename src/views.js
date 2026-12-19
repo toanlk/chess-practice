@@ -265,7 +265,7 @@ const Views = (() => {
   }
 
   // ---- Today ----
-  function today({ progress, today: date, daily, dailyTopic }) {
+  function today({ progress, today: date, daily, dailyTopic, play: playData }) {
     const { solved } = progress;
     const streak = Store.currentStreak(progress.days, date);
     const next = nextLesson(solved);
@@ -300,8 +300,241 @@ const Views = (() => {
             <span class="round-btn" aria-hidden="true">→</span>
           </a>
         </section>
+        ${playCards(playData)}
       </div>`;
   }
 
-  return { personIcon, lessonComplete, chapterUnlocked, nextLesson, solvedCount, learn, puzzles, player, profile, today };
+  // ---- Play ----
+  function compact(count) {
+    if (count >= 1e9) return `${(count / 1e9).toFixed(1).replace('.', ',')} tỉ`;
+    if (count >= 1e6) return `${(count / 1e6).toFixed(1).replace('.', ',')} tr`;
+    if (count >= 1e4) return `${Math.round(count / 1000)}k`;
+    return count.toLocaleString('vi-VN');
+  }
+
+  function gamesLabel(count) {
+    if (count >= 1e9) return `${(count / 1e9).toFixed(1).replace('.', ',')} tỉ ván`;
+    if (count >= 1e6) return `${(count / 1e6).toFixed(1).replace('.', ',')} triệu ván`;
+    return `${count.toLocaleString('vi-VN')} ván`;
+  }
+
+  function featureCard({ href, tone, piece, caption, pro, title, text }) {
+    return `<a class="card feature-card" href="${href}">
+      <span class="tile feature-tile ${tone}" aria-hidden="true">${piece}</span>
+      <span class="feature-copy">
+        <span class="caption">${caption}${pro ? ' <span class="pro-badge">PRO</span>' : ''}</span>
+        <strong>${title}</strong>
+        <span class="muted">${text}</span>
+      </span>
+      <span class="feature-go" aria-hidden="true">›</span>
+    </a>`;
+  }
+
+  // Cards shared by Today and the Play tab. play = { coach: { moves, level } | null, games: number | null }
+  function playCards({ coach, games }) {
+    return `${featureCard({
+      href: '#choi/huan-luyen', tone: 'peach', piece: '♞', caption: 'Ván tập', title: `Đánh với cô ${Coach.NAME}`,
+      text: coach ? `Ván dở · nước ${coach.moveNumber} · ${Coach.LEVEL_NAMES[coach.level]}` : 'Cô nhận xét từng nước. Được đi lại.',
+    })}
+    ${featureCard({
+      href: '#choi/khai-cuoc', tone: 'slate', piece: '♝', caption: 'Khai cuộc', pro: true, title: 'Khám phá khai cuộc',
+      text: games ? `Tỉ lệ thắng từ ${gamesLabel(games)} · đoán nước` : 'Chưa có dữ liệu khai cuộc',
+    })}`;
+  }
+
+  function play(data) {
+    return `
+      <div class="page-heading">
+        <h1 tabindex="-1">Chơi</h1>
+        <p>Áp dụng điều đã học vào ván thật.</p>
+      </div>
+      <div class="play-grid">${playCards(data)}</div>`;
+  }
+
+  function segmented(action, value, options, label) {
+    return `<div class="segmented" role="group" aria-label="${label}">
+      ${options.map(([key, text]) => `<button type="button" data-play-action="${action}" data-value="${key}" aria-pressed="${key === value}">${text}</button>`).join('')}
+    </div>`;
+  }
+
+  const levelNotes = {
+    easy: 'Dễ: cô chỉ nhìn một nước và đôi khi đi chưa chuẩn. Hợp với người mới học cách đi quân.',
+    medium: 'Vừa: cô tính trước hai nước. Hợp với người đã học xong chương chiếu hết.',
+    hard: 'Khó: cô tính trước ba nước và bắt mọi quân bị bỏ ngỏ.',
+  };
+
+  function coachSetup({ color, level }) {
+    return `
+      <div class="player coach-setup">
+        <div class="player-top">
+          <a class="round-btn" href="#choi" aria-label="Về tab Chơi"><span aria-hidden="true">←</span></a>
+          <p class="player-source">Ván tập</p>
+          <span class="player-top-spacer"></span>
+        </div>
+        <h1 class="sr-only" id="exercise-title" tabindex="-1">Ván mới với cô ${Coach.NAME}</h1>
+        <div class="card coach-say"><span class="coach-avatar" aria-hidden="true">♛</span>
+          <p>Chào bạn, cô là ${Coach.NAME}. Mình đánh một ván nhé — đi sai cứ bấm “Đi lại”, cô sẽ giải thích.</p></div>
+        <h2 class="caption setup-label">Bạn cầm quân</h2>
+        ${segmented('color', color, [['w', '♔ Trắng'], ['b', '♚ Đen'], ['random', 'Ngẫu nhiên']], 'Bạn cầm quân')}
+        <h2 class="caption setup-label">Mức của cô ${Coach.NAME}</h2>
+        ${segmented('level', level, [['easy', 'Dễ'], ['medium', 'Vừa'], ['hard', 'Khó']], `Mức của cô ${Coach.NAME}`)}
+        <p class="muted setup-note">${levelNotes[level]}</p>
+        <button type="button" class="btn cta setup-start" data-play-action="start">Bắt đầu</button>
+      </div>`;
+  }
+
+  const labelTone = { best: 'good', good: 'good', inaccuracy: 'warn', mistake: 'bad' };
+
+  function coachGame(view) {
+    const { state, status, board, feedback, thinking, confirmResign } = view;
+    const moveNumber = state.game.moveNumber();
+    const summary = Coach.summary(state);
+    const resultTitle = { win: 'Bạn thắng! 🎉', loss: `Cô ${Coach.NAME} thắng`, draw: 'Hòa' };
+    let panel;
+    if (status.over) {
+      panel = `<div class="card coach-result ${status.result}" role="status">
+          <p class="caption">Kết thúc · ${status.reason}</p>
+          <p class="result-title">${resultTitle[status.result]}</p>
+          ${feedback?.text ? `<p class="muted">${feedback.text}</p>` : ''}
+          <p class="muted">${state.takebacks ? `Bạn đã đi lại ${state.takebacks} lần.` : 'Bạn không dùng nước đi lại nào.'}</p>
+          <div class="label-summary">
+            ${Object.entries(Coach.LABELS).map(([key, name]) => `<div><b>${summary[key]}</b>${name}</div>`).join('')}
+          </div>
+        </div>
+        <div class="player-actions">
+          <button type="button" class="btn" data-play-action="takeback"${Coach.canTakeback(state) ? '' : ' disabled'}>Đi lại</button>
+          <button type="button" class="btn primary" data-play-action="new">Ván mới</button>
+        </div>`;
+    } else {
+      const tone = feedback?.label ? labelTone[feedback.label] : feedback?.kind ?? '';
+      panel = `<div class="card coach-say ${tone}" role="status">
+          <span class="coach-avatar" aria-hidden="true">♛</span>
+          <div>
+            ${feedback?.label ? `<span class="label-tag ${labelTone[feedback.label]}">${Coach.LABELS[feedback.label]}</span>` : ''}
+            ${feedback?.kind === 'hint' ? '<span class="label-tag hint">Gợi ý</span>' : ''}
+            <p>${feedback?.text ?? ''}</p>
+            ${thinking ? `<p class="muted coach-reply">Cô ${Coach.NAME} đang nghĩ…</p>` : feedback?.reply ? `<p class="muted coach-reply">${feedback.reply}</p>` : ''}
+          </div>
+        </div>
+        ${confirmResign ? `<div class="player-actions">
+            <button type="button" class="btn danger" data-play-action="resign-yes">Xin thua</button>
+            <button type="button" class="btn" data-play-action="resign-no">Chơi tiếp</button>
+          </div>` : `<div class="player-actions three">
+            <button type="button" class="btn" data-play-action="takeback"${Coach.canTakeback(state) && !thinking ? '' : ' disabled'}>Đi lại</button>
+            <button type="button" class="btn" data-play-action="hint"${thinking ? ' disabled' : ''}>Gợi ý</button>
+            <button type="button" class="btn" data-play-action="resign"${thinking ? ' disabled' : ''}>Xin thua</button>
+          </div>`}`;
+    }
+    return `
+      <div class="player coach-game">
+        <div class="player-top">
+          <a class="round-btn" href="#choi" aria-label="Về tab Chơi"><span aria-hidden="true">←</span></a>
+          <p class="player-source">Ván tập · ${Coach.LEVEL_NAMES[state.level]}</p>
+          <span class="chip">Nước ${moveNumber}</span>
+        </div>
+        <div class="player-layout">
+          <div class="player-info">
+            <p class="caption player-meta">${sideLabel(state.game.turn())} · Bạn cầm ${state.color === 'w' ? 'Trắng' : 'Đen'}</p>
+            <h1 id="exercise-title" class="sr-only" tabindex="-1">Ván tập với cô ${Coach.NAME}</h1>
+          </div>
+          <div class="board-wrap">
+            <div class="board" role="grid" aria-label="Bàn cờ, ${state.color === 'w' ? 'bạn cầm quân trắng' : 'bạn cầm quân đen'}">${board}</div>
+          </div>
+          <div class="player-panel">${panel}</div>
+        </div>
+      </div>`;
+  }
+
+  function moveLine(sans) {
+    return sans.map((san, index) => (index % 2 === 0 ? `${index / 2 + 1}.${san}` : san)).join(' ');
+  }
+
+  function wdb(percent) {
+    const [w, d, b] = percent;
+    return `<span class="wdb" aria-label="Trắng thắng ${w}%, hòa ${d}%, Đen thắng ${b}%">
+      <span class="w" style="width:${w}%">${w >= 12 ? `${w}%` : ''}</span><span class="d" style="width:${d}%">${d >= 12 ? `${d}%` : ''}</span><span class="b" style="width:${b}%">${b >= 12 ? `${b}%` : ''}</span>
+    </span>`;
+  }
+
+  function movesTable(node, clickable) {
+    return `<div class="moves-table" role="table" aria-label="Các nước tiếp theo">
+      <div class="moves-head" role="row"><span role="columnheader">Nước</span><span role="columnheader">Ván</span><span role="columnheader">Trắng · Hòa · Đen</span></div>
+      ${node.moves.map((move) => `<${clickable ? `button type="button" data-play-action="explore-move" data-san="${move.san}"` : 'div'} class="move-row" role="row">
+        <b role="cell">${move.san}</b><span role="cell" class="muted">${compact(move.games)}</span><span role="cell">${wdb(move.percent)}</span>
+      </${clickable ? 'button' : 'div'}>`).join('')}
+    </div>`;
+  }
+
+  const guessTitles = { best: 'Đúng rồi', listed: 'Gần đúng', rare: 'Ít gặp' };
+
+  function explorer(view) {
+    const { available, meta, sans, node, opening, board, guessMode, guess, streak, turn } = view;
+    const heading = opening?.name ?? (sans.length ? 'Khai cuộc chưa có tên' : 'Thế khởi đầu');
+    let panel = '';
+    if (!available) {
+      panel = `<div class="card explorer-empty"><p class="empty-icon" aria-hidden="true">♝</p>
+        <p><strong>Chưa có dữ liệu khai cuộc</strong></p>
+        <p class="muted">Chạy <code>node tools/build-openings.js</code> để tạo <code>src/opening-data.js</code> (xem README).</p></div>`;
+    } else {
+      if (guess) {
+        const { grade, san } = guess;
+        const pct = (share) => `${Math.round(share * 100)}%`;
+        const text = grade.verdict === 'best'
+          ? `${san} là nước được chơi nhiều nhất (${pct(grade.share)} ván).`
+          : grade.verdict === 'listed'
+            ? `${san} là nước phổ biến <b>thứ ${grade.rank}</b> (${pct(grade.share)} ván). Phổ biến nhất là <b>${grade.top.san}</b> (${pct(grade.top.share)}).`
+            : `${san} ít khi được chơi ở thế này. Nước phổ biến nhất là <b>${grade.top.san}</b> (${pct(grade.top.share)}).`;
+        panel += `<div class="card guess-result ${grade.verdict}" role="status">
+          <p class="caption">${guessTitles[grade.verdict]} · chuỗi đúng ${streak}</p>
+          <p>${text}</p>
+          <p class="muted">Bàn cờ đi tiếp theo nước phổ biến nhất.</p>
+        </div>
+        ${movesTable(guess.node, false)}`;
+      } else if (!node || !node.moves.length) {
+        panel += `<div class="card explorer-empty"><p class="empty-icon" aria-hidden="true">♝</p>
+          <p><strong>Thế này nằm ngoài dữ liệu khai cuộc</strong></p>
+          <p class="muted">Dữ liệu gồm các nhánh được chơi nhiều nhất. Lùi lại để xem tiếp.</p></div>`;
+      } else if (guessMode) {
+        panel += `<div class="card guess-prompt" role="status"><p class="caption">Đoán nước · chuỗi đúng ${streak}</p>
+          <p>${turn === 'w' ? 'Trắng' : 'Đen'} đi — đi nước bạn nghĩ được chơi nhiều nhất.</p></div>
+          <div class="moves-hidden" aria-hidden="true"><i></i><i></i><i></i></div>`;
+      } else {
+        panel += movesTable(node, true);
+      }
+    }
+    const controls = `<div class="player-actions three">
+        <button type="button" class="btn" data-play-action="explore-start"${sans.length ? '' : ' disabled'}>Về đầu</button>
+        <button type="button" class="btn" data-play-action="explore-back"${sans.length ? '' : ' disabled'}>Lùi</button>
+        ${guess ? '<button type="button" class="btn primary" data-play-action="guess-next">Đoán tiếp</button>'
+          : '<button type="button" class="btn" data-play-action="explore-flip">Lật bàn</button>'}
+      </div>`;
+    return `
+      <div class="player explorer">
+        <div class="player-top">
+          <a class="round-btn" href="#choi" aria-label="Về tab Chơi"><span aria-hidden="true">←</span></a>
+          <p class="player-source">Khám phá khai cuộc</p>
+          <button type="button" class="guess-switch" data-play-action="guess-toggle" aria-pressed="${guessMode}"${available ? '' : ' disabled'}><i aria-hidden="true"></i>Đoán</button>
+        </div>
+        <div class="player-layout">
+          <div class="player-info">
+            <p class="caption player-meta">${opening?.eco ? `${opening.eco} · ` : ''}Khai cuộc</p>
+            <h1 id="exercise-title" class="explorer-heading" tabindex="-1">${heading}</h1>
+            <p class="muted explorer-line">${sans.length ? moveLine(sans) : 'Chưa đi nước nào'}${node && !guessMode ? ` · ${node.total.toLocaleString('vi-VN')} ván` : ''}</p>
+          </div>
+          <div class="board-wrap">
+            <div class="board" role="grid" aria-label="Bàn cờ khám phá khai cuộc">${board}</div>
+          </div>
+          <div class="player-panel">
+            ${panel}
+            ${controls}
+            ${meta ? `<p class="player-note">Nguồn: ${meta.source.split(' (')[0]}, rating ${meta.ratings}, ${meta.speeds.length === 3 ? 'blitz, rapid, cổ điển' : meta.speeds.join(', ')}, lấy ${meta.fetched.split('-').slice(0, 2).reverse().join('/')}.</p>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  return {
+    personIcon, lessonComplete, chapterUnlocked, nextLesson, solvedCount, learn, puzzles, player, profile, today,
+    play, coachSetup, coachGame, explorer, moveLine,
+  };
 })();

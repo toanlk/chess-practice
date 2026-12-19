@@ -70,6 +70,9 @@ function resolve(hash) {
     const topic = puzzleTopics.find(({ id }) => id === topicRoute[1]);
     return topic ? { tab: 'puzzles', screen: 'player', kind: 'topic', topic } : { redirect: '#puzzles' };
   }
+  if (hash === '#choi') return { tab: 'choi', screen: 'play' };
+  if (hash === '#choi/huan-luyen') return { tab: 'choi', screen: 'coach' };
+  if (hash === '#choi/khai-cuoc') return { tab: 'choi', screen: 'explorer' };
   if (hash === '#ho-so') return { tab: 'ho-so', screen: 'profile' };
   return { redirect: '#hom-nay' };
 }
@@ -168,8 +171,10 @@ function render(focusSquare) {
     const data = { progress, solved: progress.solved, today };
     if (route.screen === 'today') {
       const daily = dailyExercise();
-      app.innerHTML = Views.today({ ...data, daily, dailyTopic: puzzleTopics.find(({ id }) => id === daily.topic) });
+      app.innerHTML = Views.today({ ...data, daily, dailyTopic: puzzleTopics.find(({ id }) => id === daily.topic), play: Play.summary() });
     } else if (route.screen === 'learn') app.innerHTML = Views.learn(data);
+    else if (route.screen === 'play') app.innerHTML = Views.play(Play.summary());
+    else if (route.screen === 'coach' || route.screen === 'explorer') app.innerHTML = Play.html(route.screen);
     else if (route.screen === 'puzzles') app.innerHTML = Views.puzzles(data);
     else {
       app.innerHTML = Views.profile(data);
@@ -183,25 +188,26 @@ function render(focusSquare) {
 // ---- Solving ----
 const lessonMoveLines = {
   illegal: [
-    'Ô đó nằm ngoài đường đi của quân này rồi. Thử ô khác nhé!',
-    'Quân này chưa tới được ô đó. Nhìn lại các ô đang sáng nha!',
-    'Mình chọn lại ô đến nhé. Quân này không đi được tới đó.',
-    'Ô đó chưa đi được đâu. Thử một ô trên đường đi của quân này nhé!',
+    'Thử ô khác nha!',
+    'Nhìn ô đang sáng nhé!',
+    'Ô đó chưa đi được.',
+    'Chọn lại ô đến nhé!',
   ],
   wrong: [
-    'Nước đó đi được, nhưng chưa đạt mục tiêu. Mình thử thêm một nước nhé!',
-    'Thử hay đó! Mình nhìn lại mục tiêu rồi chọn nước khác nha.',
-    'Chưa trúng ý của thế cờ này rồi. Bạn thử một hướng khác nhé!',
-    'Cứ thong thả nha. Tìm một nước khác giúp bạn đạt mục tiêu của bài nhé!',
+    'Thử nước khác nha!',
+    'Xem lại mục tiêu nhé!',
+    'Thử hướng khác xem!',
+    'Mình thử lại nhé!',
   ],
-  continue: ['Hay đó!', 'Đúng hướng rồi!', 'Nước đi đẹp đó!', 'Chuẩn rồi, mình đi tiếp nhé!'],
-  solved: ['Giỏi quá!', 'Bạn làm được rồi!', 'Tuyệt vời!', 'Giải đẹp lắm!', 'Hay lắm, xong rồi!'],
+  continue: ['Hay đó, đi tiếp nha!', 'Đúng hướng rồi!', 'Tới lượt bạn rồi!', 'Tìm nước tiếp nhé!'],
+  solved: ['Giỏi quá!', 'Bạn làm được rồi!', 'Tuyệt vời!', 'Giải đẹp lắm!', 'Xong rồi, hay quá!'],
+  mate: ['Chiếu hết rồi!', 'Chiếu hết đẹp lắm!', 'Chiếu hết, hay quá!'],
 };
-const lessonMoveLineIndex = { illegal: 0, wrong: 0, continue: 0, solved: 0 };
+const lessonMoveLineIndex = { illegal: 0, wrong: 0, continue: 0, solved: 0, mate: 0 };
 
-function speakLessonFeedback({ title, text }) {
-  if (current.route.kind !== 'lesson' || !lessonSpeech || !lessonVoiceEnabled) return;
-  const utterance = new window.SpeechSynthesisUtterance(title ? `${title} ${text}` : text);
+function speakLessonFeedback(text) {
+  if (!lessonSpeech || !lessonVoiceEnabled) return;
+  const utterance = new window.SpeechSynthesisUtterance(text);
   utterance.lang = 'vi-VN';
   utterance.rate = 0.95;
   utterance.pitch = 1.1;
@@ -214,16 +220,16 @@ function speakLessonFeedback({ title, text }) {
 }
 
 function showMoveFeedback(status, focusSquare) {
-  const { feedback } = current.session;
+  const { feedback, game } = current.session;
   if (current.route.kind === 'lesson') {
-    const lines = lessonMoveLines[status];
-    const index = lessonMoveLineIndex[status];
-    lessonMoveLineIndex[status] = (index + 1) % lines.length;
-    if (feedback.kind === 'wrong') feedback.text = lines[index];
-    else feedback.title = lines[index];
+    const outcome = status === 'solved' && game.isCheckmate() ? 'mate' : status;
+    const lines = lessonMoveLines[outcome];
+    const index = lessonMoveLineIndex[outcome];
+    lessonMoveLineIndex[outcome] = (index + 1) % lines.length;
+    feedback.title = lines[index];
   }
   render(focusSquare);
-  speakLessonFeedback(feedback);
+  if (feedback.title) speakLessonFeedback(feedback.title);
 }
 
 function playMove(input, focusSquare) {
@@ -264,12 +270,9 @@ function selectSquare(square, keyboard) {
     return;
   }
   if (attempts[0].promotion) {
-    pendingPromotion = { from: session.selected, to: square };
-    promotionOptions.innerHTML = attempts.map(({ promotion }) => `
-      <button type="button" class="promotion-piece" data-promotion="${promotion}" aria-label="Phong ${Player.pieceNames[promotion]}">
-        <span aria-hidden="true">${Player.symbols[promotion]}</span>${Player.pieceNames[promotion]}
-      </button>`).join('');
-    promotionDialog.showModal();
+    askPromotion(session.selected, square, attempts.map(({ promotion }) => promotion), (move, keyboardPick) => {
+      if (current) playMove(move, keyboardPick ? move.to : undefined);
+    });
     return;
   }
   playMove({ from: session.selected, to: square }, focusSquare);
@@ -373,12 +376,22 @@ app.addEventListener('keydown', (event) => {
   squares[index + offset]?.focus();
 });
 
+// Shared by the solving screen and the play screens: onPick(move, keyboard) runs after a piece is chosen.
+function askPromotion(from, to, choices, onPick) {
+  pendingPromotion = { from, to, onPick };
+  promotionOptions.innerHTML = choices.map((promotion) => `
+    <button type="button" class="promotion-piece" data-promotion="${promotion}" aria-label="Phong ${Player.pieceNames[promotion]}">
+      <span aria-hidden="true">${Player.symbols[promotion]}</span>${Player.pieceNames[promotion]}
+    </button>`).join('');
+  promotionDialog.showModal();
+}
+
 promotionOptions.addEventListener('click', (event) => {
   const promotion = event.target.closest('[data-promotion]')?.dataset.promotion;
-  if (!promotion || !pendingPromotion || !current) return;
-  const move = { ...pendingPromotion, promotion };
+  if (!promotion || !pendingPromotion) return;
+  const { from, to, onPick } = pendingPromotion;
   promotionDialog.close();
-  playMove(move, event.detail === 0 ? move.to : undefined);
+  onPick({ from, to, promotion }, event.detail === 0);
 });
 document.querySelector('#cancel-promotion').addEventListener('click', () => promotionDialog.close());
 promotionDialog.addEventListener('close', () => { pendingPromotion = null; });
@@ -396,6 +409,7 @@ settingsDialog.addEventListener('click', (event) => {
   if (action === 'close') settingsDialog.close();
   if (action === 'clear') {
     Store.clear(storage());
+    Play.clear();
     progress = Store.load(null, knownIds, today);
     persist();
     settingsDialog.close();
@@ -426,6 +440,17 @@ window.addEventListener('hashchange', () => {
       app.querySelector('h1')?.focus({ preventScroll: true });
     }
   }
+});
+
+Play.init({
+  app,
+  storage,
+  render,
+  practiced() {
+    refreshDate();
+    Store.recordPractice(progress, today);
+    persist();
+  },
 });
 
 previousHash = render().hash;

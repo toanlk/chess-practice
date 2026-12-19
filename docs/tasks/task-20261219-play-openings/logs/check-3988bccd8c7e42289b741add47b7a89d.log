@@ -1,0 +1,44 @@
+✔ black side: the coach opens and the player then moves (7.78275ms)
+✔ illegal moves and moves out of turn are refused (13.719958ms)
+✔ a move that drops the queen is a mistake and names the loose queen (30.362333ms)
+✔ the best move is labelled best (46.436667ms)
+✔ missing a mate in one is a mistake that shows the mate (3.598125ms)
+✔ takeback restores the position before the player move, also after the game ends (30.825583ms)
+✔ results: checkmate, stalemate and the summary of labels (3.548458ms)
+✔ serialize and restore keep side, level, position and comments (44.311166ms)
+✔ finds mate in one at every level (5.287208ms)
+✔ wins a hanging queen (6.338125ms)
+✔ analyse scores every legal move, best first, from the side to move (62.738833ms)
+✔ only returns legal moves over a played-out game (510.102875ms)
+✔ hard level answers in under 2 seconds from a busy middlegame (424.388833ms)
+✔ returns null when the game is over (0.202208ms)
+✔ without data the explorer reports it is unavailable (0.428041ms)
+✔ lookup, names, percentages and grading on a small tree (0.751166ms)
+✔ percentages add up to 100 (0.070292ms)
+✔ the stored solution is accepted (2.726667ms)
+✔ a legal wrong move is undone and spoils the first try (0.617583ms)
+✔ any checkmate counts when the solution ends in mate (0.415417ms)
+✔ a different move is still wrong when the solution is not mate (0.436833ms)
+✔ every mate topic accepts an alternative mate, not only mate in one (0.357792ms)
+✔ the opponent reply is played between the player moves (0.576666ms)
+✔ lichess puzzles play the setup move and every reply (0.867875ms)
+✔ promotion must match the stored piece unless it mates (0.47625ms)
+✔ hints: text first, then the square, and the first try is spoiled (0.41075ms)
+✔ board orientation follows the side to move (0.423667ms)
+✔ all puzzle and lesson data is intact (0.076167ms)
+✔ migrates version 1 solved ids without deleting the old key (0.79125ms)
+✔ version 2 wins over version 1 (0.083333ms)
+✔ broken or blocked storage gives a fresh state and save reports failure (0.491292ms)
+✔ first-try rating moves up on a win, down on a loss, and only once per puzzle (0.148416ms)
+✔ lessons and already solved puzzles never change rating (0.057167ms)
+✔ streaks and week days (1.08525ms)
+✔ daily puzzle stays fixed for the day and changes with the date (5.201667ms)
+✔ recordPractice counts the day without touching rating or solved puzzles (0.145833ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1062.8555

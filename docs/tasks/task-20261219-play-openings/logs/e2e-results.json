@@ -1,0 +1,311 @@
+{
+ "TC-6": {
+  "all": {
+   "shot_before": "screenshots/tc-6-390-before-reload.png",
+   "before": {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq - 1 2",
+    "source": "Ván tập · Vừa",
+    "meta": "Đen đi · Bạn cầm Đen",
+    "first": "h1"
+   },
+   "after": {
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/8/2N2N2/PPPPPPPP/R1BQKB1R b KQkq - 1 2",
+    "source": "Ván tập · Vừa",
+    "meta": "Đen đi · Bạn cầm Đen",
+    "first": "h1"
+   },
+   "board_dom_same": true,
+   "shot_after": "screenshots/tc-6-390-after-reload.png",
+   "today_card_text": "♞ VÁN TẬP Đánh với cô Mia Ván dở · nước 2 · Vừa ›",
+   "confirm_text": "Bài đã giải, rating, chuỗi ngày và ván tập đang dở sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.",
+   "game_key_after_clear": null,
+   "progress_after_clear": {
+    "solved": [],
+    "rated": [],
+    "rating": 600,
+    "history": [],
+    "days": [],
+    "firstTry": {
+     "solved": 0,
+     "total": 0
+    },
+    "daily": null,
+    "createdAt": "2026-12-19"
+   },
+   "setup_after_clear": true,
+   "setup_after_clear_reload": true,
+   "shot_cleared": "screenshots/tc-6-390-after-clear.png"
+  }
+ },
+ "TC-7": {
+  "390": {
+   "start": {
+    "heading": "Thế khởi đầu",
+    "meta": "Khai cuộc",
+    "line": "Chưa đi nước nào · 3.081.761.974 ván",
+    "rows": [
+     {
+      "san": "e4",
+      "games": "1,9 tỉ",
+      "wdb": "Trắng thắng 49%, hòa 4%, Đen thắng 47%"
+     },
+     {
+      "san": "d4",
+      "games": "767,6 tr",
+      "wdb": "Trắng thắng 50%, hòa 5%, Đen thắng 45%"
+     },
+     {
+      "san": "c4",
+      "games": "99,2 tr",
+      "wdb": "Trắng thắng 51%, hòa 4%, Đen thắng 45%"
+     }
+    ],
+    "empty": null,
+    "note": "Nguồn: Lichess opening explorer, rating 1400–1999, blitz, rapid, cổ điển, lấy 12/2026.",
+    "guess": null,
+    "prompt": null,
+    "hidden": false
+   },
+   "start_sums": [
+    100,
+    100,
+    100
+   ],
+   "start_order_matches_data": true,
+   "start_sorted": true,
+   "shot_start": "screenshots/tc-7-390-start.png",
+   "ruy": {
+    "heading": "Ruy Lopez",
+    "meta": "C60 · Khai cuộc",
+    "line": "1.e4 e5 2.Nf3 Nc6 3.Bb5 · 78.450.168 ván"
+   },
+   "ruy_sums": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "ruy_rows": [
+    "d6",
+    "a6",
+    "Nf6",
+    "Bc5",
+    "Nge7"
+   ],
+   "shot_ruy": "screenshots/tc-7-390-ruy-lopez.png",
+   "after_back_line": "1.e4 e5 2.Nf3 Nc6 · 335.512.233 ván",
+   "out_of_data": {
+    "heading": "Khai cuộc chưa có tên",
+    "line": "1.a3",
+    "empty": "♝ Thế này nằm ngoài dữ liệu khai cuộc Dữ liệu gồm các nhánh được chơi nhiều nhất. Lùi lại để xem tiếp."
+   },
+   "shot_out": "screenshots/tc-7-390-out-of-data.png",
+   "out_back": {
+    "line": "Chưa đi nước nào · 3.081.761.974 ván",
+    "rows": 3
+   },
+   "flip_first_square": "h1",
+   "scrollWidth": 390
+  },
+  "1280": {
+   "start": {
+    "heading": "Thế khởi đầu",
+    "meta": "Khai cuộc",
+    "line": "Chưa đi nước nào · 3.081.761.974 ván",
+    "rows": [
+     {
+      "san": "e4",
+      "games": "1,9 tỉ",
+      "wdb": "Trắng thắng 49%, hòa 4%, Đen thắng 47%"
+     },
+     {
+      "san": "d4",
+      "games": "767,6 tr",
+      "wdb": "Trắng thắng 50%, hòa 5%, Đen thắng 45%"
+     },
+     {
+      "san": "c4",
+      "games": "99,2 tr",
+      "wdb": "Trắng thắng 51%, hòa 4%, Đen thắng 45%"
+     }
+    ],
+    "empty": null,
+    "note": "Nguồn: Lichess opening explorer, rating 1400–1999, blitz, rapid, cổ điển, lấy 12/2026.",
+    "guess": null,
+    "prompt": null,
+    "hidden": false
+   },
+   "start_sums": [
+    100,
+    100,
+    100
+   ],
+   "start_order_matches_data": true,
+   "start_sorted": true,
+   "shot_start": "screenshots/tc-7-1280-start.png",
+   "ruy": {
+    "heading": "Ruy Lopez",
+    "meta": "C60 · Khai cuộc",
+    "line": "1.e4 e5 2.Nf3 Nc6 3.Bb5 · 78.450.168 ván"
+   },
+   "ruy_sums": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "ruy_rows": [
+    "d6",
+    "a6",
+    "Nf6",
+    "Bc5",
+    "Nge7"
+   ],
+   "shot_ruy": "screenshots/tc-7-1280-ruy-lopez.png",
+   "after_back_line": "1.e4 e5 2.Nf3 Nc6 · 335.512.233 ván",
+   "out_of_data": {
+    "heading": "Khai cuộc chưa có tên",
+    "line": "1.a3",
+    "empty": "♝ Thế này nằm ngoài dữ liệu khai cuộc Dữ liệu gồm các nhánh được chơi nhiều nhất. Lùi lại để xem tiếp."
+   },
+   "shot_out": "screenshots/tc-7-1280-out-of-data.png",
+   "out_back": {
+    "line": "Chưa đi nước nào · 3.081.761.974 ván",
+    "rows": 3
+   },
+   "flip_first_square": "h1",
+   "scrollWidth": 1280
+  }
+ },
+ "TC-8": {
+  "390": {
+   "guess_mode": {
+    "rows": 0,
+    "hidden": true,
+    "line": "Chưa đi nước nào",
+    "prompt": "ĐOÁN NƯỚC · CHUỖI ĐÚNG 0 Trắng đi — đi nước bạn nghĩ được chơi nhiều nhất."
+   },
+   "shot_hidden": "screenshots/tc-8-390-hidden.png",
+   "best": {
+    "guess": "ĐÚNG RỒI · CHUỖI ĐÚNG 1 e4 là nước được chơi nhiều nhất (62% ván). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 3,
+    "line": "1.e4"
+   },
+   "shot_best": "screenshots/tc-8-390-best.png",
+   "listed": {
+    "guess": "GẦN ĐÚNG · CHUỖI ĐÚNG 0 c5 là nước phổ biến thứ 2 (19% ván). Phổ biến nhất là e5 (42%). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 5,
+    "line": "1.e4 e5"
+   },
+   "shot_listed": "screenshots/tc-8-390-listed.png",
+   "rare": {
+    "guess": "ÍT GẶP · CHUỖI ĐÚNG 0 a3 ít khi được chơi ở thế này. Nước phổ biến nhất là Nf3 (63%). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 5,
+    "line": "1.e4 e5 2.Nf3"
+   },
+   "shot_rare": "screenshots/tc-8-390-rare.png",
+   "days": [
+    "2026-12-01",
+    "2026-12-19"
+   ],
+   "inv1_unchanged": true
+  },
+  "1280": {
+   "guess_mode": {
+    "rows": 0,
+    "hidden": true,
+    "line": "Chưa đi nước nào",
+    "prompt": "ĐOÁN NƯỚC · CHUỖI ĐÚNG 0 Trắng đi — đi nước bạn nghĩ được chơi nhiều nhất."
+   },
+   "shot_hidden": "screenshots/tc-8-1280-hidden.png",
+   "best": {
+    "guess": "ĐÚNG RỒI · CHUỖI ĐÚNG 1 e4 là nước được chơi nhiều nhất (62% ván). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 3,
+    "line": "1.e4"
+   },
+   "shot_best": "screenshots/tc-8-1280-best.png",
+   "listed": {
+    "guess": "GẦN ĐÚNG · CHUỖI ĐÚNG 0 c5 là nước phổ biến thứ 2 (19% ván). Phổ biến nhất là e5 (42%). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 5,
+    "line": "1.e4 e5"
+   },
+   "shot_listed": "screenshots/tc-8-1280-listed.png",
+   "rare": {
+    "guess": "ÍT GẶP · CHUỖI ĐÚNG 0 a3 ít khi được chơi ở thế này. Nước phổ biến nhất là Nf3 (63%). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+    "rows": 5,
+    "line": "1.e4 e5 2.Nf3"
+   },
+   "shot_rare": "screenshots/tc-8-1280-rare.png",
+   "days": [
+    "2026-12-01",
+    "2026-12-19"
+   ],
+   "inv1_unchanged": true
+  },
+  "streak": {
+   "first": "ĐÚNG RỒI · CHUỖI ĐÚNG 1 e4 là nước được chơi nhiều nhất (62% ván). Bàn cờ đi tiếp theo nước phổ biến nhất.",
+   "second": "ĐÚNG RỒI · CHUỖI ĐÚNG 2 e5 là nước được chơi nhiều nhất (42% ván). Bàn cờ đi tiếp theo nước phổ biến nhất."
+  }
+ },
+ "TC-9": {
+  "all": {
+   "explorer_rows": [
+    "e4",
+    "d4",
+    "c4"
+   ],
+   "explorer_note": "Nguồn: Lichess opening explorer, rating 1400–1999, blitz, rapid, cổ điển, lấy 12/2026.",
+   "explorer_line": "Chưa đi nước nào · 3.081.761.974 ván",
+   "shot_explorer": "screenshots/tc-9-1280-file-offline-explorer.png",
+   "coach_feedback": {
+    "label": "Tốt nhất",
+    "text": "Tốt trung tâm giành không gian cho các quân phía sau.",
+    "reply": "Cô đi h5."
+   },
+   "shot_coach": "screenshots/tc-9-1280-file-offline-coach.png",
+   "page_errors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "blocked_network": [
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js",
+    "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js"
+   ]
+  }
+ },
+ "TC-10": {
+  "all": {
+   "lesson_targets": 0,
+   "lesson_selected_class": "square dark selected",
+   "lesson_feedback": "GIỎI QUÁ! Xe đi dọc cột d qua hai ô trống rồi bắt tốt.",
+   "lesson_solved": true,
+   "shot_lesson": "screenshots/tc-10-390-lesson-solved.png",
+   "promo_heading": "Tốt tới đích",
+   "promo_dialog_options": [
+    "n",
+    "b",
+    "r",
+    "q"
+   ],
+   "shot_promo": "screenshots/tc-10-390-lesson-promotion-dialog.png",
+   "promo_a8": "a8, hậu trắng",
+   "promo_solved": true,
+   "topic_rating_before": null,
+   "topic_hint_marked": 0,
+   "topic_chip": "Rating 583 ▼17",
+   "topic_rating_after": 583,
+   "shot_topic": "screenshots/tc-10-1280-topic-hint.png",
+   "daily_title": "Puzzle hôm nay",
+   "shot_daily": "screenshots/tc-10-390-daily.png",
+   "v1_learn_heading": "Học |  | Chương 1 · 2/8 hoàn thành",
+   "v1_key_kept": "[\"learn-rook\", \"learn-bishop\"]",
+   "v2_profile_rating": "735",
+   "shot_profile": "screenshots/tc-10-390-profile-v2.png"
+  }
+ },
+ "console_errors": []
+}

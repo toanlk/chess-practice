@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-20261219-play-openings · Thêm Ván tập với huấn luyện viên và Khám phá khai cuộc</title>
+<link rel="stylesheet" href="../assets/ck-doc.css">
+<script type="application/json" id="ck-meta">
+{
+  "schema": "ck-task/1",
+  "key": "task-20261219-play-openings",
+  "title": "Thêm Ván tập với huấn luyện viên và Khám phá khai cuộc",
+  "type": "feature",
+  "lane": "standard",
+  "status": "done",
+  "source": "text",
+  "source_url": "text",
+  "created_at": "2026-12-19T18:14:35+07:00",
+  "updated_at": "2026-12-19T21:48:19+07:00",
+  "confirmed_by": "toanlk",
+  "confirmed_at": "2026-12-19T18:20:49+07:00",
+  "agent_hint": "cloud",
+  "verify": {
+    "rounds": 1,
+    "max_rounds": 2,
+    "result": "PASS",
+    "report": "task-20261219-play-openings/test-report.html"
+  },
+  "jira": {
+    "comment_id": null,
+    "transition": null
+  },
+  "confirmed_digest": "sha256:59c2779b05520aa7c8ae8d779f1cab92cf95cda7fe85b5e99819c50ad8e3a66b"
+}
+</script>
+</head>
+<body>
+<header class="ck-header">
+<p class="ck-eyebrow"><a href="text">text</a></p>
+<h1>task-20261219-play-openings · Thêm Ván tập với huấn luyện viên và Khám phá khai cuộc</h1>
+<div class="ck-status" data-ck-status></div>
+</header>
+<main class="ck-main">
+
+<section data-section="request">
+<h2>Yêu cầu</h2>
+<p>Người dùng (chat, 19/12/2026): <q>Bổ sung thêm 2 chức năng Play coach mira và Opening Explorer</q>.</p>
+<p>Kèm 1 ảnh tham chiếu màn Today (390px), lưu tại <code>docs/tasks/task-20261219-play-openings/design/1.webp</code>. Dưới nút “Start lesson” và thẻ “Daily puzzle” có hai thẻ mới:</p>
+<ul>
+<li><b>PRACTICE GAME · Play Coach Mira</b> — “She comments as you play. Takebacks allowed”: đánh một ván với huấn luyện viên, huấn luyện viên nhận xét trong lúc chơi, được đi lại.</li>
+<li><b>OPENINGS · PRO · Opening explorer</b> — “Win rates from 1.2M games · guess the move”: xem tỉ lệ thắng của từng nước khai cuộc lấy từ nhiều ván thật, và chế độ đoán nước.</li>
+<li>Thanh tab dưới cùng có 5 mục: Today, Learn, Puzzles, Play, Profile.</li>
+</ul>
+<p>Quyết định đã chốt trong chat (trả lời câu hỏi của agent):</p>
+<ul>
+<li>Số liệu khai cuộc: <b>gói sẵn cây khai cuộc</b> lấy một lần từ Lichess Opening Explorer, app vẫn chạy offline.</li>
+<li>Vị trí: <b>thẻ ở Hôm nay + tab thứ 5 “Chơi”</b> chứa cả hai chức năng; nhãn PRO chỉ trang trí, không khóa tính năng.</li>
+</ul>
+<div class="ck-shots">
+<figure><img src="task-20261219-play-openings/design/1.webp" alt="Ảnh tham chiếu: màn Today với thẻ Practice game và Opening explorer" loading="lazy" width="231"><figcaption>Ảnh tham chiếu — Today</figcaption></figure>
+</div>
+</section>
+
+<section data-section="analysis">
+<h2>Phân tích</h2>
+<h3>Bối cảnh &amp; mục tiêu</h3>
+<p>Kỳ Trạm hiện chỉ có bài học và puzzle: người học luôn giải một thế cờ có sẵn lời giải. Hai chức năng mới lấp hai khoảng trống: <b>chơi trọn một ván</b> có người hướng dẫn (áp dụng điều đã học trong thế cờ mở) và <b>học khai cuộc bằng số liệu</b> (nước nào được chơi nhiều, bên nào thắng nhiều hơn). Cả hai giữ triết lý hiện tại: tiếng Việt, không cần tài khoản, chạy từ file tĩnh.</p>
+
+<h3>Yêu cầu chức năng</h3>
+<p><b>Ván tập với huấn luyện viên</b> (đã chốt từ ảnh: nhận xét khi chơi, cho đi lại)</p>
+<ul>
+<li>Bắt đầu ván: chọn bên (Trắng / Đen / Ngẫu nhiên) và mức (Dễ / Vừa / Khó). Bàn cờ xoay theo bên người chơi; cầm Đen thì huấn luyện viên đi trước.</li>
+<li>Chỉ nhận nước hợp lệ (dùng lại cách chọn ô, ô sáng, hộp phong cấp hiện có). Máy đáp trong ≤ 2 giây ở mức Khó.</li>
+<li>Sau mỗi nước của người chơi, huấn luyện viên nhận xét: nhãn chất lượng (<i>Tốt nhất · Tốt · Thiếu chính xác · Sai lầm</i>) và một câu lý do (bỏ quân không ai giữ, bỏ lỡ nước bắt quân, nguyên tắc khai cuộc, chiếu, nhập thành…). Sau nước đáp, một câu nói ý đồ của nước đó.</li>
+<li>Đi lại: lùi về trước nước gần nhất của người chơi (kèm nước đáp), không giới hạn số lần, kể cả sau khi ván kết thúc.</li>
+<li>Kết thúc: chiếu hết, hết nước, hòa (50 nước, lặp 3 lần, thiếu quân) hoặc người chơi xin thua → thẻ kết quả, tóm tắt số nước theo từng nhãn, nút “Ván mới”.</li>
+<li><b>Giả định:</b> ván tập không đổi rating puzzle; một ván kết thúc tính là “đã luyện” cho chuỗi ngày và tuần này. Ván đang dở được giữ lại khi tải lại trang.</li>
+<li><b>Đã chốt (chat):</b> huấn luyện viên tên <b>Mia</b>, xưng “cô” (cô Mia).</li>
+</ul>
+<p><b>Khám phá khai cuộc</b> (đã chốt: dữ liệu gói sẵn từ Lichess, nhãn PRO trang trí)</p>
+<ul>
+<li>Ở mỗi thế: tên khai cuộc + mã ECO, chuỗi nước đã đi, tổng số ván, danh sách nước tiếp theo với số ván và thanh Trắng thắng / Hòa / Đen thắng (%).</li>
+<li>Đi tiếp bằng cách bấm một dòng hoặc đi trên bàn cờ; có nút lùi một nước, về thế đầu, lật bàn.</li>
+<li>Thế không có trong dữ liệu: báo “Thế này nằm ngoài dữ liệu khai cuộc” và vẫn cho lùi lại.</li>
+<li><b>Đoán nước:</b> bật chế độ đoán thì ẩn số liệu; người chơi đi một nước. Nước phổ biến nhất → đúng; nước khác có trong danh sách → báo thứ hạng và % ván; nước ngoài danh sách → “ít gặp”. Sau đó hiện số liệu, đếm chuỗi đoán đúng trong phiên.</li>
+<li>Số liệu là thật, ghi rõ nguồn, nhóm rating và ngày lấy. Không tự bịa con số; “1.2M games” trong ảnh được thay bằng tổng số ván thật của dữ liệu.</li>
+</ul>
+<p><b>Biên:</b> localStorage bị chặn → vẫn chơi được, chỉ không giữ ván dở; dữ liệu khai cuộc chưa sinh → màn khai cuộc báo thiếu dữ liệu, các màn khác không lỗi.</p>
+
+<h3>Hiện trạng hệ thống</h3>
+<ul>
+<li>Web app tĩnh, không build; script nạp tuần tự bằng <code>&lt;script defer&gt;</code> trong <code>index.html:10-20</code>. Tab bar 4 mục ở <code>index.html:24-30</code>, CSS lưới cố định <code>repeat(4, 1fr)</code> tại <code>src/style.css:50</code>.</li>
+<li>Router hash trong <code>src/main.js:52-80</code> (<code>resolve()</code>): mỗi route trả <code>{ tab, screen, kind }</code>; <code>render()</code> (<code>src/main.js:155-182</code>) chọn hàm view. Click toàn app đi qua một listener (<code>src/main.js:320</code>) và dừng khi <code>current</code> là null — màn mới cần listener riêng.</li>
+<li><code>Player.renderBoard(session)</code> (<code>src/player.js:98-125</code>) đã vẽ bàn cờ từ một đối tượng có <code>game</code>, <code>playerColor</code>, <code>selected</code>, <code>lastMove</code>; ô gợi ý đọc <code>session.exercise.moves</code> chỉ khi <code>hintLevel ≥ 2</code>. Tái dùng được cho ván tập và khám phá nếu cho phép truyền hướng bàn và ô đánh dấu.</li>
+<li>Hộp phong cấp <code>#promotion</code> (<code>index.html:34-38</code>) và xử lý trong <code>src/main.js:394-401</code> gắn với <code>current</code> của màn giải cờ.</li>
+<li><code>Store</code> (<code>src/store.js</code>) không có DOM, test được trong Node; <code>recordDay()</code> (<code>:107</code>) chưa export — chỉ được gọi qua <code>markSolved</code>/<code>ratePuzzle</code>.</li>
+<li>chess.js 1.4.0 (<code>vendor/chess.js</code>) cung cấp sinh nước, chiếu, hòa, SAN/FEN — đủ để viết một engine nhỏ, không cần Stockfish.</li>
+<li>Lichess Opening Explorer API (<code>explorer.lichess.ovh/lichess</code>) hiện trả <b>401</b> khi không có token (kiểm tra 19/12/2026) → script sinh dữ liệu cần token cá nhân Lichess (miễn phí).</li>
+<li>Test chạy bằng <code>node --test tests/*.test.js</code>, nạp script vào vm qua <code>tests/load.js</code>.</li>
+</ul>
+</section>
+
+<section data-section="solution">
+<h2>Giải pháp</h2>
+<h3>Thiết kế</h3>
+<p><b>Điều hướng.</b> Thêm tab thứ 5 <b>Chơi</b> (<code>#choi</code>, icon ♛) giữa Puzzles và Hồ sơ. Trang <code>#choi</code> có hai thẻ lớn giống ảnh; route con <code>#choi/huan-luyen</code> (ván tập) và <code>#choi/khai-cuoc</code> (khám phá). Màn Hôm nay thêm hai thẻ cùng kiểu dưới “Puzzle hôm nay”: <i>VÁN TẬP · Đánh với cô Mia</i> và <i>KHAI CUỘC · PRO · Khám phá khai cuộc</i>.</p>
+<p><b>Engine (<code>src/engine.js</code>, thuần, không DOM).</b> Alpha-beta trên chess.js với đánh giá vật chất + bảng điểm ô cho từng quân, sắp nước (bắt quân, phong cấp, chiếu trước), tìm tĩnh (quiescence) chỉ với nước bắt quân. Mức: Dễ = độ sâu 1 và chọn ngẫu nhiên trong các nước kém nước tốt nhất ≤ 150 điểm; Vừa = độ sâu 2; Khó = độ sâu 3. Có giới hạn số nút để luôn trả lời ≤ 2 giây. Hàm: <code>bestMove(fen, level, rng)</code>, <code>analyse(fen, depth)</code> → điểm từng nước.</p>
+<p><b>Huấn luyện viên (<code>src/coach.js</code>, thuần).</b> Phiên ván: <code>newGame({color, level})</code>, <code>play(game, move)</code>, <code>reply(game)</code>, <code>takeback(game)</code>, <code>status(game)</code>, <code>serialize/restore</code> (PGN + bên + mức). Nhận xét: so điểm nước người chơi với nước tốt nhất (độ sâu 2): mất &lt; 30 → Tốt nhất, &lt; 90 → Tốt, &lt; 200 → Thiếu chính xác, còn lại → Sai lầm. Lý do chọn theo thứ tự ưu tiên từ các kiểm tra cụ thể: chiếu hết / chiếu; bỏ quân không được bảo vệ; bỏ lỡ bắt quân treo; trao đổi; nhập thành; 10 nước đầu: ra quân nhẹ, chiếm trung tâm, đưa hậu ra sớm, đi một quân hai lần. Câu chữ tiếng Việt tự viết, có vài biến thể để không lặp. Engine chạy sau <code>setTimeout</code> ~350 ms để giao diện kịp vẽ nước của người chơi.</p>
+<p><b>Khám phá khai cuộc.</b></p>
+<ul>
+<li><code>tools/build-openings.js</code> (Node 20, chạy tay một lần, đọc <code>LICHESS_TOKEN</code> từ biến môi trường, không lưu token): duyệt BFS từ thế đầu trên <code>explorer.lichess.ovh/lichess</code> với ván <i>blitz, rapid, classical</i>, rating <i>1400–2000</i> (trình độ câu lạc bộ, hợp người học). Giữ nước có ≥ 3% số ván và ≥ 2.000 ván, tối đa 5 nước mỗi thế, sâu tối đa 12 nửa nước, tối đa ~1.200 thế; nghỉ 1,1 s giữa các lần gọi, gặp 429 thì chờ 60 s. Ghi <code>src/opening-data.js</code>: khóa là 4 trường đầu của FEN, giá trị <code>[trắng, hòa, đen, eco, tên, [[san, trắng, hòa, đen], …]]</code> cùng phần đầu ghi nguồn, tham số, ngày lấy. Ước tính ~150 KB, ~25 phút chạy.</li>
+<li><code>src/openings.js</code> (thuần): <code>lookup(fen)</code>, <code>children(fen)</code> có % đã làm tròn sao cho tổng 100, <code>name(history)</code> lấy tên gần nhất dọc chuỗi nước, <code>grade(fen, san)</code> → <code>{rank, share, verdict: 'best'|'listed'|'rare'}</code>.</li>
+</ul>
+<p><b>Hiển thị và điều khiển.</b> <code>src/views.js</code> thêm <code>play()</code>, <code>coachGame()</code>, <code>explorer()</code> và hai thẻ ở <code>today()</code>. Điều khiển sự kiện của hai màn mới đặt trong <code>src/play.js</code> (listener riêng trên <code>#app</code> theo <code>data-play-action</code>) để <code>main.js</code> chỉ thêm route và lời gọi render. Hộp phong cấp được tách thành hàm dùng chung nhận callback. <code>Player.renderBoard</code> nhận thêm <code>orientation</code> và <code>marked</code> tùy chọn, giá trị mặc định giữ nguyên hành vi cũ.</p>
+<p><b>Lưu trữ.</b> Ván dở lưu ở khóa riêng <code>ky-tram-game-v1</code>; tiến độ <code>ky-tram-progress-v2</code> giữ nguyên schema, chỉ thêm <code>Store.recordPractice(state, today)</code> (export <code>recordDay</code>) khi một ván kết thúc hoặc lần đoán đầu trong ngày. Xóa tiến độ trong Cài đặt cũng xóa ván dở.</p>
+<p><b>Đã cân nhắc:</b> Stockfish WASM — mạnh nhưng ~1–7 MB, cần Web Worker nên không chạy được khi mở <code>index.html</code> bằng <code>file://</code>; engine nhỏ tự viết đủ cho người mới (mức ~400–1000) và giải thích được. Gọi API Lichess trực tiếp — bị 401 nếu không có token, cần mạng; đã chọn gói sẵn.</p>
+
+<figure class="ck-diagram" id="dg-play">
+<svg viewBox="0 0 960 440" role="img" aria-labelledby="dg-play-t dg-play-d">
+  <title id="dg-play-t">Kiến trúc Ván tập và Khám phá khai cuộc</title>
+  <desc id="dg-play-d">Router main.js mở màn do play.js điều khiển; play.js dùng coach.js và engine.js cho ván tập, openings.js và opening-data.js cho khám phá; dữ liệu khai cuộc được sinh sẵn bằng script gọi Lichess.</desc>
+  <defs>
+    <marker id="dg-play-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10z"/></marker>
+    <marker id="dg-play-aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head write" d="M0,0 L10,5 L0,10z"/></marker>
+    <marker id="dg-play-as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head async" d="M0,0 L10,5 L0,10z"/></marker>
+  </defs>
+  <rect class="grp" x="20" y="16" width="690" height="408" rx="10"/>
+  <text class="grp-title" x="36" y="40">Trình duyệt</text><text class="grp-sub" x="130" y="40">index.html · file tĩnh, offline</text>
+
+  <rect class="node" x="40" y="56" width="300" height="64" rx="8"/>
+  <text class="t" x="56" y="82">main.js · router (sửa)</text><text class="s" x="56" y="104">#choi · #choi/huan-luyen · #choi/khai-cuoc</text>
+  <rect class="node" x="390" y="56" width="300" height="64" rx="8"/>
+  <text class="t" x="406" y="82">views.js (sửa)</text><text class="s" x="406" y="104">play · coachGame · explorer · thẻ Hôm nay</text>
+
+  <rect class="node new" x="40" y="156" width="300" height="64" rx="8"/>
+  <text class="t" x="56" y="182">play.js · điều khiển (mới)</text><text class="s" x="56" y="204">sự kiện bàn cờ, hẹn giờ máy đi</text>
+  <rect class="node" x="390" y="156" width="300" height="64" rx="8"/>
+  <text class="t" x="406" y="182">store.js (sửa)</text><text class="s" x="406" y="204">recordPractice · rating không đổi</text>
+
+  <rect class="node new" x="40" y="256" width="200" height="64" rx="8"/>
+  <text class="t" x="56" y="282">coach.js (mới)</text><text class="s" x="56" y="304">ván, đi lại, nhận xét</text>
+  <rect class="node new" x="265" y="256" width="200" height="64" rx="8"/>
+  <text class="t" x="281" y="282">engine.js (mới)</text><text class="s" x="281" y="304">alpha-beta · 3 mức</text>
+  <rect class="node new" x="490" y="256" width="200" height="64" rx="8"/>
+  <text class="t" x="506" y="282">openings.js (mới)</text><text class="s" x="506" y="304">tra cây, % thắng, chấm đoán</text>
+
+  <rect class="node ext" x="265" y="346" width="200" height="64" rx="8"/>
+  <text class="t" x="281" y="372">localStorage</text><text class="s" x="281" y="394">ky-tram-game-v1 (mới)</text>
+  <rect class="node new" x="490" y="346" width="200" height="64" rx="8"/>
+  <text class="t" x="506" y="372">opening-data.js (mới)</text><text class="s" x="506" y="394">sinh sẵn, ~1.200 thế</text>
+
+  <rect class="grp" x="730" y="16" width="210" height="408" rx="10"/>
+  <text class="grp-title" x="746" y="40">Lúc chuẩn bị dữ liệu</text>
+  <rect class="node ext" x="745" y="56" width="180" height="64" rx="8"/>
+  <text class="t" x="761" y="82">Lichess Explorer</text><text class="s" x="761" y="104">API, cần token</text>
+  <rect class="node new" x="745" y="156" width="180" height="84" rx="8"/>
+  <text class="t" x="761" y="182">build-openings.js</text><text class="s" x="761" y="204">Node 20, chạy tay</text><text class="s" x="761" y="224">BFS, nghỉ 1,1 s</text>
+
+  <path class="edge" d="M190,120 V156" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M340,88 H390" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M340,188 H390" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M140,220 V256" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M240,288 H265" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M300,220 V238 H590 V256" marker-end="url(#dg-play-a)"/>
+  <path class="edge" d="M590,320 V346" marker-end="url(#dg-play-a)"/>
+  <path class="edge write" d="M140,320 V378 H265" marker-end="url(#dg-play-aw)"/>
+  <path class="edge" d="M835,156 V120" marker-end="url(#dg-play-a)"/>
+  <path class="edge write" d="M835,240 V378 H690" marker-end="url(#dg-play-aw)"/>
+  <text class="edge-label" x="150" y="364">lưu ván dở</text>
+  <text class="edge-label" x="745" y="300">ghi file</text>
+  <text class="edge-label" x="842" y="142">GET</text>
+</svg>
+<ul class="ck-legend">
+  <li><span class="ln"></span>Gọi / đọc</li><li><span class="ln write"></span>Ghi dữ liệu</li>
+  <li><span class="bx new"></span>Thành phần mới</li><li><span class="bx ext"></span>Ngoài mã nguồn app</li>
+</ul>
+<figcaption>Đề xuất. Điểm tích hợp hiện có: <code>src/main.js:52</code> (resolve), <code>src/main.js:155</code> (render), <code>src/player.js:98</code> (renderBoard), <code>src/store.js:107</code> (recordDay).</figcaption>
+</figure>
+
+<h3>File / module</h3>
+<ul>
+<li><b>Mới:</b> <code>src/engine.js</code>, <code>src/coach.js</code>, <code>src/openings.js</code>, <code>src/play.js</code>, <code>src/opening-data.js</code> (sinh ra), <code>tools/build-openings.js</code>, <code>tests/engine.test.js</code>, <code>tests/coach.test.js</code>, <code>tests/openings.test.js</code>.</li>
+<li><b>Sửa:</b> <code>index.html</code> (tab Chơi, thứ tự script), <code>src/main.js</code> (route, render, hộp phong cấp dùng chung, xóa ván dở khi xóa tiến độ), <code>src/views.js</code>, <code>src/player.js</code> (<code>orientation</code>, <code>marked</code>), <code>src/store.js</code> (<code>recordPractice</code>), <code>src/style.css</code> (tab 5 cột, thẻ Hôm nay, màn ván tập, bảng khai cuộc), <code>tests/store.test.js</code>, <code>README.md</code> (chức năng mới, cách sinh dữ liệu, ghi nguồn Lichess).</li>
+</ul>
+<p>Thuộc lane standard: tính năng mới, &gt; 5 file, nhiều module, nhiều task phụ thuộc nhau.</p>
+
+<h3>Ngoài phạm vi · Rủi ro</h3>
+<ul>
+<li><b>Ngoài phạm vi:</b> gói trả phí / khóa PRO; đánh với người khác hoặc online; Stockfish; lưu lịch sử ván và xem lại ván cũ; đồng bộ tiến độ lên Firebase; giọng đọc cho nhận xét ván tập.</li>
+<li><b>Phụ thuộc:</b> T1 cần token Lichess cá nhân (lichess.org → Preferences → API access tokens, không cần quyền nào). Agent không tự tạo token: bạn đặt <code>LICHESS_TOKEN</code> trong terminal rồi chạy script, hoặc chạy script giúp. Chưa có dữ liệu thì các task khác vẫn làm được, chỉ AC-7/AC-8 bị chặn.</li>
+<li><b>Hiệu năng:</b> chess.js sinh nước chậm; độ sâu 3 trên điện thoại yếu có thể quá 2 s → giới hạn số nút và thời gian, trả nước tốt nhất tìm được.</li>
+<li><b>Nhận xét sai:</b> engine nông có thể gọi một nước là “Sai lầm” khi thực ra là thí quân hay → chỉ dùng câu mạnh khi mất ≥ 200 điểm và có lý do cụ thể (mất quân); test các tình huống mẫu.</li>
+<li><b>Điều hướng:</b> 5 tab trên 390px chật hơn → giảm cỡ chữ nhãn; kiểm tra lại thanh trên desktop.</li>
+<li><b>Hồi quy:</b> sửa <code>renderBoard</code> và hộp phong cấp chạm màn giải cờ hiện có → giữ mặc định, chạy lại test cũ và kiểm tra tay bài học/puzzle.</li>
+</ul>
+</section>
+
+<section data-section="invariants">
+<h2>Quy tắc không được phá</h2>
+<ul>
+<li data-invariant="INV-1">Ván tập và khám phá khai cuộc không thay đổi <code>rating</code>, <code>rated</code>, <code>firstTry</code>, <code>history</code> và <code>solved</code> trong tiến độ; rating chỉ đổi theo luật puzzle hiện có.</li>
+<li data-invariant="INV-2">Tiến độ đã lưu ở <code>ky-tram-progress-v2</code> (và chuyển đổi từ <code>v1</code>) vẫn nạp đúng; schema chỉ được đọc như cũ, ván dở nằm ở khóa riêng.</li>
+</ul>
+</section>
+
+<section data-section="acceptance">
+<h2>Tiêu chí kiểm tra</h2>
+<ul>
+<li data-ac="AC-1" data-status="pass">Tab bar có 5 mục Hôm nay · Học · Puzzles · Chơi · Hồ sơ ở 390px (dưới cùng) và 1280px (thanh trên), tab đang mở được đánh dấu. <code>#choi</code> hiện hai thẻ Ván tập và Khám phá khai cuộc; màn Hôm nay hiện thêm hai thẻ đó dưới Puzzle hôm nay, bấm vào mở đúng màn.</li>
+<li data-ac="AC-2" data-status="pass">Ở <code>#choi/huan-luyen</code> khi chưa có ván: chọn bên và mức rồi “Bắt đầu”. Chọn Đen → bàn cờ xoay (hàng 1 ở trên) và cô Mia đi nước đầu; chọn Trắng → người chơi đi trước.</li>
+<li data-ac="AC-3" data-status="pass">Khi chơi: nước không hợp lệ bị từ chối như màn giải cờ; sau mỗi nước hợp lệ, thẻ nhận xét hiện một nhãn (Tốt nhất / Tốt / Thiếu chính xác / Sai lầm) kèm lý do, rồi máy đáp trong ≤ 2 giây (mức Khó, 1280px) và có câu về nước đáp. Ví dụ: để hậu bị bắt miễn phí → nhãn “Sai lầm” và lý do nhắc quân bị bỏ.</li>
+<li data-ac="AC-4" data-status="pass">“Đi lại” đưa bàn cờ về đúng thế trước nước gần nhất của người chơi (FEN trùng), bị vô hiệu khi chưa có nước nào, và vẫn dùng được sau khi ván kết thúc.</li>
+<li data-ac="AC-5" data-status="pass">Ván kết thúc (chiếu hết, hết nước, hòa hoặc “Xin thua”) → thẻ kết quả ghi thắng/thua/hòa và lý do, số nước theo từng nhãn, nút “Ván mới”. Hôm nay được tính là đã luyện (chuỗi ngày / tuần này); rating và số puzzle đã giải không đổi (INV-1).</li>
+<li data-ac="AC-6" data-status="pass">Tải lại trang giữa ván → cùng thế cờ, cùng bên, cùng mức, cùng lượt đi. Cài đặt › Xóa tiến độ cũng xóa ván dở.</li>
+<li data-ac="AC-7" data-status="pass">Ở <code>#choi/khai-cuoc</code> thế đầu hiện tổng số ván, các nước tiếp theo xếp theo số ván, mỗi dòng có thanh Trắng/Hòa/Đen với % cộng đúng 100. Đi 1.e4 e5 2.Nf3 Nc6 3.Bb5 (bấm dòng hoặc đi trên bàn) → tên “Ruy Lopez” và mã ECO tương ứng; “Lùi” bỏ đúng một nước; thế ngoài dữ liệu hiện thông báo và vẫn lùi được.</li>
+<li data-ac="AC-8" data-status="pass">Bật “Đoán nước”: số liệu bị ẩn; đi nước phổ biến nhất → “Đúng”; đi nước khác trong danh sách → thứ hạng và % ván; đi nước ngoài danh sách → “Ít gặp”. Sau mỗi lần đoán số liệu hiện ra và chuỗi đoán đúng cập nhật.</li>
+<li data-ac="AC-9" data-status="pass"><code>src/opening-data.js</code> được sinh bằng <code>tools/build-openings.js</code> từ Lichess, đầu file ghi nguồn, nhóm rating, loại ván, ngày lấy; màn khai cuộc ghi nguồn ngắn gọn; README ghi cách sinh lại và giấy phép. Mở <code>index.html</code> bằng <code>file://</code> không có mạng vẫn dùng được cả hai chức năng.</li>
+<li data-ac="AC-10" data-status="pass">Không hồi quy: <code>node --test tests/*.test.js</code> pass; bài học, puzzle chủ đề, puzzle hôm nay (chọn ô, gợi ý, phong cấp), Hồ sơ và rating hoạt động như trước; tiến độ v2/v1 nạp như cũ (INV-2).</li>
+<li data-ac="AC-11" data-status="pass">Test đơn vị mới pass: engine tìm được chiếu hết 1 nước và bắt hậu treo, không bao giờ trả nước bất hợp lệ; nhận xét phân loại đúng các thế mẫu; đi lại khôi phục FEN; <code>openings.grade</code> trả đúng best/listed/rare; <code>Store.recordPractice</code> không chạm rating.</li>
+</ul>
+</section>
+
+<section data-section="tasks">
+<h2>Task</h2>
+<ol>
+<li data-task="T1" data-satisfies="AC-9" data-done="true">Viết <code>tools/build-openings.js</code> (token từ <code>LICHESS_TOKEN</code>, BFS có giới hạn, nghỉ giữa lần gọi, xử lý 429) và sinh <code>src/opening-data.js</code> với phần đầu ghi nguồn. Cần token của bạn để chạy.</li>
+<li data-task="T2" data-satisfies="AC-3 AC-11" data-done="true"><code>src/engine.js</code>: đánh giá, alpha-beta, quiescence, 3 mức, giới hạn nút/thời gian; <code>tests/engine.test.js</code> (chiếu hết 1 nước, bắt hậu treo, luôn hợp lệ, thời gian).</li>
+<li data-task="T3" data-satisfies="AC-2 AC-3 AC-4 AC-5 AC-6 AC-11" data-done="true"><code>src/coach.js</code>: phiên ván, đi lại, trạng thái kết thúc, tóm tắt nhãn, serialize/restore, phân loại nước và câu nhận xét; <code>tests/coach.test.js</code> (phân loại thế mẫu, đi lại, kết thúc, khôi phục).</li>
+<li data-task="T4" data-satisfies="AC-7 AC-8 AC-11" data-done="true"><code>src/openings.js</code>: tra thế, % làm tròn tổng 100, tên khai cuộc, chấm đoán; <code>tests/openings.test.js</code> dùng dữ liệu nhỏ dựng trong test.</li>
+<li data-task="T5" data-satisfies="AC-5 AC-10 AC-11" data-done="true"><code>Store.recordPractice</code> + test không đổi rating; <code>Player.renderBoard</code> nhận <code>orientation</code>/<code>marked</code> với mặc định cũ; tách hộp phong cấp dùng chung; chạy lại test cũ.</li>
+<li data-task="T6" data-satisfies="AC-1 AC-2 AC-3 AC-5 AC-7 AC-8" data-done="true">Giao diện: tab Chơi trong <code>index.html</code>, <code>Views.play/coachGame/explorer</code>, hai thẻ ở Hôm nay, CSS 390px và 1280px theo mockup.</li>
+<li data-task="T7" data-satisfies="AC-1 AC-2 AC-3 AC-4 AC-5 AC-6 AC-7 AC-8" data-done="true">Route <code>#choi</code>, <code>#choi/huan-luyen</code>, <code>#choi/khai-cuoc</code> trong <code>main.js</code>; <code>src/play.js</code> điều khiển sự kiện, hẹn giờ máy đi, lưu/khôi phục <code>ky-tram-game-v1</code>, xóa khi xóa tiến độ.</li>
+<li data-task="T8" data-satisfies="AC-9 AC-10" data-done="true">Cập nhật README (chức năng, sinh dữ liệu, ghi nguồn); chạy toàn bộ test và kiểm tra tay hồi quy màn giải cờ ở 390px.</li>
+</ol>
+</section>
+
+<section data-section="visual-spec">
+<h2>Visual spec (mockup đề xuất)</h2>
+<p>Mockup đề xuất với dữ liệu mẫu (số ván, % chỉ minh họa — số thật lấy từ dữ liệu sinh ra); nút và link chỉ minh họa. Màu, font và thẻ theo giao diện Kỳ Trạm hiện tại và ảnh tham chiếu.</p>
+<style>
+.kt{--bg:#FAF8F2;--ink:#1E2240;--mut:#5D6078;--ln:#ECE8DC;--blue:#2F86DE;--green:#43BF78;--peach:#FCD9A9;--mint:#BDEBCF;font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:18px 16px 0;position:relative;min-height:600px;display:flex;flex-direction:column;font-size:14px}
+.kt-body{flex:1}
+.kt .eyebrow{color:var(--mut);font-weight:700;font-size:13px}
+.kt .cap{color:var(--mut);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.kt h3{font-size:24px;line-height:1.1;margin:4px 0 10px;font-weight:800}
+.kt .card{background:#fff;border:2px solid var(--ln);border-radius:22px;padding:14px;margin-top:10px}
+.kt .feat{display:flex;align-items:center;gap:12px}
+.kt .feat .tile{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none;background:var(--mint)}
+.kt .feat .tile.p{background:var(--peach)}.kt .feat .tile.s{background:#E3E8EF}
+.kt .feat b{display:block;font-size:19px;font-weight:600;margin:2px 0}.kt .feat small{color:var(--mut);font-size:12.5px}
+.kt .feat .go{margin-left:auto;color:var(--mut);font-size:20px}
+.kt .pro{border:2px solid var(--green);color:#22804C;border-radius:99px;padding:0 7px;font-size:11px;margin-left:6px;letter-spacing:.04em}
+.kt .tabs{display:flex;justify-content:space-around;border-top:1px solid var(--ln);background:#fff;margin:14px -16px 0;padding:8px 0 12px}
+.kt .tabs span{display:grid;justify-items:center;font-size:10.5px;font-weight:700;color:#9A9BA6}.kt .tabs span i{font-style:normal;font-size:21px}
+.kt .tabs .on{color:var(--ink)}
+.kt .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kt .round{width:36px;height:36px;border-radius:50%;border:2px solid var(--ln);background:#fff;display:grid;place-items:center;flex:none}
+.kt .chip{border:2px solid var(--ln);background:#fff;border-radius:99px;padding:5px 11px;font-weight:800;font-size:12px;color:var(--mut)}
+.kt .bd{display:grid;grid-template-columns:repeat(8,1fr);border:5px solid var(--ink);border-radius:14px;overflow:hidden;aspect-ratio:1;margin:10px 0}
+.kt .bd i{background:#EFE8D2;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1}.kt .bd i.d{background:#86A586}.kt .bd i.r{background:#EED989}
+.kt .bd i.w{color:#fff;text-shadow:0 0 1px #1E2240,0 0 1px #1E2240,0 0 1px #1E2240}
+.kt .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.kt .btn{background:#fff;border:2px solid var(--ln);border-bottom-width:5px;border-radius:16px;padding:10px 6px;text-align:center;font-weight:800;font-size:13px}
+.kt .btn.cta{background:var(--green);border-color:#35A565;color:#fff}
+.kt .btn.off{color:#B9BAC2}
+.kt .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 14px}
+.kt .seg span{border:2px solid var(--ln);border-radius:14px;padding:10px 4px;text-align:center;font-weight:800;background:#fff}
+.kt .seg .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kt .say{display:flex;gap:10px;align-items:flex-start}
+.kt .ava{width:40px;height:40px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-size:22px;flex:none}
+.kt .tag{display:inline-block;border-radius:99px;padding:1px 9px;font-weight:800;font-size:12px}
+.kt .tag.best{background:#DDF5E6;color:#22804C}.kt .tag.bad{background:#FBE0DD;color:#B03A2E}.kt .tag.warn{background:#FFF0DF;color:#B4622A}
+.kt .mv{display:grid;grid-template-columns:44px 58px 1fr;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}
+.kt .mv b{font-size:15px}.kt .mv small{color:var(--mut);text-align:right}
+.kt .wdb{display:flex;height:16px;border-radius:6px;overflow:hidden;font-size:10px;font-weight:800;line-height:16px}
+.kt .wdb .w{background:#fff;border:1px solid #CFCBBE;color:#1E2240;text-align:left;padding-left:3px}.kt .wdb .d{background:#B9BAC2;color:#fff;text-align:center}.kt .wdb .b{background:#2E3152;color:#fff;text-align:right;padding-right:3px}
+.kt .line{color:var(--mut);font-weight:700;font-size:12.5px;margin-top:2px}
+.kt .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+.kt .sum div{border:2px solid var(--ln);border-radius:12px;padding:6px 2px;font-size:11px;color:var(--mut);font-weight:700}.kt .sum b{display:block;font-size:18px;color:var(--ink)}
+.kt .switch{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;color:var(--mut)}
+.kt .switch i{width:34px;height:20px;border-radius:99px;background:#D9D5C8;position:relative}.kt .switch i::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px}
+.kt .switch.on i{background:var(--green)}.kt .switch.on i::after{left:16px}
+.kt .hidden-row{height:14px;border-radius:6px;background:repeating-linear-gradient(90deg,#ECE8DC 0 8px,#F4F1E8 8px 16px)}
+</style>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="hom-nay" data-test="AC-1">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="eyebrow">Thứ Bảy, 19 tháng 12</div>
+  <h3>Chào bạn</h3>
+  <div class="card"><div class="cap">Puzzle hôm nay</div>
+    <div class="feat"><span class="tile">♛</span><span><b>Chiếu hết ngay</b><small>Độ khó 715</small></span><span class="go">›</span></div></div>
+  <div class="card"><div class="feat"><span class="tile p">♞</span><span><span class="cap">Ván tập</span><b>Đánh với cô Mia</b><small>Cô nhận xét từng nước. Được đi lại.</small></span><span class="go">›</span></div></div>
+  <div class="card"><div class="feat"><span class="tile s">♝</span><span><span class="cap">Khai cuộc<span class="pro">PRO</span></span><b>Khám phá khai cuộc</b><small>Tỉ lệ thắng từ 2,4 triệu ván · đoán nước</small></span><span class="go">›</span></div></div>
+</div>
+<div class="tabs"><span class="on"><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Hôm nay — hai thẻ mới dưới Puzzle hôm nay, tab bar 5 mục, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="choi" data-test="AC-6">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <h3>Chơi</h3>
+  <p class="line">Áp dụng điều đã học vào ván thật.</p>
+  <div class="card"><div class="feat"><span class="tile p">♞</span><span><span class="cap">Ván tập</span><b>Đánh với cô Mia</b><small>Ván dở · nước 14 · Vừa</small></span><span class="go">›</span></div></div>
+  <div class="card"><div class="feat"><span class="tile s">♝</span><span><span class="cap">Khai cuộc<span class="pro">PRO</span></span><b>Khám phá khai cuộc</b><small>Lichess 1400–2000 · blitz, rapid, cổ điển</small></span><span class="go">›</span></div></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Tab Chơi (<code>#choi</code>) — thẻ ván tập hiện ván dở khi có, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="van-moi" data-test="AC-2">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Ván tập</b><span style="width:36px"></span></div>
+  <div class="card"><div class="say"><span class="ava">♛</span><p>Chào bạn, cô là Mia. Mình đánh một ván nhé — đi sai cứ bấm “Đi lại”, cô sẽ giải thích.</p></div></div>
+  <p class="cap" style="margin-top:16px">Bạn cầm quân</p>
+  <div class="seg"><span class="on">♔ Trắng</span><span>♚ Đen</span><span>Ngẫu nhiên</span></div>
+  <p class="cap">Mức của cô Mia</p>
+  <div class="seg"><span>Dễ</span><span class="on">Vừa</span><span>Khó</span></div>
+  <p class="line">Vừa: tính trước 2 nước, hợp với người đã học xong chương 2.</p>
+  <div class="btn cta" style="margin-top:16px">Bắt đầu</div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Ván mới — chọn bên và mức, 390px.</figcaption>
+</figure>
+</div>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="dang-choi" data-test="AC-3">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Ván tập · Vừa</b><span class="chip">Nước 6</span></div>
+  <div class="bd"><i>♜</i><i class="d"></i><i>♝</i><i class="d">♛</i><i>♚</i><i class="d"></i><i></i><i class="d">♜</i><i class="d">♟</i><i>♟</i><i class="d">♟</i><i>♟</i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i><i></i><i class="d"></i><i>♞</i><i class="d"></i><i></i><i class="d r">♞</i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d r">♝</i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i class="w">♝</i><i class="d"></i><i class="w">♟</i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i class="w">♟</i><i class="d"></i><i class="w">♞</i><i class="d"></i><i></i><i class="w">♟</i><i class="d w">♟</i><i class="w">♟</i><i class="d"></i><i></i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i class="d w">♜</i><i class="w">♞</i><i class="d w">♝</i><i class="w">♛</i><i class="d w">♚</i><i></i><i class="d"></i><i class="w">♜</i></div>
+  <div class="card" style="margin-top:0"><div class="say"><span class="ava">♛</span><div>
+    <span class="tag best">Tốt</span>
+    <p style="margin:6px 0 4px">d3 giữ chắc tốt e4 và mở đường cho tượng c1. Nước mạnh nhất là nhập thành ngay.</p>
+    <p class="line">Cô đi Mf6: cô cũng ra quân và nhắm vào e4.</p></div></div></div>
+  <div class="btns"><span class="btn">Đi lại</span><span class="btn">Gợi ý</span><span class="btn">Xin thua</span></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Đang chơi — nhận xét nước của bạn và nước đáp, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="sai-lam" data-test="AC-4">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Ván tập · Vừa</b><span class="chip">Nước 9</span></div>
+  <div class="bd"><i>♜</i><i class="d"></i><i>♝</i><i class="d"></i><i>♚</i><i class="d"></i><i></i><i class="d">♜</i><i class="d">♟</i><i>♟</i><i class="d">♟</i><i>♟</i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i><i></i><i class="d"></i><i>♞</i><i class="d"></i><i></i><i class="d">♞</i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d">♝</i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i class="w">♝</i><i class="d"></i><i class="w">♟</i><i class="d"></i><i></i><i class="d r">♛</i><i class="d"></i><i></i><i class="d"></i><i class="w">♟</i><i class="d"></i><i class="w">♞</i><i class="d"></i><i></i><i class="w">♟</i><i class="d w">♟</i><i class="w">♟</i><i class="d r w">♛</i><i></i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i class="d w">♜</i><i class="w">♞</i><i class="d"></i><i></i><i class="d w">♚</i><i></i><i class="d"></i><i class="w">♜</i></div>
+  <div class="card" style="margin-top:0;border-color:#F3C3BD;background:#FFF7F6"><div class="say"><span class="ava">♛</span><div>
+    <span class="tag bad">Sai lầm</span>
+    <p style="margin:6px 0 4px">Hậu d2 bỏ trống f2 và tốt h2. Cô vừa đưa hậu sang h4 — bạn sẽ mất tốt.</p>
+    <p class="line">Bấm “Đi lại” để thử nhập thành thay vì Hd2.</p></div></div></div>
+  <div class="btns"><span class="btn">Đi lại</span><span class="btn">Gợi ý</span><span class="btn">Xin thua</span></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Sai lầm — nhãn đỏ, lý do cụ thể, mời đi lại, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="ket-thuc" data-test="AC-5">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><b>Ván tập · Vừa</b><span class="chip">Nước 31</span></div>
+  <div class="bd"><i></i><i class="d"></i><i></i><i class="d r w">♜</i><i></i><i class="d"></i><i>♚</i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i class="d"></i><i></i><i class="d"></i><i class="r"></i><i class="d"></i><i></i><i class="d w">♚</i><i></i></div>
+  <div class="card" style="margin-top:0;border-color:#BDE7CD;background:#F1FBF5">
+    <p class="cap">Kết thúc · Chiếu hết</p>
+    <p style="font-size:20px;font-weight:800;margin:2px 0">Bạn thắng! 🎉</p>
+    <p class="line">Xe d8 chiếu hết hàng cuối. Bạn đã đi lại 2 lần.</p>
+    <div class="sum"><div><b>9</b>Tốt nhất</div><div><b>15</b>Tốt</div><div><b>5</b>Thiếu c.xác</div><div><b>2</b>Sai lầm</div></div>
+  </div>
+  <div class="btns" style="grid-template-columns:1fr 1fr"><span class="btn">Đi lại</span><span class="btn cta">Ván mới</span></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Kết thúc ván — kết quả, tóm tắt nhãn, Ván mới, 390px.</figcaption>
+</figure>
+</div>
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="khai-cuoc" data-test="AC-7">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><span style="flex:1"><span class="cap">C60 · Khai cuộc</span><b style="display:block;font-size:17px">Ruy Lopez</b></span><span class="switch"><i></i>Đoán</span></div>
+  <p class="line">1.e4 e5 2.Nf3 Nc6 3.Bb5 · 412.380 ván</p>
+  <div class="bd"><i>♜</i><i class="d"></i><i>♝</i><i class="d">♛</i><i>♚</i><i class="d">♝</i><i>♞</i><i class="d">♜</i><i class="d">♟</i><i>♟</i><i class="d">♟</i><i>♟</i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i><i></i><i class="d"></i><i>♞</i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i class="r w">♝</i><i class="d"></i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="w">♟</i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="w">♞</i><i class="d"></i><i></i><i class="w">♟</i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i></i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i class="d w">♜</i><i class="w">♞</i><i class="d w">♝</i><i class="w">♛</i><i class="d w">♚</i><i class="r"></i><i class="d"></i><i class="w">♜</i></div>
+  <div class="mv" style="border-top:0;color:var(--mut);font-size:11px;font-weight:800"><span>NƯỚC</span><span>VÁN</span><span>TRẮNG · HÒA · ĐEN</span></div>
+  <div class="mv"><b>a6</b><small>198k</small><div class="wdb"><span class="w" style="width:49%">49%</span><span class="d" style="width:6%"></span><span class="b" style="width:45%">45%</span></div></div>
+  <div class="mv"><b>Nf6</b><small>96k</small><div class="wdb"><span class="w" style="width:50%">50%</span><span class="d" style="width:5%"></span><span class="b" style="width:45%">45%</span></div></div>
+  <div class="mv"><b>Bc5</b><small>41k</small><div class="wdb"><span class="w" style="width:52%">52%</span><span class="d" style="width:5%"></span><span class="b" style="width:43%">43%</span></div></div>
+  <div class="mv"><b>d6</b><small>30k</small><div class="wdb"><span class="w" style="width:55%">55%</span><span class="d" style="width:4%"></span><span class="b" style="width:41%">41%</span></div></div>
+  <div class="btns"><span class="btn">⟲ Về đầu</span><span class="btn">← Lùi</span><span class="btn">⇅ Lật</span></div>
+  <p class="line" style="font-size:11px;margin-top:8px">Nguồn: Lichess, rating 1400–2000, lấy 12/2026.</p>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Khám phá khai cuộc — tên, ECO, chuỗi nước, bảng nước tiếp theo, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="doan-nuoc" data-test="AC-8">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><span style="flex:1"><span class="cap">C50 · Khai cuộc</span><b style="display:block;font-size:17px">Italian Game</b></span><span class="switch on"><i></i>Đoán</span></div>
+  <p class="line">1.e4 e5 2.Nf3 Nc6 · Trắng đi — đoán nước phổ biến nhất</p>
+  <div class="bd"><i>♜</i><i class="d"></i><i>♝</i><i class="d">♛</i><i>♚</i><i class="d">♝</i><i>♞</i><i class="d">♜</i><i class="d">♟</i><i>♟</i><i class="d">♟</i><i>♟</i><i class="d"></i><i>♟</i><i class="d">♟</i><i>♟</i><i></i><i class="d"></i><i>♞</i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d">♟</i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i class="r w">♝</i><i class="d"></i><i class="w">♟</i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="w">♞</i><i class="d"></i><i></i><i class="w">♟</i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i></i><i class="d w">♟</i><i class="w">♟</i><i class="d w">♟</i><i class="d w">♜</i><i class="w">♞</i><i class="d w">♝</i><i class="w">♛</i><i class="d w">♚</i><i class="r"></i><i class="d"></i><i class="w">♜</i></div>
+  <div class="card" style="margin-top:0;border-color:#FCD9A9;background:#FFF8EE">
+    <p class="cap">Gần đúng · chuỗi 3 → 0</p>
+    <p style="margin:2px 0">Bc4 là nước phổ biến <b>thứ 2</b> (31% ván). Phổ biến nhất là <b>Bb5</b> (44%).</p>
+  </div>
+  <div class="mv"><b>Bb5</b><small>412k</small><div class="wdb"><span class="w" style="width:51%">51%</span><span class="d" style="width:5%"></span><span class="b" style="width:44%">44%</span></div></div>
+  <div class="mv"><b>Bc4</b><small>290k</small><div class="wdb"><span class="w" style="width:50%">50%</span><span class="d" style="width:4%"></span><span class="b" style="width:46%">46%</span></div></div>
+  <div class="btns" style="grid-template-columns:1fr 1fr"><span class="btn">← Lùi</span><span class="btn cta">Đoán tiếp</span></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Đoán nước — trả lời “listed”: thứ hạng và %, số liệu hiện sau khi đoán, 390px.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="ngoai-du-lieu" data-test="AC-7">
+<div class="ck-mock-phone"><div class="kt"><div class="kt-body">
+  <div class="top"><span class="round">←</span><span style="flex:1"><span class="cap">B01 · Khai cuộc</span><b style="display:block;font-size:17px">Scandinavian Defense</b></span><span class="switch"><i></i>Đoán</span></div>
+  <p class="line">1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd5-h5 …</p>
+  <div class="card" style="text-align:center;padding:26px 14px">
+    <p style="font-size:26px">♝</p>
+    <p style="font-weight:800;margin:6px 0">Thế này nằm ngoài dữ liệu khai cuộc</p>
+    <p class="line">Dữ liệu gồm các nhánh chơi nhiều nhất tới nước 6. Lùi lại để xem tiếp.</p>
+  </div>
+  <div class="btns"><span class="btn">⟲ Về đầu</span><span class="btn">← Lùi</span><span class="btn">⇅ Lật</span></div>
+  <p class="cap" style="margin-top:18px">Khi đoán nước ngoài danh sách</p>
+  <div class="card" style="margin-top:4px"><span class="tag warn">Ít gặp</span><p style="margin:6px 0 0">h3 ít khi được chơi ở thế này. Nước phổ biến nhất là Nf3 (52%).</p></div>
+</div>
+<div class="tabs"><span><i>♚</i>Hôm nay</span><span><i>♞</i>Học</span><span><i>♝</i>Puzzles</span><span class="on"><i>♛</i>Chơi</span><span><i>☺</i>Hồ sơ</span></div>
+</div></div>
+<figcaption>Ngoài dữ liệu và đoán “Ít gặp”, 390px.</figcaption>
+</figure>
+</div>
+
+
+<div class="ck-mock-states">
+<figure class="ck-mock" data-spec-id="build-openings" data-test="AC-9">
+<div class="ck-term"><div class="ck-term-bar"><i></i><i></i><i></i><span>zsh — build-openings</span></div>
+<pre><span class="p">chess-practice ❯</span> <span class="c">LICHESS_TOKEN=… node tools/build-openings.js</span>
+<span class="d">Lichess explorer · blitz,rapid,classical · rating 1400–2000</span>
+[  1/1200] start            2.410.552 ván
+[ 37/1200] e4 e5 Nf3 Nc6    412.380 ván  C44
+<span class="w">429 Too Many Requests — chờ 60 s rồi thử lại</span>
+…
+<span class="ok">✓ Ghi src/opening-data.js</span> (1.184 thế, 148 KB)
+<span class="p">chess-practice ❯</span> <span class="c">node tools/build-openings.js</span>
+<span class="e">✗ Thiếu LICHESS_TOKEN.</span> Tạo token tại lichess.org/account/oauth/token
+   (không cần quyền nào) rồi chạy lại. <span class="d">exit 1</span></pre></div>
+<figcaption>Sinh dữ liệu khai cuộc — thành công và thiếu token.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="tests-new" data-test="AC-11">
+<div class="ck-term"><div class="ck-term-bar"><i></i><i></i><i></i><span>zsh — node --test</span></div>
+<pre><span class="p">❯</span> <span class="c">node --test tests/engine.test.js tests/coach.test.js tests/openings.test.js</span>
+<span class="ok">✔</span> engine finds mate in one
+<span class="ok">✔</span> engine wins a hanging queen
+<span class="ok">✔</span> engine only returns legal moves (200 random positions)
+<span class="ok">✔</span> coach labels a dropped queen as a mistake
+<span class="ok">✔</span> takeback restores the position before the player move
+<span class="ok">✔</span> openings.grade returns best, listed and rare
+<span class="ok">✔</span> recordPractice keeps rating and solved untouched
+<span class="d">ℹ pass 7 · fail 0</span></pre></div>
+<figcaption>Test đơn vị mới.</figcaption>
+</figure>
+
+<figure class="ck-mock" data-spec-id="tests-all" data-test="AC-10">
+<div class="ck-term"><div class="ck-term-bar"><i></i><i></i><i></i><span>zsh — node --test</span></div>
+<pre><span class="p">❯</span> <span class="c">node --test tests/*.test.js</span>
+<span class="ok">✔</span> the stored solution is accepted
+<span class="ok">✔</span> any checkmate counts when the solution ends in mate
+<span class="ok">✔</span> version 1 progress is migrated
+<span class="d">…</span>
+<span class="d">ℹ tests 0 fail · test cũ giữ nguyên, không sửa kỳ vọng</span></pre></div>
+<figcaption>Hồi quy — toàn bộ test cũ và mới pass.</figcaption>
+</figure>
+</div>
+
+<figure class="ck-mock" data-spec-id="desktop-coach" data-test="AC-1">
+<div style="background:#FAF8F2;font-family:ui-rounded,system-ui,sans-serif;color:#1E2240;border:1px solid #ECE8DC;border-radius:10px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:18px;padding:12px 20px;background:#fff;border-bottom:1px solid #ECE8DC;font-weight:800"><b>♞ Kỳ Trạm</b><span style="flex:1"></span><span style="color:#9A9BA6">Hôm nay</span><span style="color:#9A9BA6">Học</span><span style="color:#9A9BA6">Puzzles</span><span style="border-bottom:3px solid #1E2240">Chơi</span><span style="color:#9A9BA6">Hồ sơ</span></div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:22px;padding:20px">
+    <div style="aspect-ratio:1;max-width:440px;border:6px solid #1E2240;border-radius:16px;background:repeating-conic-gradient(#86A586 0 25%,#EFE8D2 0 50%) 0 0/25% 25%"></div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>← Ván tập · Khó</b><span style="border:2px solid #ECE8DC;border-radius:99px;padding:5px 11px;font-weight:800;color:#5D6078">Nước 12</span></div>
+      <div style="background:#fff;border:2px solid #ECE8DC;border-radius:20px;padding:14px;margin-top:14px"><span style="background:#DDF5E6;color:#22804C;border-radius:99px;padding:1px 9px;font-weight:800;font-size:12px">Tốt nhất</span><p style="margin:8px 0 4px">Nhập thành đưa vua vào chỗ an toàn và nối hai xe.</p><p style="color:#5D6078;font-size:13px;font-weight:700">Cô đi c6: chuẩn bị đẩy d5 giành trung tâm.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-weight:800;text-align:center"><span style="border:2px solid #ECE8DC;border-bottom-width:5px;border-radius:14px;padding:10px;background:#fff">Đi lại</span><span style="border:2px solid #ECE8DC;border-bottom-width:5px;border-radius:14px;padding:10px;background:#fff">Gợi ý</span><span style="border:2px solid #ECE8DC;border-bottom-width:5px;border-radius:14px;padding:10px;background:#fff">Xin thua</span></div>
+    </div>
+  </div>
+</div>
+<figcaption>Desktop 1280px — tab Chơi ở thanh trên, bàn cờ trái, nhận xét phải (cùng bố cục với màn giải cờ hiện có).</figcaption>
+</figure>
+</section>
+
+<section data-section="changes">
+<h2>Thay đổi</h2>
+<ul>
+<li><b>Mới:</b> <code>src/engine.js</code> (alpha-beta + quiescence trên API nội bộ chess.js, 3 mức, giới hạn thời gian/nút), <code>src/coach.js</code> (ván, nhận xét, đi lại, xin thua, kết quả, lưu/khôi phục), <code>src/openings.js</code> (tra thế, % tổng 100, tên, chấm đoán), <code>src/play.js</code> (điều khiển hai màn, hẹn giờ máy đi, khóa <code>ky-tram-game-v1</code>), <code>tools/build-openings.js</code>, <code>tests/engine.test.js</code>, <code>tests/coach.test.js</code>, <code>tests/openings.test.js</code>.</li>
+<li><b>Sửa:</b> <code>index.html</code> (tab Chơi, script mới, câu xóa tiến độ), <code>src/main.js</code> (3 route, render, <code>askPromotion</code> dùng chung, <code>Play.init</code>, xóa ván dở khi xóa tiến độ), <code>src/views.js</code> (<code>play</code>, <code>coachSetup</code>, <code>coachGame</code>, <code>explorer</code>, thẻ Hôm nay), <code>src/player.js</code> (<code>renderBoard(session, {orientation, marked})</code>, mặc định như cũ), <code>src/store.js</code> (<code>recordPractice</code>), <code>src/style.css</code> (tab 5 cột, màn mới), <code>tests/store.test.js</code>, <code>README.md</code>.</li>
+<li><b>Lệch nhỏ so với mockup:</b> khi đoán nước, bàn cờ luôn đi tiếp theo nước phổ biến nhất (không phải nước đã đoán) để người học đi theo nhánh chính; “Xin thua” có bước xác nhận; “Đi lại” sau khi xin thua chỉ rút lại việc xin thua.</li>
+<li><b>Dữ liệu (T1):</b> <code>src/opening-data.js</code> do người dùng chạy <code>tools/build-openings.js</code> sinh ra ngày 19/12/2026: 1.200 thế, <code>partial: false</code>, ~3,08 tỉ ván ở thế đầu. Thêm đơn vị “tỉ” cho số ván trong <code>src/views.js</code>.</li>
+<li><b>Không thuộc task này:</b> câu thoại giọng đọc bài học trong <code>src/main.js</code> (<code>lessonMoveLines</code>, <code>speakLessonFeedback</code>) đổi trong lúc làm, không do agent sửa; giữ nguyên.</li>
+</ul>
+</section>
+
+<section data-section="verification">
+<h2>Kết quả kiểm tra</h2>
+<p><b>Vòng 1 (19/12/2026) — PASS.</b> Kiểm tra độc lập (verify-task-20261219-play-openings-r1) trên mã task:task-20261219-play-openings@5b56b6c+b52d111f. AC-1…AC-11 đều pass; INV-1 (rating, rated, firstTry, history, solved không đổi sau chiếu hết, xin thua, hòa pat và đoán nước) và INV-2 (tiến độ v1/v2 nạp như cũ) đều đạt. <code>node --test tests/*.test.js</code>: 36/36 pass. Chạy trình duyệt ở 390px và 1280px: máy ở mức Khó đáp trong 455–729 ms. Bỏ hậu ở 1.e4 d5 2.Qg4 cho nhãn “Sai lầm” kèm câu “Hậu ở g4 không được bảo vệ”. Đi lại trả về đúng FEN, kể cả sau khi chiếu hết. Tải lại trang giữ nguyên ván; Xóa tiến độ xóa luôn ván dở. Sau 3.Bb5, màn khai cuộc hiện Ruy Lopez C60, các tỉ lệ % cộng đủ 100. Chế độ đoán trả đúng kết quả best, listed và rare, chuỗi đoán đúng tăng từ 1 lên 2. Mở bằng file:// khi offline, cả hai chức năng đều dùng được. So ảnh với baseline: bài học và puzzle ở 390px không khác pixel nào; trang Học (390px) và puzzle (1280px) chỉ khác ở thanh tab vì có thêm tab Chơi. Chưa kiểm tra: độ thật của số liệu so với Lichess hiện tại (không gọi mạng), hòa 50 nước, hòa lặp 3 lần và hòa thiếu quân trên giao diện, cũng như tốc độ trên điện thoại yếu. Báo cáo: <a href="task-20261219-play-openings/test-report.html">task-20261219-play-openings/test-report.html</a>.</p>
+<div class="ck-shots">
+<figure><img src="task-20261219-play-openings/screenshots/tc-1-390-today.png" alt="Hôm nay 390px với hai thẻ mới"><figcaption>Hôm nay · 390px</figcaption></figure>
+<figure><img src="task-20261219-play-openings/screenshots/tc-3-1280-mistake-hard.png" alt="Ván tập mức Khó, nhãn Sai lầm"><figcaption>Ván tập · Sai lầm · 1280px</figcaption></figure>
+<figure><img src="task-20261219-play-openings/screenshots/tc-7-1280-ruy-lopez.png" alt="Khám phá khai cuộc Ruy Lopez"><figcaption>Khai cuộc · Ruy Lopez · 1280px</figcaption></figure>
+<figure><img src="task-20261219-play-openings/screenshots/diff-learn-390.png" alt="Diff trang Học 390px chỉ ở thanh tab"><figcaption>Diff Học 390px (chỉ thanh tab)</figcaption></figure>
+</div>
+</section>
+
+<section data-section="jira">
+<h2>Jira</h2>
+<p>Yêu cầu từ chat, không có ticket — bước ship sẽ không cập nhật tracker.</p>
+</section>
+
+</main>
+<script src="../assets/ck-doc.js" defer></script>
+</body>
+</html>

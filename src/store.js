@@ -105,6 +105,11 @@ const Store = (() => {
     if (!state.days.includes(today)) state.days = [...state.days, today].sort();
   }
 
+  // A finished practice game or opening drill counts as practice for the streak, without touching rating.
+  function recordPractice(state, today = dateKey()) {
+    recordDay(state, today);
+  }
+
   function markSolved(state, id, today = dateKey()) {
     state.solved.add(id);
     recordDay(state, today);
@@ -188,7 +193,7 @@ const Store = (() => {
 
   return {
     LEGACY_KEY, KEY, START_RATING,
-    dateKey, shiftDate, load, save, clear, markSolved, canRate, ratePuzzle,
+    dateKey, shiftDate, load, save, clear, markSolved, recordPractice, canRate, ratePuzzle,
     expectedScore, currentStreak, bestStreak, weekDays, dailyPuzzle,
   };
 })();

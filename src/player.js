@@ -92,12 +92,14 @@ const Player = (() => {
     return session.game.moves({ square, verbose: true });
   }
 
-  function renderBoard(session) {
+  // options.orientation overrides the side shown at the bottom; options.marked highlights one square.
+  function renderBoard(session, options = {}) {
     const { game, playerColor, selected, lastMove } = session;
-    const ranks = playerColor === 'w' ? '87654321' : '12345678';
-    const columns = playerColor === 'w' ? files : [...files].reverse().join('');
+    const orientation = options.orientation ?? playerColor;
+    const ranks = orientation === 'w' ? '87654321' : '12345678';
+    const columns = orientation === 'w' ? files : [...files].reverse().join('');
     const allowed = selected ? legalTargets(session, selected) : [];
-    const marked = hintSquare(session);
+    const marked = options.marked ?? (session.exercise ? hintSquare(session) : null);
 
     return Array.from(ranks).flatMap((rank, row) =>
       Array.from(columns, (file, column) => {
