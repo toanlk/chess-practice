@@ -40,3 +40,41 @@
 ✔ switching keeps the tab and leaves deep screens for the tab root (0.165959ms)
 ✔ progress is separate per game: chess progress is untouched by xiangqi saves (0.93675ms)
 ✔ xiangqi board renders 90 intersections with river and palace lines (0.466542ms)
+✔ the course has five chapters and every lesson has exercises and a known piece (0.852666ms)
+✔ exercise ids are unique across lessons and puzzles (0.258084ms)
+✔ every lesson solution is legal with its replies, and mate goals end in checkmate (10.617209ms)
+✔ mate-in-one lessons: the stored move is among the mating moves (3.978667ms)
+✔ every puzzle has a legal line and mate puzzles end in checkmate (93.727625ms)
+✔ mate puzzles have a single winning move at every step before the last (77357.440125ms)
+✔ every move in the opening tree is legal and every node has a name (3.299292ms)
+✔ engine takes a free rook and finds a mate in one (6.674417ms)
+✔ every level answers from the start position within the time budget (217.626916ms)
+✔ analyse scores every legal move, best first (8.780708ms)
+✔ checkMateMoves lists only checking mates; a stalemating move is not one (0.686875ms)
+✔ coach reviews a move with a label and text, replies, and supports takeback (71.138292ms)
+✔ coach flags a blunder that leaves a rook hanging (4.1295ms)
+✔ game end: checkmate wins, no legal move loses, resign, and serialize/restore round-trips (116.65475ms)
+✔ start position has 44 legal moves for Red and round-trips its FEN (3.991291ms)
+✔ rook slides until blocked and captures the first enemy piece (0.424458ms)
+✔ horse is blocked by a piece next to it (cản chân mã) (0.333625ms)
+✔ elephant cannot cross the river and is blocked at its eye (cản mắt tượng) (0.34375ms)
+✔ advisor and general stay inside the palace (0.589958ms)
+✔ cannon moves like a rook but captures only over exactly one screen (1.11275ms)
+✔ soldier moves forward only before the river, sideways after it (0.385375ms)
+✔ generals may not face each other on an open file (lộ mặt tướng) (0.314958ms)
+✔ a move that leaves the own general in check is illegal (0.586ms)
+✔ checkmate and no-move positions end the game as a loss for the side to move (0.339875ms)
+✔ move, undo and history keep the position consistent (0.7095ms)
+✔ Vietnamese notation: bình, tiến, thoái and front/back pieces (2.501167ms)
+✔ moves can be played by notation string and repetition is detected (0.560291ms)
+✔ illegal input throws and leaves the board unchanged (0.226083ms)
+✔ perft from the start position matches the published counts (1920, 79666) (79.588125ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77581.883125
+node --test tests/*.test.js  81.51s user 0.49s system 105% cpu 1:17.63 total

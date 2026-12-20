@@ -12,18 +12,18 @@
   "title": "Bổ sung cờ tướng với bài học và chức năng như cờ vua, chuyển nhanh bằng icon góc phải",
   "type": "feature",
   "lane": "standard",
-  "status": "in-progress",
+  "status": "done",
   "source": "text",
   "source_url": "text",
   "created_at": "2026-12-19T22:53:11+07:00",
-  "updated_at": "2026-12-19T23:44:18+07:00",
+  "updated_at": "2026-12-19T23:59:17+07:00",
   "confirmed_by": "toanlk",
   "confirmed_at": "2026-12-19T22:58:48+07:00",
   "agent_hint": "cloud",
   "verify": {
     "rounds": 2,
     "max_rounds": 2,
-    "result": "FAIL",
+    "result": "PASS",
     "report": "task-20261219-xiangqi/test-report.html"
   },
   "jira": {
@@ -192,7 +192,7 @@
 <li data-ac="AC-2" data-status="pass">Ở chế độ cờ vua, mọi màn hình và tiến độ không đổi: toàn bộ test cũ pass, tiến độ ở các khóa cũ được giữ, ảnh chụp Hôm nay/Học/màn giải ở 390px và 1280px khớp bản trước thay đổi (ngoài nút chuyển mới).</li>
 <li data-ac="AC-3" data-status="pass">Luật cờ tướng đúng (test tự động): nước đi của từng quân, cung, sông, cản mắt tượng, cản chân mã, pháo ăn qua đúng một ngòi, tốt qua sông đi ngang, cấm lộ mặt tướng, cấm tự để tướng bị chiếu, chiếu hết, hết nước đi = thua, ký hiệu Việt (<code>P2-5</code>, <code>M8.7</code>, <code>X1/1</code>, <code>Xt/Xs</code>).</li>
 <li data-ac="AC-4" data-status="pass">Tab Học ở chế độ cờ tướng có 5 chương mở khóa tuần tự; mở một bài thấy bàn 9×10 có sông và cung, chọn quân hiện chấm nước đi được, đi đúng báo thành công, đi sai báo thử lại, gợi ý hai nấc (chữ rồi tô quân), giọng đọc phản hồi hoạt động như cờ vua; mọi thế cờ trong lộ trình có lời giải hợp lệ (test).</li>
-<li data-ac="AC-5" data-status="fail">Tab Puzzles ở chế độ cờ tướng có các chủ đề theo nhóm Chiếu hết / Chiến thuật / Tàn cuộc; giải đúng lần đầu tăng rating cờ tướng, sai hoặc dùng gợi ý thì giảm; rating cờ vua không đổi; Hôm nay cờ tướng có puzzle hôm nay cố định trong ngày; mọi puzzle đóng gói có lời giải duy nhất được kiểm chứng (test).</li>
+<li data-ac="AC-5" data-status="pass">Tab Puzzles ở chế độ cờ tướng có các chủ đề theo nhóm Chiếu hết / Chiến thuật / Tàn cuộc; giải đúng lần đầu tăng rating cờ tướng, sai hoặc dùng gợi ý thì giảm; rating cờ vua không đổi; Hôm nay cờ tướng có puzzle hôm nay cố định trong ngày; mọi puzzle đóng gói có lời giải duy nhất được kiểm chứng (test).</li>
 <li data-ac="AC-6" data-status="pass">Ván tập cờ tướng với cô Mia: chọn bên (Đỏ/Đen/Ngẫu nhiên) và mức (Dễ/Vừa/Khó), máy đáp trong ≤ 2 giây ở mức Khó trên desktop, mỗi nước người chơi có nhãn và lý do, có đi lại, gợi ý, xin thua, kết thúc ván khi chiếu hết/hết nước/hòa; ván dở lưu riêng và khôi phục sau khi tải lại hoặc chuyển môn qua lại; ván cờ vua dở không bị ảnh hưởng.</li>
 <li data-ac="AC-7" data-status="pass">Khám phá khai cuộc cờ tướng: hiện tên thế khai cuộc và các nước tiếp theo trong cây (không có cột tỉ lệ thắng), biên bản theo ký hiệu Việt; chế độ Đoán nước báo đúng/nước phụ/nước ngoài cây rồi đi tiếp theo nước chính.</li>
 <li data-ac="AC-8" data-status="pass">Hồ sơ và Hôm nay hiển thị rating, bài đã học, cột mốc của môn đang chọn; chuỗi ngày tính cả ngày luyện hai môn; Cài đặt › Xóa tiến độ xóa tiến độ và ván dở của cả hai môn (nội dung xác nhận nói rõ).</li>
@@ -409,6 +409,16 @@
 
 <section data-section="verification">
 <h2>Kết quả kiểm tra</h2>
+<h3>Vòng 2 · PASS (ck-test, subagent mới, verify-task-20261219-xiangqi-r2)</h3>
+<ul>
+<li>AC-5 pass: kiểm tra độc lập (tìm ép hết riêng, không dùng XqEngine) trên cả 418 puzzle. 259 puzzle chiếu hết (225 nhóm Chiếu hết + 34 trong Tàn cuộc), 189 nước trước nước cuối: luôn đúng một nước ép hết và trùng lời giải, khớp <code>XqEngine.mateMoves</code> 189/189. 5 id lỗi của vòng 1 không còn. Player giải 418/418 với lời giải lưu; 7 nước chiếu hết thay thế ở nước cuối đều được chấp nhận. Trên UI: nhóm chủ đề, rating +28 / −5 / −9 (gợi ý), cờ vua giữ 742, puzzle hôm nay cố định, giải xq-15qp0t6 (3 nước) bằng click +32.</li>
+<li>Hồi quy: <code>node --test tests/*.test.js</code> 71/71 pass; e2e.py, verify_extra.py, verify_inv2/overlap/switch_midthink chạy lại, kết quả trùng vòng 1 (ngoài thời gian đo); diff ảnh cờ vua trùng vòng 1. AC-1..4, AC-6..9 và INV-1..3 vẫn pass.</li>
+<li>Ghi chú: test mới <code>tests/xiangqi-content.test.js:67</code> chỉ phủ nhóm xqMate, chưa phủ 34 puzzle chiếu hết trong Tàn cuộc. Mã đã được commit trong lúc verify (36e85cf, 49e174a); mã nguồn trùng cây đã kiểm.</li>
+</ul>
+<p>Báo cáo: <a href="task-20261219-xiangqi/test-report.html">task-20261219-xiangqi/test-report.html</a></p>
+<div class="ck-shots">
+<figure><img src="task-20261219-xiangqi/screenshots/tc-5-390-mate3-solved-r2.png" alt="Giải puzzle Chiếu hết 3 nước cờ tướng"><figcaption>Vòng 2: Chiếu hết 3 nước giải đúng (+32)</figcaption></figure>
+</div>
 <h3>Vòng 1 · FAIL (ck-test, subagent mới, verify-task-20261219-xiangqi-r1)</h3>
 <ul>
 <li>Unit: <code>node --test tests/*.test.js</code> 71/71 pass. Trình duyệt Chrome 159 (Playwright), 390px và 1280px, http://127.0.0.1:8765 và file://, không có lỗi trang.</li>

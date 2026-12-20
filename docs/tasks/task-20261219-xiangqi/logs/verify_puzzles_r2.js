@@ -44,7 +44,9 @@ const res = run(`(() => {
     }
     if (!ok) { out.illegal.push(ex.id); continue; }
     const mateTopic = ex.topic.startsWith('xqMate');
-    if (!mateTopic) {
+    const endsInMate = g.isCheckmate(); // endgame bucket also holds mate puzzles with <= 10 pieces
+    if (mateTopic && !endsInMate) out.mateNotMate.push(ex.id);
+    if (!endsInMate) {
       const sc = XqEngine.analyse(ex.fen, { depth: 2, timeMs: 2000 });
       const best = sc[0], second = sc[1];
       const match = best && best.from === ex.moves[0].from && best.to === ex.moves[0].to;
@@ -53,8 +55,8 @@ const res = run(`(() => {
       continue;
     }
     out.mateTotal++;
-    if (!g.isCheckmate()) out.mateNotMate.push(ex.id);
-    if (String(n) !== ex.topic.slice(-1)) out.mateNotMate.push([ex.id, 'len', n]);
+    out.mateByTopic = out.mateByTopic || {}; out.mateByTopic[ex.topic + '/' + n] = (out.mateByTopic[ex.topic + '/' + n] || 0) + 1;
+    if (mateTopic && String(n) !== ex.topic.slice(-1)) out.mateNotMate.push([ex.id, 'len', n]);
     for (let s = 0; s < n - 1; s++) {
       out.stepsChecked++;
       const k = n - s;

@@ -1,0 +1,113 @@
+{
+ "switch_box_390": {
+  "x": 255.453125,
+  "y": 14,
+  "width": 118.546875,
+  "height": 44
+ },
+ "switch_label_before_390": "Chuyển sang cờ tướng",
+ "after_switch_390": {
+  "hash": "#puzzles",
+  "variant": "xiangqi",
+  "label": "Chuyển sang cờ vua",
+  "topics": 7
+ },
+ "reload_keeps_390": "xiangqi",
+ "overflow_today_390": 0,
+ "switch_visible_today_390": true,
+ "overflow_learn_390": 0,
+ "switch_visible_learn_390": true,
+ "overflow_play_390": 0,
+ "switch_visible_play_390": true,
+ "overflow_profile_390": 0,
+ "switch_visible_profile_390": true,
+ "switch_visible_lesson_390": false,
+ "points_390": 90,
+ "point_size_390": {
+  "x": 175.765625,
+  "y": 327.984375,
+  "width": 38.453125,
+  "height": 38.578125
+ },
+ "keyboard_390": "b1",
+ "hinted_390": [
+  "a0"
+ ],
+ "markers_390": 10,
+ "lesson_feedback_390": "GIỎI QUÁ!\n\nXe đi dọc cột a và ăn mã. Xe là quân mạnh nhất bàn cờ.",
+ "overflow_lesson_390": 0,
+ "switch_box_1280": {
+  "x": 1071.453125,
+  "y": 14,
+  "width": 118.546875,
+  "height": 44
+ },
+ "switch_label_before_1280": "Chuyển sang cờ tướng",
+ "after_switch_1280": {
+  "hash": "#puzzles",
+  "variant": "xiangqi",
+  "label": "Chuyển sang cờ vua",
+  "topics": 7
+ },
+ "reload_keeps_1280": "xiangqi",
+ "overflow_today_1280": 0,
+ "switch_visible_today_1280": true,
+ "overflow_learn_1280": 0,
+ "switch_visible_learn_1280": true,
+ "overflow_play_1280": 0,
+ "switch_visible_play_1280": true,
+ "overflow_profile_1280": 0,
+ "switch_visible_profile_1280": true,
+ "switch_visible_lesson_1280": true,
+ "points_1280": 90,
+ "point_size_1280": {
+  "x": 368.5625,
+  "y": 418.09375,
+  "width": 60.640625,
+  "height": 60.765625
+ },
+ "keyboard_1280": "b1",
+ "hinted_1280": [
+  "a0"
+ ],
+ "markers_1280": 10,
+ "lesson_feedback_1280": "GIỎI QUÁ!\n\nXe đi dọc cột a và ăn mã. Xe là quân mạnh nhất bàn cờ.",
+ "overflow_lesson_1280": 0,
+ "puzzle_feedback": "CHÍNH XÁC · +28\n\nBạn đã giải đúng thế cờ.",
+ "puzzle_chip": "Rating 628\n▲28",
+ "ratings_xq_chess": [
+  628,
+  742
+ ],
+ "wrong_feedback": "CHƯA ĐÚNG · −5\n\nNước đi hợp lệ nhưng chưa đạt mục tiêu. Hãy thử nước khác.",
+ "wrong_chip": "Rating 623\n▼5",
+ "daily": "俥\nĂn quân\nĐộ khó 776\n→",
+ "streak_today": "🔥 2 ngày liên tiếp",
+ "daily_title": "Puzzle hôm nay",
+ "coach_reply_seconds": 0.46,
+ "coach_say": "炮\nTốt nhất\n\nPháo vào cột giữa, nhắm thẳng tốt đầu và tướng đối phương.\n\nCô đi M2.3: cô cũng ra quân.",
+ "coach_second": "炮\nTốt nhất\n\nLên mã sớm, quân nào cũng nên có việc làm.\n\nCô đi P8-7, nhắm vào tốt ở g3 của bạn.",
+ "after_takeback_moves": [
+  "h2e2",
+  "b9c7"
+ ],
+ "restored_chip": "Nước 2",
+ "chess_play_card": "♞\nVÁN TẬP\nĐánh với Mirai\nCô nhận xét từng nước. Được đi lại.\n›",
+ "xq_play_card": "傌\nVÁN TẬP\nĐánh với Mirai\nVán dở · nước 2 · Khó\n›",
+ "explorer_heading": "Thế khởi đầu",
+ "explorer_rows": 6,
+ "guess_best": "ĐÚNG RỒI · CHUỖI ĐÚNG 1\n\nP2-5 là nước chính: Pháo đầu.\n\nBàn cờ đi tiếp theo nước chính.",
+ "guess_rare": "ÍT GẶP · CHUỖI ĐÚNG 0\n\nB1.1 nằm ngoài cây khai cuộc. Nước chính là M8.7 — Pháo đầu đối Bình phong mã.\n\nBàn cờ đi tiếp theo nước chính.",
+ "overflow_explorer": 0,
+ "clear_text": "Bài đã giải, rating, chuỗi ngày và ván tập đang dở của cả cờ vua và cờ tướng sẽ bị xóa khỏi trình duyệt này. Không thể hoàn tác.",
+ "after_clear_keys": [
+  "ky-tram-variant",
+  "ky-tram-xiangqi-progress-v1"
+ ],
+ "after_clear_xq": {
+  "solved": 0,
+  "rating": 600
+ },
+ "file_points": 90,
+ "page_errors": []
+}

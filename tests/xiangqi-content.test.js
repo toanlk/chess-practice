@@ -64,12 +64,17 @@ test('every puzzle has a legal line and mate puzzles end in checkmate', () => {
   }
 });
 
-test('mate puzzles have a single winning move at every step before the last', () => {
-  const failures = JSON.parse(run(`JSON.stringify(xqTopicExercises.filter((e) => e.topic.startsWith('xqMate')).flatMap((exercise) => {
+test('every puzzle that ends in mate has a single winning move at every step before the last', () => {
+  const failures = JSON.parse(run(`JSON.stringify(xqTopicExercises.filter((e) => {
+    // Mate puzzles, including endgame puzzles (≤10 pieces) whose line ends in mate.
+    const game = new XiangqiRules.Xiangqi(e.fen);
+    e.moves.forEach((move, index) => { game.move(move); if (e.replies[index]) game.move(e.replies[index]); });
+    return game.isCheckmate();
+  }).flatMap((exercise) => {
     const game = new XiangqiRules.Xiangqi(exercise.fen);
     const bad = [];
     exercise.moves.forEach((move, index) => {
-      const depth = Number(exercise.topic.slice(-1)) - index;
+      const depth = exercise.moves.length - index;
       // Any mating move is accepted on the last move (Player.givesMate); earlier moves must be the only forced win.
       const mates = depth === 1 ? [[move.from, move.to]] : XqEngine.mateMoves(game.fen(), depth);
       if (mates.length !== 1 || mates[0][0] !== move.from || mates[0][1] !== move.to) bad.push(exercise.id + ' move ' + (index + 1) + ': ' + mates.map((m) => m.join('')).join('|'));

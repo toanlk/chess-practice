@@ -1,8 +1,8 @@
 {
  "work_id": "task-20261219-xiangqi",
- "title": "Bổ sung cờ tướng, chuyển nhanh bằng nút góc phải. Verify vòng 1",
+ "title": "Bổ sung cờ tướng, chuyển nhanh bằng nút góc phải. Verify vòng 2",
  "implementation_context": "task:task-20261219-xiangqi@a93e551+e260b78b",
- "verification_context": "verify-task-20261219-xiangqi-r1 (fresh ck-test subagent)",
+ "verification_context": "verify-task-20261219-xiangqi-r2 (fresh ck-test subagent)",
  "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
  "acceptance_criteria": [
   {
@@ -52,9 +52,9 @@
   }
  ],
  "invariants": [
-  "INV-1 → TC-INV1 PASS",
-  "INV-2 → TC-INV2 PASS",
-  "INV-3 → TC-INV3 PASS"
+  "INV-1 → TC-INV1 PASS (r2: e2e/extra chạy lại, kết quả trùng r1)",
+  "INV-2 → TC-INV2 PASS (r2: verify_inv2.py chạy lại, trùng r1)",
+  "INV-3 → TC-INV3 PASS (r2: verify_extra.py chạy lại, trùng r1)"
  ],
  "test_cases": [
   {
@@ -75,7 +75,7 @@
    "actual": "390: box x=255..374,y=14..58 (cách mép phải 16px), hiện ở 5 màn gốc, ẩn ở #hoc/0/0, #choi/huan-luyen, #choi/khai-cuoc, #hom-nay/puzzle; không va chạm chữ ở 10 màn (2 môn × 5). 1280: lastElementChild của .header-inner, nằm phải nhất, hiện cả ở màn giải. #puzzles → bấm: hash #puzzles, variant xiangqi, label \"Chuyển sang cờ vua\"; reload vẫn xiangqi. 1280 từ #hoc/0/0→#hoc, #puzzles/mateIn1→#puzzles, #choi/huan-luyen→#choi, #choi/khai-cuoc→#choi, #hom-nay/puzzle→#hom-nay. Enter đổi sang cờ tướng, Space đổi lại, focus ở lại nút; Tab tới được (15/16 lần Tab).",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac1_*), logs/verify-overlap.json",
+   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac1_*), logs/verify-overlap.json (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-1-390-today-chess-switch.png",
     "screenshots/tc-1-390-puzzles-xiangqi.png",
@@ -98,10 +98,10 @@
     "diff.py (ngưỡng kênh >24) + so lệch 40px cho profile-390"
    ],
    "expected": "Mọi test cũ pass; ảnh Hôm nay/Học/màn giải 390 & 1280 khớp baseline ngoài nút chuyển mới.",
-   "actual": "71/71 test pass (gồm toàn bộ test cờ vua cũ). Diff: lesson-390 0px; today/learn/puzzles/play-390 chỉ khác trong bbox (245,7)-(384,73) = nút mới; mọi màn 1280 chỉ khác trong dải header y=13..59 (nút mới + tab nav dời sang trái để nhường chỗ cho nút); profile-390 dài hơn 40px: nội dung dời xuống 40px để nút bánh răng không đè nút chuyển, sau khi bù 40px chỉ khác ở dải header y<12 và thanh tab cố định ở đáy viewport (hiện vật của ảnh full-page). Đánh giá: đạt AC-2. Thay đổi duy nhất là nút mới và bố cục nhường chỗ cho nút; màn profile không nằm trong danh sách ảnh AC-2 nêu.",
+   "actual": "(r2) 71/71 test pass. Diff chạy lại: số pixel >24 trùng r1 trên mọi ảnh; lesson-390 0px; 390 chỉ khác ở bbox nút mới (245,7)-(384,73); 1280 chỉ khác ở dải header y=13..59 (profile-1280 có bbox rộng hơn nhưng chỉ là khác dưới ngưỡng, tối đa 16 ngoài header). profile-390 dài hơn 40px như r1 (nội dung dời xuống để nhường nút chuyển; màn này không nằm trong danh sách ảnh của AC-2). Đạt AC-2.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-unit.log, logs/verify-diff.log; offset diff profile-390 rows differing: [0-12],[732-844] only",
+   "evidence": "logs/verify-unit-r2.log, logs/verify-diff-r2.log",
    "screenshot": [
     "screenshots/baseline-today-390.png",
     "screenshots/after-today-390.png",
@@ -129,7 +129,7 @@
    "actual": "14 test luật pass, gồm perft thế đầu 44/1920/79666 khớp số công bố; ký hiệu M8.7, M2.3, X9.1, P8.4, X9/1, Xt.3, Xs-8, T7.5, S6.5, Tg5.1, B7.1, P2-5; hết nước khi không bị chiếu → isGameOver, coach test xác nhận bên hết nước thua.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-unit.log"
+   "evidence": "logs/verify-unit.log (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)"
   },
   {
    "id": "TC-4",
@@ -148,7 +148,7 @@
    "actual": "5 chương (Cách đi quân, Chiếu hết cơ bản, Khai cuộc, Chiến thuật, Tàn cuộc), 4 chương khóa; #hoc/1/0 → #hoc. 90 giao điểm, chữ \"Sở hà / Hán giới\", 4 đường chéo cung. Chọn a0: 10 chấm. Sai: \"THỬ NƯỚC KHÁC NHA!\" (nước được hoàn lại); gợi ý 1 chữ, 0 ô tô; gợi ý 2 \"Đi quân ở ô a0.\" tô a0; đúng: \"GIỎI QUÁ!\". Lời đọc: [\"Thử nước khác nha!\",\"Giỏi quá!\"]. Test nội dung: mọi bài có lời giải hợp lệ, bài chiếu hết kết thúc chiếu hết.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-extra-results.json (ac4_*), logs/verify-ac4-flow.log, logs/verify-unit.log",
+   "evidence": "logs/verify-extra-results.json (ac4_*), logs/verify-ac4-flow.log, logs/verify-unit.log (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-1-390-learn-xiangqi.png",
     "screenshots/tc-4-390-lesson-wrong.png",
@@ -172,16 +172,17 @@
     "Tải lại Hôm nay hai lần, so daily"
    ],
    "expected": "Nhóm Chiếu hết/Chiến thuật/Tàn cuộc; đúng lần đầu tăng, sai/gợi ý giảm; cờ vua 742 giữ nguyên; puzzle hôm nay cố định.",
-   "actual": "Nhóm: Chiếu hết (1/2/3 nước: 90/90/45), Chiến thuật (Ăn quân 70, Chiếu để ăn quân 50, Đòn chiến thuật 23), Tàn cuộc (50) = 418. Đúng: 600→628 (+28); sai: 628→623 (−5); gợi ý rồi giải: 600→591 (−9). Cờ vua giữ 742. Daily {2026-12-19, xq-zcbbtb} giữ nguyên sau reload; trang Hôm nay có puzzle hôm nay.",
+   "actual": "(r2, dữ liệu mới) Nhóm: Chiếu hết (1/2/3 nước: 90/90/45), Chiến thuật (Ăn quân 70, Chiếu để ăn quân 50, Đòn chiến thuật 23), Tàn cuộc (50) = 418. Đúng lần đầu (xqMateIn1 #1): 600→628; sai lần đầu: 628→623 (−5); gợi ý rồi giải: 600→591 (−9). Cờ vua giữ 742. Daily {2026-12-19, xq-zcbbtb} giữ nguyên sau reload (id này vẫn có trong dữ liệu mới); Hôm nay hiện 'Puzzle hôm nay'. Không lỗi trang.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac5_*)",
+   "evidence": "logs/verify-e2e-r2.json, logs/verify-extra-r2.json (ac5_*)",
    "screenshot": [
     "screenshots/tc-5-390-topics.png",
     "screenshots/tc-5-390-puzzle-solved.png",
     "screenshots/tc-5-390-puzzle-wrong.png",
     "screenshots/tc-5-390-puzzle-hint.png",
-    "screenshots/tc-5-390-daily.png"
+    "screenshots/tc-5-390-daily.png",
+    "screenshots/tc-5-390-mate3-solved-r2.png"
    ]
   },
   {
@@ -192,14 +193,15 @@
    "type": "data",
    "title": "Mọi puzzle đóng gói có lời giải duy nhất được kiểm chứng",
    "steps": [
-    "node logs/verify_puzzles.js: chạy lại toàn bộ 418 puzzle: dòng nước hợp lệ; puzzle chiếu hết: checkMateMoves duy nhất ở nước 1 và ở mọi nước giữa; puzzle vật chất: analyse depth 2, nước tốt nhất trùng lời giải, chênh ≥250",
-    "node logs/verify_mate3_alt.js: đi nước thay thế qua Player.attempt"
+    "node logs/verify_puzzles_r2.js: với 418 puzzle, đi lại dòng lời giải; puzzle kết thúc chiếu hết (259: 225 ở nhóm Chiếu hết + 34 ở Tàn cuộc) → ở MỌI nước của người giải trước nước cuối, liệt kê mọi nước (chiếu hoặc không) ép hết trong số nước còn lại bằng tìm kiếm riêng; phải đúng một nước và trùng lời giải; đối chiếu XqEngine.mateMoves; puzzle vật chất: analyse depth 2 trùng lời giải, chênh ≥250",
+    "node logs/verify_player_r2.js: đi lời giải qua Player.attempt cho cả 418 puzzle; ở nước cuối thử mọi nước chiếu hết khác",
+    "verify_mate3_browser_r2.py: giải xq-15qp0t6 (Chiếu hết 3 nước) bằng click trên UI"
    ],
-   "expected": "418/418 puzzle có lời giải duy nhất; test tự động kiểm chứng điều đó.",
-   "actual": "418 dòng hợp lệ, 0 id trùng, mọi puzzle chiếu hết kết thúc chiếu hết, nước 1 duy nhất ở mọi puzzle chiếu hết, 143 puzzle vật chất đều chênh ≥250. Nhưng 5/45 puzzle Chiếu hết 3 nước có HAI nước chiếu-hết ở nước thứ 2 (xq-18de8qa f2e2|f2f0, xq-9l4902 g7g8|f9f8, xq-ficndz d4d8|f6h7, xq-65rjh7 b4c6|b4d5, xq-ul42d5 c1c2|e4c3). Nước thay thế ép hết thật (mọi nước đỡ đều bị chiếu hết 1 nước), nhưng Player.attempt trả \"wrong\" nên người giải đúng bị báo sai và mất rating lần đầu. Test hiện có (tests/xiangqi-content.test.js:67-68) chỉ lấy mẫu 1/5 puzzle chiếu hết và chỉ kiểm nước đầu.",
-   "status": "FAIL",
+   "expected": "418/418 puzzle có lời giải duy nhất; nước thay thế không bị chấm sai; test tự động kiểm chứng điều đó.",
+   "actual": "418 dòng hợp lệ, 0 id trùng, 0 puzzle kết thúc sớm. 259 puzzle chiếu hết, 189 nước chưa cuối: 0 nước có >1 nước ép hết (trước đây 5), lời giải luôn là nước ép hết duy nhất, tìm kiếm độc lập khớp XqEngine.mateMoves 189/189. 5 id lỗi của vòng 1 không còn trong dữ liệu. 159 puzzle vật chất: nước tốt nhất trùng lời giải và chênh ≥250. Player: 418/418 'solved' với lời giải lưu; 7 nước chiếu hết thay thế ở nước cuối đều được chấp nhận. UI: xq-15qp0t6 e5f7, e3d3, d3d7 → 'CHÍNH XÁC · +32', cờ vua giữ 742, không lỗi trang. Test mới tests/xiangqi-content.test.js:67 kiểm mọi puzzle nhóm xqMate ở mọi nước trước nước cuối (pass); test đó không phủ 34 puzzle chiếu hết trong nhóm Tàn cuộc, nhưng kiểm tra độc lập ở đây đã phủ.",
+   "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-puzzles.json, logs/verify-mate3-alt.json"
+   "evidence": "logs/verify-puzzles-r2.json, logs/verify-player-r2.json, logs/verify-mate3-browser-r2.json"
   },
   {
    "id": "TC-6",
@@ -219,7 +221,7 @@
    "actual": "Nhãn chọn: \"帥 Đỏ\",\"將 Đen\",\"Ngẫu nhiên\"; Dễ/Vừa/Khó. Đen: máy đi trước sau 0.44s, bàn lật (góc dưới trái i9). Thời gian đáp mức Khó trên trình duyệt 0.37–0.45s (gồm 350ms trễ cố ý); Node: 180 thế, tối đa 174ms. Nhãn + lý do, ví dụ \"Tốt nhất · Pháo vào cột giữa…\" và câu đáp \"Cô đi M2.3\". Gợi ý tô 1 quân; Đi lại về 2 nước; Xin thua → \"KẾT THÚC · BẠN XIN THUA\". Khôi phục sau reload (\"Nước 2\") và sau khi chuyển môn qua lại; chuyển môn lúc máy đang nghĩ thì máy vẫn đáp khi quay lại. Khóa ky-tram-game-v1 không đổi byte nào, ván cờ vua khôi phục (e4, tốt trắng). Chiếu hết/hết nước/hòa: unit test coach.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac6_*), logs/verify-engine-time.json, logs/verify-switch-midthink.json, logs/verify-unit.log",
+   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac6_*), logs/verify-engine-time.json, logs/verify-switch-midthink.json, logs/verify-unit.log (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-6-390-coach.png",
     "screenshots/tc-6-1280-resign.png"
@@ -240,7 +242,7 @@
    "actual": "Đầu bảng \"NƯỚC | HƯỚNG ĐI\" (không có Ván/Trắng·Hòa·Đen); 6 nước: P2-5 Pháo đầu (Chính), B3.1, M2.3, T7.5, P2-6, P2-4. Đúng: \"P2-5 là nước chính: Pháo đầu.\"; phụ: \"GẦN ĐÚNG… B3.1 cũng là một hướng đi (Tiên nhân chỉ lộ). Nước chính là P2-5\"; ngoài cây: \"ÍT GẶP… B1.1 nằm ngoài cây khai cuộc. Nước chính là M8.7\". Sau đó bàn đi theo nước chính (dòng \"1.P2-5\", tên \"Pháo đầu\"). Test: mọi nước trong cây hợp lệ.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac7_*)",
+   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac7_*) (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-7-390-explorer-tree.png",
     "screenshots/tc-7-390-explorer-listed.png",
@@ -263,7 +265,7 @@
    "actual": "Cờ vua: Rating 742, Bài học 1, chuỗi 3 ngày; Cờ tướng: \"RATING CỜ TƯỚNG\" 655, Bài học 0, biểu tượng 傌/炮/俥/帥, chuỗi 3 ngày (17+18+19 gộp), aria-label chip \"Rating cờ tướng 655\". Xác nhận: \"…ván tập đang dở của cả cờ vua và cờ tướng sẽ bị xóa…\". Sau xóa: chỉ còn ky-tram-variant và hồ sơ cờ tướng mới (600/0 bài/0 ngày); hai khóa ván dở bị xóa; chuyển về cờ vua rating 600.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-extra-results.json (ac8_*), logs/verify-e2e-results.json (clear_*)",
+   "evidence": "logs/verify-extra-results.json (ac8_*), logs/verify-e2e-results.json (clear_*) (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-8-390-today-xiangqi.png",
     "screenshots/tc-8-390-profile-xiangqi.png",
@@ -288,7 +290,7 @@
    "actual": "Overflow 0 ở mọi màn đo (5 gốc ×2, bài học, khai cuộc, ván tập). 390: bàn 358px, giao điểm 38.45px. 1280×800: bàn 558×620, đáy 789 < 800. Phím: a0 ↑ → = b1; i9 → ở mép giữ i9; ↓ ← = h8. file://: 90 giao điểm ở bài học và puzzle, không lỗi trang.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac9_*, inv3_file_xq_puzzle)",
+   "evidence": "logs/verify-e2e-results.json, logs/verify-extra-results.json (ac9_*, inv3_file_xq_puzzle) (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-9-390-coach-board.png",
     "screenshots/tc-9-1280-explorer-board.png",
@@ -311,7 +313,7 @@
    "actual": "v1 [\"learn-rook\",\"learn-bishop\"] giữ nguyên, v2.solved bằng hai bài đó, variant mặc định chess (không ghi ky-tram-variant). ky-tram-game-v1 không đổi sau khi chơi cờ tướng. Unit: migrate v1, v2 thắng v1, khóa riêng không đụng khóa mặc định.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-extra-results.json (inv1_*, ac6_chess_game_unchanged), logs/verify-unit.log",
+   "evidence": "logs/verify-extra-results.json (inv1_*, ac6_chess_game_unchanged), logs/verify-unit.log (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-1-390-today-chess-switch.png"
    ]
@@ -331,7 +333,7 @@
    "actual": "600 → bài học 600 → lần đầu 628 → giải lại 628; rated=[xq-94cikq]; khóa cờ vua không được ghi.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-inv2.json",
+   "evidence": "logs/verify-inv2.json (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-5-390-puzzle-solved.png"
    ]
@@ -352,7 +354,7 @@
    "actual": "90 giao điểm, hộp Tài khoản: \"Tính năng tài khoản chưa được cấu hình Firebase.\"; file:// chạy puzzle cờ tướng; page_errors rỗng.",
    "status": "PASS",
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "evidence": "logs/verify-extra-results.json (inv3_*)",
+   "evidence": "logs/verify-extra-results.json (inv3_*) (r2: chạy lại e2e.py/verify_extra.py/verify_inv2.py/verify_overlap.py/verify_switch_midthink.py → logs/*-r2.json, kết quả trùng r1)",
    "screenshot": [
     "screenshots/tc-9-1280-file-puzzle.png"
    ]
@@ -361,7 +363,7 @@
  "checks": [
   {
    "name": "Unit (toàn bộ)",
-   "source": "node --test tests/*.test.js",
+   "source": "node --test tests/*.test.js → logs/verify-unit-r2.log",
    "exit_status": 0,
    "passed": 71,
    "failed": 0,
@@ -370,8 +372,8 @@
    "status": "PASS"
   },
   {
-   "name": "E2E xiangqi (rerun)",
-   "source": "uv run --with playwright python logs/e2e.py",
+   "name": "E2E xiangqi (rerun r2)",
+   "source": "uv run --with playwright python logs/e2e.py → logs/verify-e2e-r2.json (so với r1: chỉ khác thời gian đáp 0.45→0.46s)",
    "exit_status": 0,
    "passed": 1,
    "failed": 0,
@@ -380,18 +382,18 @@
    "status": "PASS"
   },
   {
-   "name": "Extra browser checks",
-   "source": "uv run --with playwright python logs/verify_extra.py (+verify_overlap.py, verify_inv2.py, verify_switch_midthink.py, verify_ac4_debug.py)",
+   "name": "Extra browser checks (rerun r2)",
+   "source": "logs/verify_extra.py, verify_inv2.py, verify_overlap.py, verify_switch_midthink.py, verify_engine_time.js → logs/*-r2.json (trùng r1 ngoài thời gian đo)",
    "exit_status": 0,
-   "passed": 1,
+   "passed": 5,
    "failed": 0,
    "skipped": 0,
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
    "status": "PASS"
   },
   {
-   "name": "Visual diff chess",
-   "source": "logs/baseline.py after + logs/diff.py",
+   "name": "Visual diff chess (rerun r2)",
+   "source": "logs/baseline.py after + logs/diff.py → logs/verify-diff-r2.log (pixel >24 trùng r1)",
    "exit_status": 0,
    "passed": 11,
    "failed": 0,
@@ -400,28 +402,38 @@
    "status": "PASS"
   },
   {
-   "name": "Puzzle uniqueness (all 418)",
-   "source": "node logs/verify_puzzles.js; node logs/verify_mate3_alt.js",
+   "name": "Puzzle uniqueness độc lập (418 puzzle, 259 chiếu hết, 189 nước chưa cuối)",
+   "source": "node logs/verify_puzzles_r2.js → logs/verify-puzzles-r2.json (tìm ép hết riêng qua API luật, không dùng XqEngine; đối chiếu XqEngine.mateMoves)",
    "exit_status": 0,
-   "passed": 413,
-   "failed": 5,
+   "passed": 418,
+   "failed": 0,
    "skipped": 0,
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
-   "status": "FAIL"
+   "status": "PASS"
   },
   {
-   "name": "Engine hard timing",
-   "source": "node logs/verify_engine_time.js",
+   "name": "Player replay toàn bộ puzzle",
+   "source": "node logs/verify_player_r2.js → logs/verify-player-r2.json",
    "exit_status": 0,
-   "passed": 180,
+   "passed": 418,
+   "failed": 0,
+   "skipped": 0,
+   "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
+   "status": "PASS"
+  },
+  {
+   "name": "Browser: giải Chiếu hết 3 nước bằng click",
+   "source": "uv run --with playwright python logs/verify_mate3_browser_r2.py → logs/verify-mate3-browser-r2.json",
+   "exit_status": 0,
+   "passed": 1,
    "failed": 0,
    "skipped": 0,
    "environment": "macOS (Darwin 27.3), Node v26.8.2, Chrome 159 via Playwright channel=chrome, static server http://127.0.0.1:8765 + file://",
    "status": "PASS"
   }
  ],
- "verdict": "FAIL",
- "root_cause": "AC-5: 5/45 puzzle \"Chiếu hết 3 nước\" không có lời giải duy nhất. tools/build-xiangqi-puzzles.js:87 chỉ loại thế có nhiều nước chiếu-hết ở nước 1; mateLine (:72) lấy checkMateMoves(...)[0] ở các nước sau mà không yêu cầu duy nhất. src/player.js:51 chỉ chấp nhận nước chiếu hết khác ở nước cuối, nên một nước ép hết khác ở nước 2 bị chấm \"wrong\" và trừ rating lần đầu. tests/xiangqi-content.test.js:67-68 chỉ lấy mẫu 1/5 và chỉ kiểm nước đầu nên không bắt được. Các id: xq-18de8qa, xq-9l4902, xq-ficndz, xq-65rjh7, xq-ul42d5 (src/xiangqi/puzzle-data.js:213,221,228,229,233).",
- "next_stage": "/build task-20261219-xiangqi: builder phải yêu cầu nước duy nhất ở mọi nước của người giải (hoặc bỏ 5 thế này và sinh lại), và test kiểm toàn bộ puzzle, không lấy mẫu. Sau đó verify vòng 2.",
- "unverified_scope": "Thiết bị cảm ứng thật / Safari iOS (chỉ Chrome desktop giả lập viewport 390); giọng đọc tiếng Việt thật (speechSynthesis.speak được stub để ghi lời đọc); thời gian đáp ≤2s chỉ đo trên Mac này. Puzzle vật chất chỉ kiểm \"duy nhất\" theo tiêu chí của chính engine (chênh ≥250 ở depth 2), không có engine độc lập. Kết thúc ván bằng chiếu hết/hết nước/hòa lặp 3 lần/60 nước chỉ kiểm bằng unit test, chưa chơi tới cuối trên UI. Giả định A4 nói thêm khoảng 20 thế viết tay kinh điển nhưng không có (418 thế đều do script sinh). AC-5 không đòi thế viết tay nên điều này không ảnh hưởng kết luận, chỉ ghi lại. Profile 390px dời xuống 40px; AC-2 không nêu màn này nên được coi là chấp nhận được. Mọi thứ khác: none. Kiểm chứng bằng subagent mới, không phải same-session verification."
+ "verdict": "PASS",
+ "root_cause": "Không có. Lỗi AC-5 của vòng 1 đã được sửa: tools/build-xiangqi-puzzles.js:75 yêu cầu XqEngine.mateMoves duy nhất ở mọi nước trước nước cuối; dữ liệu sinh lại không còn puzzle nhiều lời giải.",
+ "next_stage": "ck-ship (qua /task) sau khi người dùng xác nhận.",
+ "unverified_scope": "Thiết bị cảm ứng thật / Safari iOS (chỉ Chrome desktop giả lập viewport 390); giọng đọc tiếng Việt thật (speechSynthesis được stub); thời gian đáp ≤2s chỉ đo trên Mac này. Puzzle vật chất chỉ kiểm 'duy nhất' theo tiêu chí chênh ≥250 của chính engine (depth 2). Kết thúc ván bằng chiếu hết/hết nước/hòa lặp chỉ kiểm bằng unit test. Test tự động mới (tests/xiangqi-content.test.js:67) chỉ phủ nhóm xqMate, không phủ 34 puzzle chiếu hết trong nhóm Tàn cuộc; kiểm tra độc lập vòng 2 phủ đủ, nhưng một lần sinh lại sau này có thể lọt. Trong lúc verify, mã đã được commit (36e85cf, 49e174a, không phải do verifier); mã nguồn trong commit trùng cây làm việc đã kiểm (mtime src/tests/tools đều trước khi bắt đầu verify), và các commit này có kèm một số file log/ảnh verify vòng 2 đang ghi dở. Profile 390px dời xuống 40px như vòng 1. Kiểm chứng bằng subagent mới, không phải same-session verification."
 }

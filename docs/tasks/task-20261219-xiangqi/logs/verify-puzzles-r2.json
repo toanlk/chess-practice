@@ -1,0 +1,38 @@
+{
+ "total": 418,
+ "byTopic": {
+  "xqMateIn1": 90,
+  "xqMateIn2": 90,
+  "xqMateIn3": 45,
+  "xqCapture": 70,
+  "xqCheck": 50,
+  "xqTactic": 23,
+  "xqEndgame": 50
+ },
+ "mateTotal": 259,
+ "stepsChecked": 189,
+ "illegal": [],
+ "mateNotMate": [],
+ "lastStepNotMate": [],
+ "earlyEnd": [],
+ "nonUniqueStep": [],
+ "storedNotWinning": [],
+ "engineDisagree": [],
+ "dupIds": 0,
+ "materialMargin": [],
+ "mateByTopic": {
+  "xqMateIn1/1": 90,
+  "xqMateIn2/2": 90,
+  "xqMateIn3/3": 45,
+  "xqEndgame/1": 27,
+  "xqEndgame/2": 5,
+  "xqEndgame/3": 2
+ },
+ "elapsedMs": 242579,
+ "counts": {
+  "nonUniqueStep": 0,
+  "storedNotWinning": 0,
+  "engineDisagree": 0,
+  "materialMargin": 0
+ }
+}
